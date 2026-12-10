@@ -13,8 +13,8 @@ const stats = [
 ] as const;
 
 const modules = [
-  { label: "Ubicación", icon: "pin", lead: "La Guaira · Litoral Oeste", body: "El proyecto busca que las familias puedan reconstruir su vida sin abandonar sus vínculos, identidad y redes dentro del estado.", rows: [["Estado","La Guaira"],["Sector","Litoral Oeste"],["Terreno","13 ha aprox. · pendiente de validación catastral"]], image: "/hero/hero-01-territorio.webp", caption: "Vista aérea del territorio." },
-  { label: "Master Plan", icon: "layers", lead: "Una comunidad por etapas.", body: "La escala se plantea de manera progresiva, con una plataforma física existente y capacidad para organizar construcción, servicios y comunidad.", rows: [["Viviendas proyectadas","1.020"],["Edificios proyectados","34"],["Etapas previstas","5"],["Superficie de terreno","13 ha aprox."]], image: "/hero/hero-04-voluntades.webp", caption: "Visualización conceptual de la comunidad; no constituye un plano de implantación aprobado.", note: "Distribución por etapas y cuadro de superficies de implantación: pendientes de validación. La presentación conceptual de diciembre contiene un escenario financiero anterior de 900 viviendas." },
+  { label: "Ubicación", icon: "pin", lead: "La Guaira. Un territorio para permanecer.", body: "Costa Tel Aviv se proyecta sobre la plataforma Costalinda, en Punta Tarma, Litoral Oeste de La Guaira. La conexión con Catia La Mar y Maiquetía permite vincular vivienda, servicios y oportunidades dentro del propio estado.", rows: [["Estado","La Guaira · Venezuela"],["Sector","Punta Tarma · Urb. Costalinda"],["Acceso","Carretera Arrecife–Oricao"],["Aeropuerto Internacional de Maiquetía","22 km aprox."],["Terminal de Catia La Mar","17 km aprox."],["Terreno proyectado","13 ha aprox. · por validar"]], image: "/hero/hero-01-territorio.webp", caption: "Fotografía aérea del territorio Costalinda." },
+  { label: "Master Plan", icon: "layers", lead: "Una comunidad que crece por etapas.", body: "El alcance proyectado de Costa Tel Aviv organiza vivienda, infraestructura, vialidad y equipamiento comunitario en un desarrollo progresivo. La experiencia previa de Costalinda constituye su plataforma física.", rows: [["Viviendas proyectadas","1.020"],["Edificios proyectados","34 × 30 viviendas"],["Etapas del programa","5 · distribución por validar"],["Terreno aproximado","13 ha / 130.000 m²"],["Área habitacional indicativa","53.040 m² (1.020 × 52 m²)"],["Estacionamientos estimados","510 · 1 por cada 2 viviendas"],["Vialidad, áreas verdes y equipamiento","Superficies pendientes de implantación"]], image: "/hero/hero-04-voluntades.webp", caption: "Visualización conceptual de la comunidad; no es un plano de implantación aprobado.", note: "Las cinco etapas del programa no equivalen a las etapas históricas de Costalinda. La distribución definitiva de las 1.020 viviendas, las superficies y el plano de implantación requieren validación. El área habitacional indicativa no es área bruta construida." },
   { label: "Geología y suelo", icon: "mountain", lead: "El territorio como punto de partida.", body: "La evaluación geológica y geotécnica debe orientar la implantación, las fundaciones, el manejo de pendientes y el drenaje.", rows: [["Topografía","Validar implantación y cotas"],["Geotecnia","Confirmar vigencia y alcance del estudio"],["Fundaciones","Sujetas a cálculo estructural y geotécnico"]], image: "/hero/hero-01-territorio.webp", caption: "Vista del territorio; no sustituye el estudio geotécnico.", note: "No se atribuyen parámetros de suelo ni conclusiones de seguridad sin el informe técnico validado." },
   { label: "Sistema constructivo", icon: "helmet", lead: "Experiencia constructiva y producción seriada.", body: "La documentación conceptual de Costalinda identifica el sistema túnel de concreto armado como una solución repetitiva para construcción seriada.", rows: [["Sistema","Túnel de concreto armado"],["Antecedente","Costalinda I: 280 viviendas ejecutadas"],["Cálculo estructural","Por validar para el alcance definitivo"]], note: "Las fotografías de obra, detalles de encofrado y especificaciones estructurales se incorporarán cuando estén validados." },
   { label: "Edificios", icon: "building", lead: "Una escala arquitectónica repetible.", body: "La experiencia previa aporta conocimiento constructivo, operación local y una base tangible sobre la cual evolucionar Costa Tel Aviv.", rows: [["Edificios proyectados","34"],["Viviendas por edificio","30"],["Total proyectado","1.020 viviendas"]], image: "/hero/hero-04-voluntades.webp", caption: "Perspectiva conceptual; no representa un corte constructivo certificado.", note: "Cortes, elevaciones y áreas brutas por edificio: pendientes de incorporar desde planos validados." },
@@ -43,6 +43,8 @@ function ProjectIcon({name}:{name:string}) {
 export function RealitySection() {
   const [active, setActive] = useState<number | null>(null);
   const [gallery, setGallery] = useState(0);
+  const [territoryView, setTerritoryView] = useState<"aerial" | "map">("aerial");
+  const [planView, setPlanView] = useState<"territory" | "vision">("territory");
   const item = active !== null && active >= 0 ? modules[active] : null;
   const pictures = [
     ["/hero/hero-01-territorio.webp","Vista aérea del territorio"],
@@ -50,7 +52,7 @@ export function RealitySection() {
     ["/hero/hero-03-comunidad.webp","Vida comunitaria · visualización conceptual"],
     ["/hero/hero-04-voluntades.webp","Espacios de encuentro · visualización conceptual"],
   ];
-  function select(index:number) { setGallery(0); setActive(index); }
+  function select(index:number) { setGallery(0); setTerritoryView("aerial"); setPlanView("territory"); setActive(index); }
   return (
     <section id="reality" className="reality-section pe-section">
       <div className="reality-grid pe-grid">
@@ -86,7 +88,29 @@ export function RealitySection() {
           </nav>
           {item ? <>
             <h3>{item.lead}</h3><p>{item.body}</p>
-            {active===7 ? <figure><img src={pictures[gallery][0]} alt={pictures[gallery][1]}/><figcaption>{pictures[gallery][1]}</figcaption><div className="pe-gallery-controls"><button type="button" onClick={()=>setGallery((gallery+3)%4)}>← Anterior</button><span aria-live="polite">{gallery+1} / 4</span><button type="button" onClick={()=>setGallery((gallery+1)%4)}>Siguiente →</button></div></figure> : "image" in item && <figure><img src={item.image} alt={item.caption}/><figcaption>{item.caption}</figcaption></figure>}
+            {active===0 ? <div className="pe-sprint02">
+              <div className="pe-view-switch" aria-label="Vistas de ubicación">
+                <button type="button" aria-pressed={territoryView==="aerial"} onClick={()=>setTerritoryView("aerial")}>Vista aérea</button>
+                <button type="button" aria-pressed={territoryView==="map"} onClick={()=>setTerritoryView("map")}>Mapa regional</button>
+              </div>
+              {territoryView==="aerial" ? <figure><img src="/hero/hero-01-territorio.webp" alt="Fotografía aérea del Litoral Oeste y el desarrollo Costalinda"/><figcaption>Fotografía original del territorio · Litoral Oeste.</figcaption></figure> : <figure><iframe title="Mapa regional de Punta Tarma, La Guaira" src="https://maps.google.com/maps?q=Punta%20Tarma%2C%20La%20Guaira%2C%20Venezuela&z=12&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/><figcaption>Mapa regional orientativo; no delimita el predio ni certifica su ubicación catastral.</figcaption></figure>}
+              <div className="pe-sprint-metrics">
+                <div><strong>22 km</strong><span>Aeropuerto de Maiquetía</span></div>
+                <div><strong>17 km</strong><span>Terminal de Catia La Mar</span></div>
+              </div>
+              <p className="pe-note">Distancias aproximadas según presentación institucional de Costalinda II, lámina 03; no son mediciones de ruta en tiempo real.</p>
+              <a className="pe-map-link" href="https://www.google.com/maps/search/?api=1&query=Punta%20Tarma%2C%20La%20Guaira%2C%20Venezuela" target="_blank" rel="noopener noreferrer">Explorar el entorno en Google Maps ↗</a>
+            </div> : active===1 ? <div className="pe-sprint02">
+              <div className="pe-view-switch" aria-label="Vistas del Master Plan">
+                <button type="button" aria-pressed={planView==="territory"} onClick={()=>setPlanView("territory")}>Territorio existente</button>
+                <button type="button" aria-pressed={planView==="vision"} onClick={()=>setPlanView("vision")}>Visión conceptual</button>
+              </div>
+              <figure><img src={planView==="territory"?"/hero/hero-01-territorio.webp":"/hero/hero-04-voluntades.webp"} alt={planView==="territory"?"Fotografía aérea del territorio Costalinda":"Visualización conceptual de edificios y espacios comunitarios"}/><figcaption>{planView==="territory"?"Fotografía original · plataforma territorial de Costalinda.":"Render conceptual · visión de comunidad, no implantación definitiva."}</figcaption></figure>
+              <h4>Desarrollo progresivo</h4>
+              <ol className="pe-phase-track" aria-label="Cinco etapas previstas del programa">{[1,2,3,4,5].map(n=><li key={n}><strong>{String(n).padStart(2,"0")}</strong><span>Etapa {n}</span></li>)}</ol>
+              <p className="pe-note">Esquema de secuencia del programa; no representa ubicación, plazos ni asignación de viviendas por etapa.</p>
+              <div className="pe-plan-pillars"><div><ProjectIcon name="home"/><strong>Vivienda</strong><span>Edificios y tipologías</span></div><div><ProjectIcon name="map"/><strong>Infraestructura</strong><span>Vialidad y servicios</span></div><div><ProjectIcon name="tree"/><strong>Comunidad</strong><span>Equipamiento y áreas verdes</span></div></div>
+            </div> : active===7 ? <figure><img src={pictures[gallery][0]} alt={pictures[gallery][1]}/><figcaption>{pictures[gallery][1]}</figcaption><div className="pe-gallery-controls"><button type="button" onClick={()=>setGallery((gallery+3)%4)}>← Anterior</button><span aria-live="polite">{gallery+1} / 4</span><button type="button" onClick={()=>setGallery((gallery+1)%4)}>Siguiente →</button></div></figure> : "image" in item && <figure><img src={item.image} alt={item.caption}/><figcaption>{item.caption}</figcaption></figure>}
             {item.rows.length>0 && <table><caption>Indicadores y superficies</caption><tbody>{item.rows.map(([label,value])=><tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>}
             {"note" in item && <p className="pe-note">{item.note}</p>}
           </> : <div className="detail-stack">
@@ -131,6 +155,27 @@ export function RealitySection() {
         .pe-modal th{width:44%;font-weight:700;color:#082b4c}
         .pe-gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:24px;padding-top:12px;border-top:1px solid #d5dbe1;font-size:13px}
         .pe-gallery-controls button:disabled{opacity:.45;cursor:default}
+        .pe-sprint02{min-width:0;margin-top:20px}
+        .pe-sprint02 .pe-view-switch{display:flex;flex-wrap:wrap;gap:8px}
+        .pe-sprint02 .pe-view-switch button{min-height:44px;padding:9px 14px;border:1px solid #d5dbe1;background:#fff;color:#082b4c;font-weight:700;font-size:14px;cursor:pointer}
+        .pe-sprint02 .pe-view-switch button[aria-pressed=true]{background:#082b4c;color:#fff;border-color:#082b4c}
+        .pe-sprint02 button:focus-visible,.pe-sprint02 a:focus-visible{outline:2px solid #1659a7;outline-offset:3px}
+        .pe-sprint02 figure{margin:12px 0 20px}
+        .pe-sprint02 figure iframe{display:block;width:100%;height:clamp(260px,45vh,420px);border:1px solid #d5dbe1}
+        .pe-sprint-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+        .pe-sprint-metrics>div,.pe-plan-pillars>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px;background:#f2f6fa;border:1px solid #d5dbe1}
+        .pe-sprint-metrics strong{font-size:clamp(28px,5vw,44px);line-height:1;color:#082b4c}
+        .pe-sprint-metrics span,.pe-plan-pillars span{font-size:13px;color:#49647d;line-height:1.4}
+        .pe-map-link{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:#1659a7;font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+        .pe-sprint02 h4{font-size:20px;color:#082b4c;margin:20px 0 12px}
+        .pe-phase-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;padding:0;margin:0}
+        .pe-phase-track li{display:flex;flex-direction:column;gap:4px;padding:10px 6px;border-top:3px solid #1659a7;background:#f2f6fa;text-align:center;color:#082b4c}
+        .pe-phase-track strong{font-size:clamp(20px,3vw,32px);line-height:1}
+        .pe-phase-track span{font-size:12px;line-height:1.3}
+        .pe-plan-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+        .pe-plan-pillars strong{color:#082b4c;font-size:14px;overflow-wrap:anywhere}
+        .pe-plan-pillars svg{color:#1659a7}
+        @media(max-width:480px){.pe-plan-pillars{grid-template-columns:1fr}.pe-sprint02 .pe-view-switch button{flex:1 1 120px}.pe-phase-track li{padding:8px 2px}.pe-phase-track span{font-size:11px}}
         @media(max-width:1000px){.pe-section .pe-grid{grid-template-columns:minmax(0,1fr);width:calc(100% - 40px);gap:24px}.pe-section .pe-copy{max-width:none}.pe-section .pe-title{font-size:clamp(28px,9.3cqw,76px)}.pe-stat strong{font-size:clamp(34px,6vw,54px)}}
         @media(max-width:767px){.pe-section .pe-grid{width:calc(100% - 36px);padding-top:112px;padding-bottom:180px;gap:24px}.pe-section .pe-title{font-size:clamp(25px,9.3cqw,54px)}.pe-stat{padding:14px 12px;gap:7px}.pe-stat strong{font-size:clamp(28px,8vw,42px)}.pe-stat span{font-size:13px}.pe-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.pe-modules button{min-height:64px;font-size:13px;padding:10px;gap:7px}.pe-modules svg{width:22px;height:22px}.pe-modal table{font-size:14px}.pe-tabs button{font-size:13px;padding:7px 9px}.pe-modal .pe-note{font-size:13px}}
       `}</style>
