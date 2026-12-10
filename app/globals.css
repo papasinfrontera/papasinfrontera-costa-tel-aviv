@@ -2984,3 +2984,57 @@ button { cursor: pointer; }
   .detail-kicker,
   .coalition-manifesto-kicker { font-size: 16px; }
 }
+
+/* MASTER V1.7 — Compact lateral navigation. Header motion remains unchanged. */
+.site-header .menu-trigger { width:44px; height:44px; }
+dialog.smart-menu {
+  margin:0; padding:0; border:0; width:100%; height:100dvh;
+  max-width:none; max-height:none; background:transparent; color:var(--white);
+}
+dialog.smart-menu:not([open]) { display:none; }
+dialog.smart-menu::backdrop { background:transparent; }
+.smart-menu .menu-panel {
+  width:min(420px, 88vw); max-width:100%;
+  padding:20px 28px 24px; gap:0; overflow-y:auto; overscroll-behavior:contain;
+}
+.smart-menu .menu-topline { flex:none; font-size:12px; color:var(--gold); }
+.smart-menu .menu-close {
+  width:44px; height:44px; display:grid; place-items:center; color:var(--white);
+}
+.smart-menu .menu-intro { flex:none; padding:6px 0 14px; }
+.smart-menu .menu-intro h2 { margin:0; font-family:var(--font-display); font-size:24px; font-weight:800; line-height:1.1; }
+.smart-menu .menu-intro p { margin:5px 0 0; font-size:13px; color:#b7c9db; }
+.smart-menu .menu-links { flex:none; margin:auto 0; }
+.smart-menu .menu-link {
+  min-height:54px; grid-template-columns:28px minmax(0,1fr) 14px;
+  gap:8px; align-items:center; padding:6px 8px; border-left:3px solid transparent;
+}
+.smart-menu .menu-link span { font-size:13px; opacity:1; color:var(--gold); }
+.smart-menu .menu-link strong { font-size:24px; font-weight:700; line-height:1.12; letter-spacing:-.025em; overflow-wrap:normal; }
+.smart-menu .menu-link svg { width:14px; height:14px; color:#91a9bf; }
+.smart-menu .menu-link[aria-current="location"] { background:rgb(255 255 255 / 7%); border-left-color:var(--gold); }
+.smart-menu .menu-link[aria-current="location"] strong, .smart-menu .menu-link[aria-current="location"] svg { color:var(--gold); }
+.smart-menu .menu-link:hover strong, .smart-menu .menu-link:focus-visible strong { transform:none; }
+.smart-menu .menu-coalition {
+  flex:none; width:100%; text-align:left; background:transparent; color:var(--white);
+  border:0; border-top:1px solid rgb(255 255 255 / 14%); padding:16px 0 0; margin-top:16px; min-height:44px;
+}
+.smart-menu .menu-coalition strong { color:var(--white); font-size:13px; letter-spacing:.025em; }
+.smart-menu .menu-coalition span { color:var(--gold); opacity:1; font-size:12px; }
+.smart-menu button:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; }
+@media(max-width:760px) {
+  .smart-menu .menu-panel { padding:14px 18px 18px; }
+  .smart-menu .menu-intro { padding:3px 0 10px; }
+  .smart-menu .menu-intro h2 { font-size:20px; }
+  .smart-menu .menu-intro p { font-size:12px; }
+  .smart-menu .menu-link { min-height:48px; grid-template-columns:24px minmax(0,1fr) 12px; gap:5px; padding:5px 4px; }
+  .smart-menu .menu-link span { font-size:12px; }
+  .smart-menu .menu-link strong { font-size:clamp(17px,4.9vw,19px); }
+  .smart-menu .menu-coalition { margin-top:10px; padding-top:12px; }
+}
+@media(max-height:650px) {
+  .smart-menu .menu-panel { padding-top:10px; padding-bottom:12px; }
+  .smart-menu .menu-intro { padding:2px 0 8px; }
+  .smart-menu .menu-links { margin:0; }
+  .smart-menu .menu-coalition { margin-top:8px; padding-top:8px; }
+}

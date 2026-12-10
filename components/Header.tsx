@@ -59,7 +59,7 @@ export function Header() {
           <span>COALICIÓN</span><span>HUMANITARIA</span>
         </a>
         <button type="button" className={"menu-trigger "+styles.menu} aria-label="Abrir menú"
-          aria-expanded={menuOpen} onClick={()=>setMenuOpen(true)}>
+          aria-expanded={menuOpen} aria-controls="navigation-menu" aria-haspopup="dialog" onClick={()=>setMenuOpen(true)}>
           <span /><span /><span />
         </button>
       </header>

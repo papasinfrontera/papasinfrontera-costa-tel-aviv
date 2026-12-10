@@ -26,14 +26,14 @@ export function Footer() {
           <h3>PROYECTO</h3>
           <a href="#vision">01 Visión</a>
           <a href="#purpose">02 Propósito</a>
-          <a href="#reality">03 Realidad</a>
+          <a href="#reality">03 Proyecto</a>
           <a href="#community">04 Comunidad</a>
         </div>
 
         <div>
           <h3>IMPACTO</h3>
           <a href="#coalition">05 Coalición Humanitaria</a>
-          <a href="#feasibility">06 Factibilidad</a>
+          <a href="#feasibility">06 Trazabilidad</a>
           <a href="#venezuela-renace">07 Venezuela Renace</a>
           <a href="#invitation">08 Invitación</a>
         </div>

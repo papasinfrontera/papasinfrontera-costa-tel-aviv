@@ -16,7 +16,7 @@ export function RealitySection() {
     <section id="reality" className="reality-section">
       <div className="reality-grid">
         <div className="reality-copy">
-          <p className="section-index section-index--dark">03 / REALIDAD</p>
+          <p className="section-index section-index--dark">03 / PROYECTO</p>
 
           <h2 className="reality-title">
             <span>NO PARTIMOS</span>
@@ -24,12 +24,12 @@ export function RealitySection() {
           </h2>
 
           <p className="reality-lead">
-            Experiencia ejecutada, plataforma física e infraestructura existente para convertir
-            una visión humanitaria en un proyecto realizable.
+            Costa Tel Aviv se apoya en experiencia ejecutada, una plataforma física e infraestructura
+            existente para desarrollar una comunidad por etapas.
           </p>
 
           <button className="story-link story-link--dark" onClick={() => setOpen(true)}>
-            VER LA BASE REAL <span aria-hidden="true">+</span>
+            CONOCER EL PROYECTO <span aria-hidden="true">+</span>
           </button>
         </div>
 
@@ -50,7 +50,7 @@ export function RealitySection() {
         <div className="reality-water" />
       </div>
 
-      <DetailModal section="03 · REALIDAD" open={open} title="Una plataforma real" onClose={() => setOpen(false)}>
+      <DetailModal section="03 · PROYECTO" open={open} title="El proyecto: una plataforma real" onClose={() => setOpen(false)}>
         <div className="detail-stack">
           <article>
             <span className="detail-kicker">EXPERIENCIA</span>

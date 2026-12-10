@@ -76,17 +76,17 @@ export function FeasibilitySection() {
     <section id="feasibility" className="feasibility-section">
       <div className="feasibility-hero">
         <div className="feasibility-copy">
-          <p className="section-index section-index--dark">06 / FACTIBILIDAD + TRAZABILIDAD</p>
+          <p className="section-index section-index--dark">06 / TRAZABILIDAD</p>
           <h2 className="feasibility-title">
             <span>FACTIBLE.</span>
             <span>ESCALABLE.</span>
             <span>TRANSPARENTE.</span>
           </h2>
           <p className="feasibility-lead">
-            La confianza no se declara. Se diseña dentro del sistema.
+            La confianza no se declara. Se diseña conectando cada aporte con su destino, sus hitos y su impacto.
           </p>
           <button className="story-link story-link--dark" onClick={() => setOverviewOpen(true)}>
-            CONOCER EL MODELO <span aria-hidden="true">+</span>
+            CONOCER LA TRAZABILIDAD <span aria-hidden="true">+</span>
           </button>
         </div>
 
@@ -172,8 +172,16 @@ export function FeasibilitySection() {
         </div>
       </div>
 
-      <DetailModal section="06 · FACTIBILIDAD" open={overviewOpen} title="Modelo de factibilidad" onClose={() => setOverviewOpen(false)}>
+      <DetailModal section="06 · TRAZABILIDAD" open={overviewOpen} title="Modelo de trazabilidad" onClose={() => setOverviewOpen(false)}>
         <div className="detail-stack">
+          <article>
+            <span className="detail-kicker">TRAZABILIDAD</span>
+            <h3>La transparencia se diseña desde la arquitectura tecnológica.</h3>
+            <p>
+              Supabase, documentos, evidencias y una futura capa de identidad digital permitirán conectar
+              información operativa con una experiencia pública y privada de seguimiento.
+            </p>
+          </article>
           <article>
             <span className="detail-kicker">FACTIBILIDAD</span>
             <h3>El proyecto se estructura para ejecutarse progresivamente.</h3>
@@ -190,19 +198,11 @@ export function FeasibilitySection() {
               La web quedará preparada para incorporar la información cuando sea oficialmente validada.
             </p>
           </article>
-          <article>
-            <span className="detail-kicker">TRAZABILIDAD</span>
-            <h3>La transparencia se diseña desde la arquitectura tecnológica.</h3>
-            <p>
-              Supabase, documentos, evidencias y una futura capa de identidad digital permitirán conectar
-              información operativa con una experiencia pública y privada de seguimiento.
-            </p>
-          </article>
         </div>
       </DetailModal>
 
       {activeStep && (
-        <DetailModal section="06 · FACTIBILIDAD" open title={`${activeStep.number} · ${activeStep.label}`} onClose={() => setActiveStep(null)}>
+        <DetailModal section="06 · TRAZABILIDAD" open title={`${activeStep.number} · ${activeStep.label}`} onClose={() => setActiveStep(null)}>
           <div className="community-detail">
             <span className="detail-kicker">RUTA DE LA LUZ</span>
             <h3>{activeStep.title}</h3>
