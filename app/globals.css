@@ -1047,3 +1047,109 @@ button { cursor: pointer; }
     flex-wrap: wrap;
   }
 }
+
+
+/* Hero photography — approved assets */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.hero-visual {
+  transform: none;
+  background: var(--blue-night);
+}
+
+.hero-photo {
+  position: absolute;
+  inset: -1.5%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1.035);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 7200ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.hero-photo.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-overlay {
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgb(2 19 34 / 74%) 0%, rgb(2 19 34 / 48%) 42%, rgb(2 19 34 / 12%) 74%, transparent 100%),
+    linear-gradient(180deg, rgb(2 19 34 / 30%) 0%, transparent 30%, rgb(2 19 34 / 58%) 100%);
+}
+
+.hero::after {
+  display: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 28px rgb(0 0 0 / 28%);
+}
+
+.hero-eyebrow,
+.hero-body,
+.hero-title {
+  text-wrap: balance;
+}
+
+.hero-title-wrap {
+  max-width: min(1040px, 88vw);
+}
+
+.hero-cta {
+  transition:
+    transform 160ms var(--ease-out),
+    opacity 180ms ease,
+    border-color 180ms ease;
+}
+
+.hero-cta:active,
+.menu-trigger:active {
+  transform: scale(.97);
+}
+
+.hero-progress {
+  z-index: 3;
+}
+
+@media (max-width: 760px) {
+  .hero-photo {
+    inset: 0;
+    transform: scale(1.02);
+  }
+
+  .hero-photo.is-active {
+    transform: scale(1);
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(180deg, rgb(2 19 34 / 38%) 0%, rgb(2 19 34 / 14%) 30%, rgb(2 19 34 / 74%) 74%, rgb(2 19 34 / 86%) 100%),
+      linear-gradient(90deg, rgb(2 19 34 / 44%), transparent 88%);
+  }
+
+  .hero-title-wrap {
+    max-width: 100%;
+  }
+
+  .hero-title {
+    text-shadow: 0 2px 22px rgb(0 0 0 / 42%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo,
+  .hero-photo.is-active {
+    transform: none;
+  }
+}
