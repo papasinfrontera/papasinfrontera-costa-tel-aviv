@@ -1,5 +1,6 @@
 import { CoalitionSection } from "@/components/CoalitionSection";
 import { CommunitySection } from "@/components/CommunitySection";
+import { FeasibilitySection } from "@/components/FeasibilitySection";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -15,6 +16,7 @@ export default function Home() {
       <RealitySection />
       <CommunitySection />
       <CoalitionSection />
+      <FeasibilitySection />
       <Footer />
     </main>
   );
