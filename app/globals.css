@@ -3038,3 +3038,8 @@ dialog.smart-menu::backdrop { background:transparent; }
   .smart-menu .menu-links { margin:0; }
   .smart-menu .menu-coalition { margin-top:8px; padding-top:8px; }
 }
+
+/* MASTER V1.8 — Fit the approved three-line Purpose headline only. */
+.story-section--purpose .story-content { container-type:inline-size; }
+.story-section--purpose .story-title { font-size:clamp(26px, 9.1cqw, 104px); max-width:100%; }
+.story-section--purpose .story-title span { white-space:nowrap; }

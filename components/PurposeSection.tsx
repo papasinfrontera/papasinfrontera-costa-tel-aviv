@@ -19,13 +19,13 @@ export function PurposeSection() {
         <p className="section-index">02 / PROPÓSITO</p>
 
         <h2 className="story-title">
-          <span>RECONSTRUIR</span>
-          <span>SIN PERDER</span>
-          <span>LAS RAÍCES.</span>
+          <span>LA GUAIRA.</span>
+          <span>DE LA ADVERSIDAD</span>
+          <span>A LA ESPERANZA.</span>
         </h2>
 
         <p className="story-lead">
-          Un nuevo hogar. La misma tierra. La misma comunidad.
+          Transformar la adversidad en una oportunidad para reconstruir vidas, fortalecer comunidades y devolver la esperanza a su gente.
         </p>
 
         <div className={styles.actions}>
