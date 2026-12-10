@@ -1153,3 +1153,57 @@ button { cursor: pointer; }
     transform: none;
   }
 }
+
+
+/* Hero 01 — clean photo treatment: no global left darkening */
+.hero-overlay--clean {
+  background:
+    linear-gradient(180deg, rgb(2 19 34 / 12%) 0%, transparent 34%, rgb(2 19 34 / 20%) 100%);
+}
+
+.hero--vision .hero-content {
+  isolation: isolate;
+}
+
+.hero--vision .hero-content::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  bottom: clamp(88px, 10vh, 122px);
+  width: min(760px, 72vw);
+  height: clamp(260px, 38vh, 430px);
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 32px;
+  background: radial-gradient(
+    ellipse at 24% 58%,
+    rgb(2 19 34 / 34%) 0%,
+    rgb(2 19 34 / 24%) 38%,
+    rgb(2 19 34 / 10%) 66%,
+    transparent 82%
+  );
+  filter: blur(8px);
+}
+
+@media (max-width: 760px) {
+  .hero-overlay--clean {
+    background:
+      linear-gradient(180deg, rgb(2 19 34 / 14%) 0%, transparent 28%, rgb(2 19 34 / 26%) 100%);
+  }
+
+  .hero--vision .hero-content::before {
+    left: -14px;
+    bottom: 82px;
+    width: calc(100% + 28px);
+    height: 310px;
+    border-radius: 24px;
+    background: radial-gradient(
+      ellipse at 22% 62%,
+      rgb(2 19 34 / 40%) 0%,
+      rgb(2 19 34 / 28%) 42%,
+      rgb(2 19 34 / 10%) 72%,
+      transparent 88%
+    );
+    filter: blur(6px);
+  }
+}
