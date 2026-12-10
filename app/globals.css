@@ -2212,3 +2212,278 @@ button { cursor: pointer; }
     border-radius: 18px;
   }
 }
+
+
+/* Sprint 06 — Venezuela Renace */
+
+.renace-section {
+  background:
+    radial-gradient(circle at 82% 14%, rgb(242 177 52 / 14%), transparent 20%),
+    linear-gradient(180deg, #f8f6f1 0%, #eef6f7 100%);
+  color: var(--blue-night);
+  overflow: hidden;
+}
+
+.renace-hero {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(120px, 14vh, 170px) 0 clamp(72px, 9vh, 110px);
+}
+
+.renace-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(64px, 9vw, 136px);
+  line-height: .88;
+  letter-spacing: -.07em;
+  font-weight: 900;
+}
+
+.renace-title span {
+  display: block;
+}
+
+.renace-title span:last-child {
+  color: var(--blue-israel);
+}
+
+.renace-lead {
+  max-width: 760px;
+  margin: 30px 0 0;
+  color: rgb(8 43 76 / 68%);
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.5;
+}
+
+.renace-journey {
+  width: min(1280px, calc(100% - 40px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-top: 1px solid rgb(8 43 76 / 12%);
+  border-bottom: 1px solid rgb(8 43 76 / 12%);
+}
+
+.renace-step {
+  position: relative;
+  min-height: 205px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-right: 1px solid rgb(8 43 76 / 10%);
+  background: rgb(255 255 255 / 55%);
+}
+
+.renace-step:last-child {
+  border-right: 0;
+}
+
+.renace-step-number {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  color: var(--blue-israel);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+.renace-step-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.renace-step-copy strong {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.5vw, 22px);
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+
+.renace-step-copy span {
+  color: rgb(8 43 76 / 56%);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.renace-connector {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  z-index: 3;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--blue-night);
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.renace-note {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(84px, 10vw, 130px) 0 54px;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 70px;
+  align-items: end;
+}
+
+.renace-note > div > span {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--coral);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+
+.renace-note h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5.5vw, 82px);
+  line-height: .95;
+  letter-spacing: -.055em;
+}
+
+.renace-note > p {
+  margin: 0 0 8px;
+  color: rgb(8 43 76 / 62%);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.renace-facts {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgb(8 43 76 / 12%);
+  border: 1px solid rgb(8 43 76 / 12%);
+}
+
+.renace-facts article {
+  min-height: 290px;
+  padding: 28px;
+  background: rgb(255 255 255 / 78%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.renace-facts article > span {
+  color: var(--blue-israel);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+
+.renace-facts article strong {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(50px, 6vw, 86px);
+  line-height: .9;
+  letter-spacing: -.06em;
+}
+
+.renace-facts article p {
+  margin: 18px 0 0;
+  color: rgb(8 43 76 / 58%);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.renace-eligibility {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(92px, 12vw, 150px) 0;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 70px;
+  align-items: end;
+}
+
+.renace-eligibility h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.7vw, 84px);
+  line-height: .94;
+  letter-spacing: -.055em;
+}
+
+.renace-eligibility > p {
+  margin: 0 0 9px;
+  color: rgb(8 43 76 / 62%);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 980px) {
+  .renace-journey {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .renace-step:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .renace-step:nth-child(2n) .renace-connector {
+    display: none;
+  }
+
+  .renace-note,
+  .renace-eligibility {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .renace-hero,
+  .renace-note,
+  .renace-facts,
+  .renace-eligibility {
+    width: calc(100% - 36px);
+  }
+
+  .renace-title {
+    font-size: clamp(54px, 16vw, 84px);
+  }
+
+  .renace-journey {
+    width: calc(100% - 36px);
+    grid-template-columns: 1fr;
+  }
+
+  .renace-step {
+    min-height: 150px;
+    border-right: 0;
+    border-bottom: 1px solid rgb(8 43 76 / 10%);
+  }
+
+  .renace-connector {
+    right: auto;
+    left: 18px;
+    top: auto;
+    bottom: -10px;
+    transform: rotate(90deg);
+  }
+
+  .renace-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .renace-facts article {
+    min-height: 220px;
+  }
+
+  .renace-note h3,
+  .renace-eligibility h3 {
+    font-size: clamp(40px, 12vw, 62px);
+  }
+}
