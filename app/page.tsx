@@ -1,3 +1,4 @@
+import { CoalitionSection } from "@/components/CoalitionSection";
 import { CommunitySection } from "@/components/CommunitySection";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -13,6 +14,7 @@ export default function Home() {
       <PurposeSection />
       <RealitySection />
       <CommunitySection />
+      <CoalitionSection />
       <Footer />
     </main>
   );
