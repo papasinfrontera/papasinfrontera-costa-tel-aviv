@@ -1779,3 +1779,436 @@ button { cursor: pointer; }
     font-size: clamp(48px, 13vw, 72px);
   }
 }
+
+
+/* Sprint 05 — Factibilidad + Trazabilidad */
+
+.feasibility-section {
+  background: #f7f5f0;
+  color: var(--blue-night);
+}
+
+.feasibility-hero {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  min-height: 96svh;
+  padding: clamp(120px, 14vh, 170px) 0 clamp(88px, 11vh, 130px);
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: clamp(48px, 7vw, 100px);
+  align-items: center;
+}
+
+.feasibility-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(58px, 8.2vw, 126px);
+  font-weight: 900;
+  line-height: .9;
+  letter-spacing: -.065em;
+}
+
+.feasibility-title span {
+  display: block;
+}
+
+.feasibility-title span:nth-child(2) {
+  color: var(--blue-israel);
+}
+
+.feasibility-title span:nth-child(3) {
+  color: var(--turquoise);
+}
+
+.feasibility-lead {
+  max-width: 580px;
+  margin: 28px 0 0;
+  color: rgb(8 43 76 / 65%);
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.45;
+}
+
+.feasibility-pillars {
+  display: grid;
+  gap: 1px;
+  background: rgb(8 43 76 / 12%);
+  border: 1px solid rgb(8 43 76 / 12%);
+}
+
+.feasibility-pillar {
+  min-height: 172px;
+  padding: 26px 28px;
+  background: rgb(255 255 255 / 78%);
+  display: grid;
+  align-content: end;
+}
+
+.feasibility-pillar > span {
+  color: var(--blue-israel);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+.feasibility-pillar strong {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.3vw, 52px);
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+.feasibility-pillar p {
+  margin: 12px 0 0;
+  color: rgb(8 43 76 / 62%);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.traceability-section {
+  padding: clamp(94px, 12vw, 160px) max(20px, calc((100vw - 1280px) / 2));
+  background:
+    radial-gradient(circle at 12% 0%, rgb(19 166 166 / 12%), transparent 24%),
+    linear-gradient(180deg, #061d32 0%, #082b4c 100%);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.traceability-heading {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 60px;
+  align-items: end;
+}
+
+.traceability-heading h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(56px, 7.6vw, 118px);
+  line-height: .9;
+  letter-spacing: -.065em;
+}
+
+.traceability-heading > p {
+  margin: 0 0 8px;
+  color: rgb(255 255 255 / 62%);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.traceability-rail {
+  margin-top: clamp(70px, 9vw, 120px);
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  align-items: start;
+  position: relative;
+}
+
+.traceability-step {
+  position: relative;
+  min-width: 0;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+  text-align: center;
+}
+
+.traceability-node {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  z-index: 2;
+}
+
+.traceability-node small {
+  margin-bottom: 9px;
+  color: rgb(255 255 255 / 42%);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.traceability-node i {
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 4px solid #082b4c;
+  box-shadow: 0 0 0 1px rgb(242 177 52 / 72%), 0 0 0 7px rgb(242 177 52 / 7%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.traceability-step > strong {
+  display: block;
+  margin-top: 18px;
+  font-size: 10px;
+  letter-spacing: .08em;
+  line-height: 1.3;
+}
+
+.traceability-line {
+  position: absolute;
+  top: 32px;
+  left: calc(50% + 12px);
+  width: calc(100% - 24px);
+  height: 1px;
+  background: linear-gradient(90deg, rgb(242 177 52 / 55%), rgb(255 255 255 / 15%));
+  z-index: 1;
+}
+
+.traceability-step:hover .traceability-node i,
+.traceability-step:focus-visible .traceability-node i {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 1px rgb(242 177 52 / 95%), 0 0 0 10px rgb(242 177 52 / 10%);
+}
+
+.traceability-step:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 8px;
+}
+
+.traceability-callout {
+  margin-top: clamp(82px, 10vw, 140px);
+  padding-top: 30px;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.traceability-callout span {
+  display: block;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+
+.traceability-callout h4 {
+  margin: 9px 0 0;
+  max-width: 760px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5.4vw, 82px);
+  line-height: .94;
+  letter-spacing: -.055em;
+}
+
+.traceability-callout > p {
+  margin: 0 0 7px;
+  max-width: 390px;
+  color: rgb(255 255 255 / 50%);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.digital-passport {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(100px, 13vw, 170px) 0;
+  display: grid;
+  grid-template-columns: 1fr .82fr;
+  gap: clamp(48px, 8vw, 110px);
+  align-items: center;
+}
+
+.digital-passport-copy h3 {
+  margin: 0;
+  max-width: 720px;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 6.4vw, 96px);
+  line-height: .92;
+  letter-spacing: -.06em;
+}
+
+.digital-passport-copy > p:last-child {
+  max-width: 650px;
+  margin: 26px 0 0;
+  color: rgb(8 43 76 / 64%);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.passport-card {
+  border-radius: 24px;
+  padding: 28px;
+  background:
+    radial-gradient(circle at 90% 0%, rgb(19 166 166 / 22%), transparent 25%),
+    linear-gradient(145deg, #082b4c 0%, #061d32 100%);
+  color: var(--white);
+  box-shadow: 0 28px 80px rgb(8 43 76 / 18%);
+}
+
+.passport-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgb(255 255 255 / 13%);
+}
+
+.passport-top span {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -.03em;
+}
+
+.passport-top small {
+  color: var(--gold);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+.passport-card > strong {
+  display: block;
+  margin-top: 30px;
+  color: rgb(255 255 255 / 48%);
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+
+.passport-id {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 50px);
+  font-weight: 900;
+  letter-spacing: -.045em;
+}
+
+.passport-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+.passport-grid span,
+.passport-grid b {
+  padding: 13px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 9%);
+  font-size: 10px;
+}
+
+.passport-grid span {
+  color: rgb(255 255 255 / 45%);
+  letter-spacing: .08em;
+}
+
+.passport-grid b {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.passport-note {
+  display: block;
+  margin-top: 22px;
+  color: rgb(255 255 255 / 35%);
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+@media (max-width: 980px) {
+  .feasibility-hero,
+  .digital-passport {
+    grid-template-columns: 1fr;
+  }
+
+  .traceability-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .traceability-rail {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 54px;
+  }
+
+  .traceability-step:nth-child(4n) .traceability-line {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .feasibility-hero,
+  .digital-passport {
+    width: calc(100% - 36px);
+  }
+
+  .feasibility-title {
+    font-size: clamp(48px, 14vw, 72px);
+  }
+
+  .traceability-section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .traceability-heading h3 {
+    font-size: clamp(48px, 14vw, 72px);
+  }
+
+  .traceability-rail {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 56px;
+  }
+
+  .traceability-step {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    align-items: center;
+    text-align: left;
+    min-height: 68px;
+    padding: 0;
+  }
+
+  .traceability-node {
+    justify-items: start;
+  }
+
+  .traceability-node small {
+    margin-bottom: 4px;
+  }
+
+  .traceability-step > strong {
+    margin: 0;
+    font-size: 11px;
+  }
+
+  .traceability-line {
+    top: 47px;
+    left: 9px;
+    width: 1px;
+    height: 34px;
+    background: linear-gradient(180deg, rgb(242 177 52 / 55%), rgb(255 255 255 / 13%));
+  }
+
+  .traceability-step:nth-child(4n) .traceability-line {
+    display: block;
+  }
+
+  .traceability-step:last-child .traceability-line {
+    display: none;
+  }
+
+  .traceability-callout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .traceability-callout h4 {
+    font-size: clamp(42px, 12vw, 62px);
+  }
+
+  .digital-passport-copy h3 {
+    font-size: clamp(46px, 13vw, 68px);
+  }
+
+  .passport-card {
+    padding: 22px;
+    border-radius: 18px;
+  }
+}
