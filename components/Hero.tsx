@@ -65,7 +65,7 @@ export function Hero() {
         ))}
       </div>
 
-      <div className="hero-overlay" />
+      <div className={`hero-overlay ${active === 0 ? "hero-overlay--clean" : ""}`} />
 
       <div className="hero-content">
         <p className="hero-eyebrow">{slide.eyebrow}</p>
