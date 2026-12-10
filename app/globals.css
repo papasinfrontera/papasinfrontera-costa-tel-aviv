@@ -1047,3 +1047,308 @@ button { cursor: pointer; }
     flex-wrap: wrap;
   }
 }
+
+
+/* Sprint 03 — Comunidad */
+
+.community-section {
+  background: #071f35;
+  color: var(--white);
+}
+
+.community-stage {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+}
+
+.community-stage-image {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    url("/media/museum-sunset.jpg") center 48% / cover no-repeat,
+    radial-gradient(circle at 78% 25%, rgb(242 177 52 / 48%), transparent 20%),
+    linear-gradient(140deg, #4f98c4 0%, #1b5f8c 38%, #082b4c 100%);
+  transform: scale(1.02);
+}
+
+.community-stage-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgb(3 19 31 / 85%) 0%, rgb(3 19 31 / 55%) 44%, rgb(3 19 31 / 12%) 76%),
+    linear-gradient(180deg, rgb(2 18 30 / 8%) 0%, rgb(2 18 30 / 18%) 45%, rgb(2 18 30 / 78%) 100%);
+}
+
+.community-intro {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 150px 0 clamp(108px, 14vh, 150px);
+  position: relative;
+  z-index: 3;
+}
+
+.community-intro h2 {
+  margin: 0;
+  max-width: 1000px;
+  font-family: var(--font-display);
+  font-size: clamp(58px, 8vw, 126px);
+  line-height: .9;
+  letter-spacing: -.065em;
+  font-weight: 900;
+}
+
+.community-intro h2 span {
+  display: block;
+}
+
+.community-intro > p:last-of-type {
+  max-width: 670px;
+  margin: 28px 0 0;
+  font-size: clamp(17px, 1.45vw, 22px);
+  line-height: 1.45;
+  color: rgb(255 255 255 / 82%);
+}
+
+.community-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.community-hotspot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+  pointer-events: auto;
+  text-align: left;
+}
+
+.hotspot--lighthouse { top: 27%; right: 34%; }
+.hotspot--plaza { top: 60%; right: 24%; }
+.hotspot--education { top: 46%; right: 8%; }
+.hotspot--community { bottom: 20%; right: 43%; }
+
+.hotspot-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 4px solid rgb(255 255 255 / 85%);
+  box-shadow: 0 0 0 7px rgb(242 177 52 / 18%), 0 6px 20px rgb(0 0 0 / 25%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.hotspot-label {
+  display: grid;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgb(5 29 48 / 56%);
+  border: 1px solid rgb(255 255 255 / 16%);
+  backdrop-filter: blur(14px);
+  opacity: .86;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.hotspot-label small {
+  font-size: 9px;
+  letter-spacing: .1em;
+  opacity: .58;
+}
+
+.hotspot-label strong {
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+.community-hotspot:hover .hotspot-dot,
+.community-hotspot:focus-visible .hotspot-dot {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 9px rgb(242 177 52 / 23%), 0 6px 20px rgb(0 0 0 / 25%);
+}
+
+.community-hotspot:hover .hotspot-label,
+.community-hotspot:focus-visible .hotspot-label {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+.community-hotspot:focus-visible,
+.community-card button:focus-visible,
+.community-participate:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+.community-participate {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  background: rgb(5 29 48 / 46%);
+  color: var(--white);
+  backdrop-filter: blur(14px);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.community-participate span {
+  font-size: 18px;
+  color: var(--gold);
+}
+
+.community-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 72vh;
+}
+
+.community-card {
+  position: relative;
+  min-height: 660px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+}
+
+.community-card-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  transition: transform 700ms cubic-bezier(.22,.75,.22,1);
+}
+
+.community-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 32%, rgb(2 18 30 / 18%) 50%, rgb(2 18 30 / 85%) 100%);
+}
+
+.community-card--sunset .community-card-media {
+  background:
+    url("/media/museum-sunset.jpg") center / cover no-repeat,
+    linear-gradient(145deg, #5ea7d0 0%, #2b5c89 46%, #ee9b4f 100%);
+}
+
+.community-card--aerial .community-card-media {
+  background:
+    url("/media/museum-aerial.jpg") center / cover no-repeat,
+    linear-gradient(145deg, #1a6f8e 0%, #0b405f 50%, #e5b875 100%);
+}
+
+.community-card:hover .community-card-media {
+  transform: scale(1.035);
+}
+
+.community-card-copy {
+  width: 100%;
+  padding: 42px clamp(24px, 4vw, 54px);
+}
+
+.community-card-copy > span {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .13em;
+  color: var(--gold);
+}
+
+.community-card-copy h3 {
+  max-width: 540px;
+  margin: 12px 0 22px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4vw, 62px);
+  line-height: .98;
+  letter-spacing: -.05em;
+}
+
+.community-card-copy button {
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 44%);
+  background: transparent;
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .09em;
+}
+
+.community-detail h3 {
+  margin: 4px 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.4vw, 52px);
+  line-height: 1;
+  letter-spacing: -.05em;
+  color: var(--blue-night);
+}
+
+.community-detail p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.65;
+  color: rgb(8 43 76 / 78%);
+}
+
+@media (max-width: 980px) {
+  .community-hotspots {
+    display: none;
+  }
+
+  .community-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .community-card {
+    min-height: 72vh;
+  }
+}
+
+@media (max-width: 640px) {
+  .community-intro {
+    width: calc(100% - 36px);
+    padding-top: 126px;
+    padding-bottom: 116px;
+  }
+
+  .community-intro h2 {
+    font-size: clamp(50px, 15vw, 76px);
+  }
+
+  .community-intro > p:last-of-type {
+    font-size: 17px;
+  }
+
+  .community-card {
+    min-height: 64vh;
+  }
+
+  .community-card-copy {
+    padding: 34px 18px;
+  }
+
+  .community-card-copy h3 {
+    font-size: clamp(36px, 11vw, 54px);
+  }
+}
