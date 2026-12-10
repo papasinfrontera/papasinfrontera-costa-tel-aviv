@@ -4,6 +4,8 @@ export type HeroSlide = {
   body?: string[];
   cta: string;
   tone: "vision" | "purpose" | "philosophy" | "coalition";
+  image: string;
+  position: string;
 };
 
 export const heroSlides: HeroSlide[] = [
@@ -13,6 +15,8 @@ export const heroSlides: HeroSlide[] = [
     body: ["Comunidad de Luz, Fe y Esperanza."],
     cta: "DESCUBRIR LA VISIÓN",
     tone: "vision",
+    image: "/hero/hero-01-territorio.webp",
+    position: "50% 42%",
   },
   {
     eyebrow: "02 / PROPÓSITO",
@@ -20,6 +24,8 @@ export const heroSlides: HeroSlide[] = [
     body: ["Una comunidad para vivir, crecer y permanecer en La Guaira."],
     cta: "CONOCER EL PROPÓSITO",
     tone: "purpose",
+    image: "/hero/hero-02-faro.webp",
+    position: "50% 50%",
   },
   {
     eyebrow: "03 / FILOSOFÍA",
@@ -34,6 +40,8 @@ export const heroSlides: HeroSlide[] = [
     ],
     cta: "CONOCER NUESTRA RAZÓN DE SER",
     tone: "philosophy",
+    image: "/hero/hero-03-comunidad.webp",
+    position: "50% 50%",
   },
   {
     eyebrow: "04 / LAS VOLUNTADES",
@@ -44,6 +52,8 @@ export const heroSlides: HeroSlide[] = [
     ],
     cta: "EXPLORAR COSTA TEL AVIV",
     tone: "coalition",
+    image: "/hero/hero-04-voluntades.webp",
+    position: "50% 50%",
   },
 ];
 
