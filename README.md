@@ -22,3 +22,11 @@ Sitio web oficial en desarrollo para la iniciativa Costa Tel Aviv.
 ## Branches
 - `main`: base estable.
 - `sprint-01`: desarrollo del Hero y sistema visual inicial.
+
+
+## Design engineering
+- Skill incorporada: `emil-design-eng` de Emil Kowalski.
+- Ubicación: `.agents/skills/emil-design-eng/SKILL.md`.
+- Uso: revisión de motion, microinteracciones, drawers, pop-ups, hover/press states y gestos móviles.
+- Regla: el Master Brief de Costa Tel Aviv tiene prioridad sobre cualquier recomendación de la skill.
+- Gate antes de Preview: responsive → accesibilidad → design review → performance → Vercel Preview.
