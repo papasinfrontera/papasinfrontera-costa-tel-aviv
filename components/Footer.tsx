@@ -38,10 +38,10 @@ export function Footer() {
 
         <div>
           <h3>EXPLORAR</h3>
-          <button type="button">Faro-Museo</button>
-          <button type="button">Plan Maestro</button>
-          <button type="button">Transparencia</button>
-          <button type="button">Documentos</button>
+          <a href="#community-gallery">Faro-Museo</a>
+          <button type="button" disabled title="Pendiente de publicación">Plan Maestro · Próximamente</button>
+          <a href="#traceability">Transparencia</a>
+          <button type="button" disabled title="Pendiente de publicación">Documentos · Próximamente</button>
         </div>
 
         <div className="footer-coalition">
@@ -54,9 +54,9 @@ export function Footer() {
       <div className="footer-bottom">
         <span>© Costa Tel Aviv</span>
         <nav aria-label="Enlaces institucionales">
-          <button type="button">Contacto</button>
-          <button type="button">Privacidad</button>
-          <button type="button">Aviso legal</button>
+          <a href="#participate">Participación</a>
+          <button type="button" disabled title="Pendiente de publicación">Privacidad · Próximamente</button>
+          <button type="button" disabled title="Pendiente de publicación">Aviso legal · Próximamente</button>
         </nav>
       </div>
     </footer>

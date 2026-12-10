@@ -6,7 +6,7 @@ La Guaira · Venezuela
 Sitio web oficial en desarrollo para la iniciativa Costa Tel Aviv.
 
 ## Estado
-- Desarrollo activo por bloques aprobables.
+- Master V1.0: integración para revisión, sin publicación en producción.
 - Idioma maestro: Español.
 - Stack: Next.js 16 + React 19 + TypeScript + Tailwind CSS 4.
 - GitHub = fuente única de verdad.
@@ -35,7 +35,9 @@ Sitio web oficial en desarrollo para la iniciativa Costa Tel Aviv.
 
 ## Branches
 - `main`: versión estable y publicada.
-- `sprint-01`: desarrollo actual del Hero y sistema visual inicial.
+- `sprint-01`: Hero aprobado, preservado.
+- `sprint-07-invitation`: ocho bloques previos, preservados.
+- `master-v1-integration`: integración de ocho bloques + Hero aprobado, solo Preview.
 - Cada nuevo bloque debe tener su branch de trabajo antes de integrarse a `main`.
 
 ## Design engineering
