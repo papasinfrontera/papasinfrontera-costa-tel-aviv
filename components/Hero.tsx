@@ -53,9 +53,16 @@ export function Hero() {
       aria-label="Presentación Costa Tel Aviv"
     >
       <div className="hero-visual" aria-hidden="true">
-        <div className="hero-glow" />
-        <div className="hero-horizon" />
-        <div className="hero-light" />
+        {heroSlides.map((item, index) => (
+          <div
+            key={item.image}
+            className={`hero-photo ${index === active ? "is-active" : ""}`}
+            style={{
+              backgroundImage: `url("${item.image}")`,
+              backgroundPosition: item.position,
+            }}
+          />
+        ))}
       </div>
 
       <div className="hero-overlay" />
