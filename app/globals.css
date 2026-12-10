@@ -2919,3 +2919,72 @@ button { cursor: pointer; }
 
 .footer-bottom a { color: inherit; text-decoration: none; }
 .footer-bottom a:hover { color: var(--gold); }
+
+
+/* Master V1.1 — QA: shared dialogs, mobile community and traceability. */
+.drawer-layer { isolation: isolate; }
+.drawer-backdrop { width: 100%; height: 100%; }
+.drawer-panel { box-sizing: border-box; }
+.drawer-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; }
+.drawer-header h2 { min-width: 0; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  .drawer-panel { animation: none; }
+}
+
+.community-mobile-details { display: none; }
+@media (max-width: 980px) {
+  .community-mobile-details {
+    display: block;
+    padding: 32px max(18px, calc((100% - 760px) / 2));
+    background: #071f35;
+    color: var(--white);
+  }
+  .community-mobile-details > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: rgb(255 255 255 / 18%);
+  }
+  .community-mobile-details button {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 68px;
+    padding: 12px;
+    border: 0;
+    background: #082b4c;
+    color: var(--white);
+    text-align: left;
+  }
+  .community-mobile-details button small,
+  .community-mobile-details button span { color: var(--gold); }
+  .community-mobile-details button strong { font-size: 13px; overflow-wrap: anywhere; }
+  .community-mobile-details button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+}
+@media (max-width: 480px) {
+  .community-mobile-details > div { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 641px) {
+  .traceability-rail { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .traceability-step > strong { overflow-wrap: anywhere; }
+  .traceability-line {
+    left: calc(50% + 12px);
+    width: max(0px, calc(50% - 12px));
+  }
+  .traceability-step:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    top: 32px;
+    left: 0;
+    width: max(0px, calc(50% - 12px));
+    height: 1px;
+    background: rgb(242 177 52 / 40%);
+    pointer-events: none;
+  }
+}
+@media (min-width: 641px) and (max-width: 980px) {
+  .traceability-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .traceability-step:nth-child(4n + 1)::before { display: none; }
+}

@@ -106,6 +106,22 @@ export function CommunitySection() {
         </a>
       </div>
 
+      <nav className="community-mobile-details" aria-label="Explorar componentes de la comunidad">
+        <p className="section-index section-index--gold">EXPLORAR COMUNIDAD</p>
+        <div>
+          {([
+            ["lighthouse", "01", "Faro-Museo"],
+            ["plaza", "02", "Plaza de las Naciones"],
+            ["education", "03", "Educación"],
+            ["community", "04", "Vida comunitaria"],
+          ] as const).map(([id, number, label]) => (
+            <button type="button" key={id} onClick={() => setFocus(id)}>
+              <small>{number}</small><strong>{label}</strong><span aria-hidden="true">+</span>
+            </button>
+          ))}
+        </div>
+      </nav>
+
       <div id="community-gallery" className="community-gallery">
         <article className="community-card community-card--sunset">
           <div className="community-card-media" aria-hidden="true" />

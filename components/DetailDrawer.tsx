@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useId, useRef } from "react";
+import { createPortal } from "react-dom";
 
 type DetailDrawerProps = {
   open: boolean;
@@ -10,38 +11,68 @@ type DetailDrawerProps = {
 };
 
 export function DetailDrawer({ open, title, children, onClose }: DetailDrawerProps) {
+  const titleId = useId();
+  const panelRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
+
   useEffect(() => {
     if (!open) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus({ preventScroll: true });
+
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+      }
+      if (event.key === "Tab") {
+        const items = Array.from(panelRef.current?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]'
+        ) ?? []).filter(item => item.getClientRects().length > 0);
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (!first || !last) { event.preventDefault(); return; }
+        if (event.shiftKey && (document.activeElement === first || !panelRef.current?.contains(document.activeElement))) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !panelRef.current?.contains(document.activeElement))) {
+          event.preventDefault(); first.focus();
+        }
+      }
     };
     document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
     };
-  }, [open, onClose]);
+  }, [open]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div className="drawer-layer" role="presentation">
-      <button className="drawer-backdrop" aria-label="Cerrar detalle" onClick={onClose} />
+      <button type="button" tabIndex={-1} className="drawer-backdrop" aria-label="Cerrar detalle" onClick={onClose} />
       <section
+        ref={panelRef}
         className="drawer-panel"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="drawer-title"
+        aria-labelledby={titleId}
       >
         <div className="drawer-header">
-          <h2 id="drawer-title">{title}</h2>
-          <button className="drawer-close" onClick={onClose} aria-label="Cerrar">
+          <h2 id={titleId}>{title}</h2>
+          <button ref={closeRef} type="button" className="drawer-close" onClick={onClose} aria-label="Cerrar">
             ×
           </button>
         </div>
         <div className="drawer-body">{children}</div>
       </section>
-    </div>
+    </div>,
+    document.body
   );
 }

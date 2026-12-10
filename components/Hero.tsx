@@ -17,10 +17,10 @@ export function Hero() {
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (media.matches) return;
+    if (media.matches || drawerOpen) return;
     const timer = window.setInterval(() => goTo(active + 1), AUTOPLAY_MS);
     return () => window.clearInterval(timer);
-  }, [active, goTo]);
+  }, [active, goTo, drawerOpen]);
 
   const onTouchStart = (event: React.TouchEvent) => {
     touchStart.current = event.touches[0]?.clientX ?? null;
