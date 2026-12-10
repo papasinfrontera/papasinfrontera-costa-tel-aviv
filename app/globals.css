@@ -111,8 +111,7 @@ button { cursor: pointer; }
   transition: background-color 500ms ease;
 }
 
-.hero-visual,
-.hero-overlay {
+.hero-visual {
   position: absolute;
   inset: 0;
 }
@@ -124,15 +123,6 @@ button { cursor: pointer; }
   transition: transform 1400ms cubic-bezier(.2,.75,.25,1);
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(circle at 80% 18%, rgb(255 255 255 / 10%), transparent 24%),
-    linear-gradient(180deg, transparent 15%, rgb(1 18 35 / 55%) 72%, rgb(1 18 35 / 78%));
-}
 
 .hero--vision .hero-visual {
   background:
@@ -1079,16 +1069,7 @@ button { cursor: pointer; }
   transform: scale(1);
 }
 
-.hero-overlay {
-  z-index: -2;
-  background:
-    linear-gradient(90deg, rgb(2 19 34 / 74%) 0%, rgb(2 19 34 / 48%) 42%, rgb(2 19 34 / 12%) 74%, transparent 100%),
-    linear-gradient(180deg, rgb(2 19 34 / 30%) 0%, transparent 30%, rgb(2 19 34 / 58%) 100%);
-}
 
-.hero::after {
-  display: none;
-}
 
 .hero-content {
   position: relative;
@@ -1132,11 +1113,6 @@ button { cursor: pointer; }
     transform: scale(1);
   }
 
-  .hero-overlay {
-    background:
-      linear-gradient(180deg, rgb(2 19 34 / 38%) 0%, rgb(2 19 34 / 14%) 30%, rgb(2 19 34 / 74%) 74%, rgb(2 19 34 / 86%) 100%),
-      linear-gradient(90deg, rgb(2 19 34 / 44%), transparent 88%);
-  }
 
   .hero-title-wrap {
     max-width: 100%;
@@ -1155,55 +1131,3 @@ button { cursor: pointer; }
 }
 
 
-/* Hero 01 — clean photo treatment: no global left darkening */
-.hero-overlay--clean {
-  background:
-    linear-gradient(180deg, rgb(2 19 34 / 12%) 0%, transparent 34%, rgb(2 19 34 / 20%) 100%);
-}
-
-.hero--vision .hero-content {
-  isolation: isolate;
-}
-
-.hero--vision .hero-content::before {
-  content: "";
-  position: absolute;
-  left: -24px;
-  bottom: clamp(88px, 10vh, 122px);
-  width: min(760px, 72vw);
-  height: clamp(260px, 38vh, 430px);
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 32px;
-  background: radial-gradient(
-    ellipse at 24% 58%,
-    rgb(2 19 34 / 34%) 0%,
-    rgb(2 19 34 / 24%) 38%,
-    rgb(2 19 34 / 10%) 66%,
-    transparent 82%
-  );
-  filter: blur(8px);
-}
-
-@media (max-width: 760px) {
-  .hero-overlay--clean {
-    background:
-      linear-gradient(180deg, rgb(2 19 34 / 14%) 0%, transparent 28%, rgb(2 19 34 / 26%) 100%);
-  }
-
-  .hero--vision .hero-content::before {
-    left: -14px;
-    bottom: 82px;
-    width: calc(100% + 28px);
-    height: 310px;
-    border-radius: 24px;
-    background: radial-gradient(
-      ellipse at 22% 62%,
-      rgb(2 19 34 / 40%) 0%,
-      rgb(2 19 34 / 28%) 42%,
-      rgb(2 19 34 / 10%) 72%,
-      transparent 88%
-    );
-    filter: blur(6px);
-  }
-}
