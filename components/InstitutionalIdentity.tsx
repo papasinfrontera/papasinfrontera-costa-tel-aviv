@@ -12,6 +12,10 @@ const statements = [
 type Filter = "all" | typeof statements[number]["id"];
 const IdentityContext = createContext<((trigger: HTMLElement)=>void) | null>(null);
 
+export function useInstitutionalIdentity() {
+  return useContext(IdentityContext);
+}
+
 export function IdentityLink({variant}: {variant:"coalition"|"footer"}) {
   const open = useContext(IdentityContext);
   return <a href="#identidad-institucional" aria-haspopup="dialog" aria-controls="identidad-institucional"

@@ -1,0 +1,54 @@
+/* Fixed transparent overlay: never changes document flow or hero geometry. */
+.header:global(.site-header) {
+  --motion: 0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:start;
+  gap:8px;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+.brand {
+  --first-width:0px;
+  --second-width:0px;
+  --word-gap:.28em;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  min-height:44px;
+  width:max-content;
+  max-width:100%;
+  font-family:var(--font-display);
+  font-size:24px;
+  font-weight:800;
+  line-height:1.12;
+  letter-spacing:-.015em;
+  color:#fff;
+  text-decoration:none;
+  text-shadow:0 1px 2px rgb(8 43 76 / 95%),0 0 5px rgb(8 43 76 / 65%);
+  transform:translateY(calc(-6px * var(--motion))) scale(calc(1 - .10 * var(--motion)));
+  transform-origin:top left;
+}
+.brand span { display:block; flex:none; white-space:nowrap; }
+.project { justify-self:start; }
+.coalition { justify-self:center; align-items:center; transform-origin:top center; }
+.menu { justify-self:end; align-self:start; }
+.brand:focus-visible { outline:2px solid #f2b134; outline-offset:5px; border-radius:2px; }
+@media(min-width:1000px) {
+  .brand { flex-direction:row; align-items:flex-start; justify-content:flex-start; gap:var(--word-gap); height:2.24em; min-height:0; transform:translateY(calc(-8px * var(--motion))) scale(calc(1 - .22 * var(--motion))); }
+  .project span:nth-child(2) { transform:translate(calc((var(--first-width) + var(--word-gap)) * (var(--motion) - 1)),calc(1.12em * (1 - var(--motion)))); }
+  .coalition span:first-child { transform:translateX(calc((var(--second-width) + var(--word-gap)) * .5 * (1 - var(--motion)))); }
+  .coalition span:nth-child(2) { transform:translate(calc((var(--first-width) + var(--word-gap)) * -.5 * (1 - var(--motion))),calc(1.12em * (1 - var(--motion)))); }
+}
+@media(max-width:999px) {
+  .brand { font-size:20px; }
+}
+@media(max-width:760px) {
+  .header:global(.site-header) { padding:20px 16px; gap:6px; }
+  .brand { font-size:14px; transform:translateY(calc(-5px * var(--motion))) scale(calc(1 - .10 * var(--motion))); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .header:global(.site-header) { --motion:0 !important; }
+}

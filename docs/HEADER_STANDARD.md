@@ -1,0 +1,3 @@
+# MASTER V1.6.2 — Transparent Motion Header
+
+Header stays fixed and fully transparent, without glass, bar, backdrop or layout offset. Both identities use Montserrat Extra Bold, equal sizes and white with subtle dark text shadow. Initial two-line layout; desktop >=1000px morphs to one line over the first 180px of scroll; tablet/mobile keep two lines and move upward together with a slight scale reduction. Reverse on return to top. Respect reduced motion. Existing hamburger and all page content remain unchanged. Coalition name opens the same institutional Master Modal via its existing provider. Costa Tel Aviv returns to #vision.
