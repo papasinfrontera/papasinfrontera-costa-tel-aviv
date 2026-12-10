@@ -4,6 +4,7 @@ import { FeasibilitySection } from "@/components/FeasibilitySection";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { InvitationSection } from "@/components/InvitationSection";
 import { PurposeSection } from "@/components/PurposeSection";
 import { RealitySection } from "@/components/RealitySection";
 import { VenezuelaRenaceSection } from "@/components/VenezuelaRenaceSection";
@@ -19,6 +20,7 @@ export default function Home() {
       <CoalitionSection />
       <FeasibilitySection />
       <VenezuelaRenaceSection />
+      <InvitationSection />
       <Footer />
     </main>
   );
