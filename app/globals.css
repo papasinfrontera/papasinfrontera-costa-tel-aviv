@@ -3017,3 +3017,32 @@ button { cursor: pointer; }
 @media (max-width: 640px) {
   .invitation-title { font-size: clamp(28px, 12vw, 68px); }
 }
+
+
+/* Master V1.2 — approved typography refinement only.
+   Preserve every main heading, image, CTA and non-Hero lead. */
+.hero-body p {
+  font-size: 30px;
+  font-weight: 600;
+  color: #fff;
+  opacity: 1;
+}
+.section-index {
+  font-size: 20px;
+  letter-spacing: .08em;
+  opacity: 1;
+  overflow-wrap: anywhere;
+}
+.section-index--dark { color: var(--blue-night); }
+.detail-kicker,
+.coalition-manifesto-kicker {
+  font-size: 18px;
+  letter-spacing: .08em;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .hero-body p { font-size: 22px; }
+  .section-index,
+  .detail-kicker,
+  .coalition-manifesto-kicker { font-size: 16px; }
+}
