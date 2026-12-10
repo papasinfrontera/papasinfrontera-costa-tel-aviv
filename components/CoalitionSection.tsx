@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { IdentityLink } from "@/components/InstitutionalIdentity";
 import { DetailDrawer } from "@/components/DetailDrawer";
 
 const actors = [
@@ -36,6 +37,7 @@ export function CoalitionSection() {
           <button className="coalition-primary" onClick={() => setOpen(true)}>
             CONOCER LA FILOSOFÍA <span aria-hidden="true">+</span>
           </button>
+          <IdentityLink variant="coalition" />
         </div>
 
         <div className="coalition-network" aria-label="Red de voluntades">

@@ -1,3 +1,4 @@
+import { IdentityProvider } from "@/components/InstitutionalIdentity";
 import { CoalitionSection } from "@/components/CoalitionSection";
 import { CommunitySection } from "@/components/CommunitySection";
 import { FeasibilitySection } from "@/components/FeasibilitySection";
@@ -11,6 +12,7 @@ import { VenezuelaRenaceSection } from "@/components/VenezuelaRenaceSection";
 
 export default function Home() {
   return (
+    <IdentityProvider>
     <main>
       <Header />
       <Hero />
@@ -23,5 +25,6 @@ export default function Home() {
       <InvitationSection />
       <Footer />
     </main>
+    </IdentityProvider>
   );
 }

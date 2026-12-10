@@ -1,3 +1,5 @@
+import { IdentityLink } from "@/components/InstitutionalIdentity";
+
 export function Footer() {
   return (
     <footer className="site-footer">
@@ -48,6 +50,7 @@ export function Footer() {
           <h3>COALICIÓN HUMANITARIA</h3>
           <p>Gran articulador de voluntades.</p>
           <a href="#coalition">CONOCER LA COALICIÓN →</a>
+          <IdentityLink variant="footer" />
         </div>
       </div>
 
