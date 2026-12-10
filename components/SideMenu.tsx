@@ -65,7 +65,14 @@ export function SideMenu({ open, onClose }: SideMenuProps) {
 
   return (
     <dialog id="navigation-menu" ref={dialogRef} className={`menu-layer smart-menu ${open ? "is-open" : ""}`}
-      aria-labelledby="navigation-title" onCancel={e=>{e.preventDefault();onClose();}}>
+      aria-labelledby="navigation-title" onCancel={e=>{e.preventDefault();onClose();}}
+      onKeyDown={e=>{
+        if(e.key!=="Tab") return;
+        const controls=Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>("button:not([tabindex='-1']):not(:disabled)"));
+        const first=controls[0], last=controls[controls.length-1];
+        if(e.shiftKey && document.activeElement===first){e.preventDefault();last?.focus();}
+        else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first?.focus();}
+      }}>
       <button type="button" className="menu-backdrop" aria-label="Cerrar menú al pulsar fuera" tabIndex={-1} onClick={onClose} />
       <aside className="menu-panel" aria-label="Navegación principal">
         <div className="menu-topline">
