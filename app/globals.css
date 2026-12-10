@@ -3012,3 +3012,8 @@ button { cursor: pointer; }
   .coalition-wrap { grid-template-columns: minmax(0, 1fr); }
 }
 .menu-layer { overflow: hidden; }
+
+/* QA — fit the invitation headline without mobile viewport expansion. */
+@media (max-width: 640px) {
+  .invitation-title { font-size: clamp(28px, 12vw, 68px); }
+}
