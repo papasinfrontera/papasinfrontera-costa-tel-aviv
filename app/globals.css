@@ -2988,3 +2988,27 @@ button { cursor: pointer; }
   .traceability-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .traceability-step:nth-child(4n + 1)::before { display: none; }
 }
+
+
+/* QA — constrain grid intrinsic sizes with real web fonts loaded. */
+.feasibility-copy, .coalition-copy { min-width: 0; container-type: inline-size; }
+.feasibility-hero > *, .coalition-wrap > * { min-width: 0; }
+.feasibility-title { font-size: clamp(28px, 12cqw, 126px); }
+.coalition-title { font-size: clamp(28px, 12cqw, 112px); }
+.feasibility-pillar { min-width: 0; }
+.feasibility-pillar strong { overflow-wrap: anywhere; }
+@media (min-width: 981px) {
+  .feasibility-hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+}
+@media (max-width: 980px) {
+  .feasibility-hero { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 1041px) {
+  .coalition-wrap { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
+  .coalition-network { min-height: 0; }
+  .coalition-node { width: min(190px, 31%); }
+}
+@media (max-width: 1040px) {
+  .coalition-wrap { grid-template-columns: minmax(0, 1fr); }
+}
+.menu-layer { overflow: hidden; }
