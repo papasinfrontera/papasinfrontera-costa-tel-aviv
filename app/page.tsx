@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { PurposeSection } from "@/components/PurposeSection";
 import { RealitySection } from "@/components/RealitySection";
+import { VenezuelaRenaceSection } from "@/components/VenezuelaRenaceSection";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <CommunitySection />
       <CoalitionSection />
       <FeasibilitySection />
+      <VenezuelaRenaceSection />
       <Footer />
     </main>
   );
