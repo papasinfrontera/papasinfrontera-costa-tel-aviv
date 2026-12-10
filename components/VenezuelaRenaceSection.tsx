@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DetailDrawer } from "@/components/DetailDrawer";
+import { DetailModal } from "@/components/DetailModal";
 
 const journey = [
   ["01", "PROYECTO", "Costa Tel Aviv"],
@@ -92,7 +92,7 @@ export function VenezuelaRenaceSection() {
         </p>
       </div>
 
-      <DetailDrawer open={open} title="Venezuela Renace — referencia de programa vigente" onClose={() => setOpen(false)}>
+      <DetailModal section="07 · VENEZUELA RENACE" open={open} title="Venezuela Renace — referencia de programa vigente" onClose={() => setOpen(false)}>
         <div className="detail-stack">
           <article>
             <span className="detail-kicker">OBJETIVO</span>
@@ -132,7 +132,7 @@ export function VenezuelaRenaceSection() {
             </p>
           </article>
         </div>
-      </DetailDrawer>
+      </DetailModal>
     </section>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { heroSlides } from "@/data/site";
-import { DetailDrawer } from "@/components/DetailDrawer";
+import { DetailModal } from "@/components/DetailModal";
 
 const AUTOPLAY_MS = 7000;
 
@@ -105,7 +105,7 @@ export function Hero() {
         <span>{String(heroSlides.length).padStart(2, "0")}</span>
       </div>
 
-      <DetailDrawer
+      <DetailModal section="01 · VISIÓN"
         open={drawerOpen}
         title={active === 1 ? "Nuestra razón de ser" : active === 3 ? "Coalición Humanitaria" : "Propósito"}
         onClose={() => setDrawerOpen(false)}
@@ -128,7 +128,7 @@ export function Hero() {
             capacidades, conocimiento y cooperación alrededor de un propósito común.
           </p>
         )}
-      </DetailDrawer>
+      </DetailModal>
     </section>
   );
 }

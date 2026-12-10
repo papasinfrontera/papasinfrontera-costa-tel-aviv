@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DetailDrawer } from "@/components/DetailDrawer";
+import { DetailModal } from "@/components/DetailModal";
 
 const traceSteps = [
   {
@@ -172,7 +172,7 @@ export function FeasibilitySection() {
         </div>
       </div>
 
-      <DetailDrawer open={overviewOpen} title="Modelo de factibilidad" onClose={() => setOverviewOpen(false)}>
+      <DetailModal section="06 · FACTIBILIDAD" open={overviewOpen} title="Modelo de factibilidad" onClose={() => setOverviewOpen(false)}>
         <div className="detail-stack">
           <article>
             <span className="detail-kicker">FACTIBILIDAD</span>
@@ -199,16 +199,16 @@ export function FeasibilitySection() {
             </p>
           </article>
         </div>
-      </DetailDrawer>
+      </DetailModal>
 
       {activeStep && (
-        <DetailDrawer open title={`${activeStep.number} · ${activeStep.label}`} onClose={() => setActiveStep(null)}>
+        <DetailModal section="06 · FACTIBILIDAD" open title={`${activeStep.number} · ${activeStep.label}`} onClose={() => setActiveStep(null)}>
           <div className="community-detail">
             <span className="detail-kicker">RUTA DE LA LUZ</span>
             <h3>{activeStep.title}</h3>
             <p>{activeStep.text}</p>
           </div>
-        </DetailDrawer>
+        </DetailModal>
       )}
     </section>
   );

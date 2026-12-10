@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DetailDrawer } from "@/components/DetailDrawer";
+import { DetailModal } from "@/components/DetailModal";
 
 type Focus = "lighthouse" | "plaza" | "education" | "community" | null;
 
@@ -143,13 +143,13 @@ export function CommunitySection() {
       </div>
 
       {selected && (
-        <DetailDrawer open title={selected.title} onClose={() => setFocus(null)}>
+        <DetailModal section="04 · COMUNIDAD" open title={selected.title} onClose={() => setFocus(null)}>
           <div className="community-detail">
             <span className="detail-kicker">{selected.kicker}</span>
             <h3>{selected.headline}</h3>
             <p>{selected.body}</p>
           </div>
-        </DetailDrawer>
+        </DetailModal>
       )}
     </section>
   );

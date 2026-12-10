@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { DetailDrawer } from "@/components/DetailDrawer";
+import { DetailModal } from "@/components/DetailModal";
 
 type ParticipationMode =
   | "resources"
@@ -168,17 +168,17 @@ export function InvitationSection() {
       </div>
 
       {selected && (
-        <DetailDrawer open title={selected.title} onClose={() => setMode(null)}>
+        <DetailModal section="08 · INVITACIÓN" open title={selected.title} onClose={() => setMode(null)}>
           <div className="community-detail">
             <span className="detail-kicker">PARTICIPAR</span>
             <h3>{selected.title}</h3>
             <p>{selected.body}</p>
             <div className="participation-detail-note">{selected.note}</div>
           </div>
-        </DetailDrawer>
+        </DetailModal>
       )}
 
-      <DetailDrawer open={contactOpen} title="Apoyar esta visión" onClose={() => setContactOpen(false)}>
+      <DetailModal section="08 · INVITACIÓN" open={contactOpen} title="Apoyar esta visión" onClose={() => setContactOpen(false)}>
         <div className="detail-stack">
           <article>
             <span className="detail-kicker">AHORA</span>
@@ -207,7 +207,7 @@ export function InvitationSection() {
             </p>
           </article>
         </div>
-      </DetailDrawer>
+      </DetailModal>
     </section>
   );
 }

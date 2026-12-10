@@ -254,8 +254,7 @@ button { cursor: pointer; }
 
 .hero-cta:focus-visible,
 .menu-trigger:focus-visible,
-.menu-link:focus-visible,
-.drawer-close:focus-visible {
+.menu-link:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
@@ -339,8 +338,7 @@ button { cursor: pointer; }
   letter-spacing: .12em;
 }
 
-.menu-close,
-.drawer-close {
+.menu-close {
   border: 0;
   background: transparent;
   color: currentColor;
@@ -401,60 +399,6 @@ button { cursor: pointer; }
   opacity: .65;
 }
 
-.drawer-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-}
-
-.drawer-backdrop {
-  position: absolute;
-  inset: 0;
-  border: 0;
-  background: rgb(1 17 29 / 62%);
-}
-
-.drawer-panel {
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: min(560px, 100%);
-  background: var(--white);
-  color: var(--blue-night);
-  padding: 26px clamp(24px, 4vw, 48px);
-  box-shadow: -24px 0 80px rgb(0 0 0 / 18%);
-  animation: drawer-in 280ms cubic-bezier(.22,.75,.22,1);
-}
-
-.drawer-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-  border-bottom: 1px solid rgb(8 43 76 / 12%);
-  padding-bottom: 20px;
-}
-
-.drawer-header h2 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(28px, 4vw, 52px);
-  line-height: .98;
-  letter-spacing: -.05em;
-}
-
-.drawer-body {
-  padding-top: 34px;
-  font-size: 18px;
-  line-height: 1.6;
-  color: rgb(8 43 76 / 82%);
-}
-
-@keyframes drawer-in {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
-}
 
 @media (max-width: 760px) {
   .site-header {
@@ -508,9 +452,6 @@ button { cursor: pointer; }
     font-size: clamp(25px, 8vw, 40px);
   }
 
-  .drawer-panel {
-    width: 100%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2912,7 +2853,7 @@ button { cursor: pointer; }
 
 /* Master V1.0 — integration only */
 .community-participate, .coalition-action > a { text-decoration: none; }
-.drawer-panel { overflow-y: auto; overscroll-behavior: contain; }
+
 .menu-panel { overflow-y: auto; }
 .site-footer button:disabled { cursor: default; opacity: .5; }
 .site-footer button:disabled:hover { color: inherit; }
@@ -2922,14 +2863,11 @@ button { cursor: pointer; }
 
 
 /* Master V1.1 — QA: shared dialogs, mobile community and traceability. */
-.drawer-layer { isolation: isolate; }
-.drawer-backdrop { width: 100%; height: 100%; }
-.drawer-panel { box-sizing: border-box; }
-.drawer-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; }
-.drawer-header h2 { min-width: 0; overflow-wrap: anywhere; }
-@media (prefers-reduced-motion: reduce) {
-  .drawer-panel { animation: none; }
-}
+
+
+
+
+
 
 .community-mobile-details { display: none; }
 @media (max-width: 980px) {

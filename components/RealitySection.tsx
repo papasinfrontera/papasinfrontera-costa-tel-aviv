@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DetailDrawer } from "@/components/DetailDrawer";
+import { DetailModal } from "@/components/DetailModal";
 
 const stats = [
   { value: "1.020", label: "VIVIENDAS" },
@@ -50,7 +50,7 @@ export function RealitySection() {
         <div className="reality-water" />
       </div>
 
-      <DetailDrawer open={open} title="Una plataforma real" onClose={() => setOpen(false)}>
+      <DetailModal section="03 · REALIDAD" open={open} title="Una plataforma real" onClose={() => setOpen(false)}>
         <div className="detail-stack">
           <article>
             <span className="detail-kicker">EXPERIENCIA</span>
@@ -79,7 +79,7 @@ export function RealitySection() {
             </p>
           </article>
         </div>
-      </DetailDrawer>
+      </DetailModal>
     </section>
   );
 }

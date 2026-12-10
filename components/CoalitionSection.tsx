@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { IdentityLink } from "@/components/InstitutionalIdentity";
-import { DetailDrawer } from "@/components/DetailDrawer";
+import { DetailModal } from "@/components/DetailModal";
 
 const actors = [
   { id: "humanitarian", label: "ONG Y FUNDACIONES", note: "Acción humanitaria · programas · acompañamiento" },
@@ -92,7 +92,7 @@ export function CoalitionSection() {
         </a>
       </div>
 
-      <DetailDrawer open={open} title="Una coalición abierta de capacidades" onClose={() => setOpen(false)}>
+      <DetailModal section="05 · COALICIÓN HUMANITARIA" open={open} title="Una coalición abierta de capacidades" onClose={() => setOpen(false)}>
         <div className="detail-stack">
           <article>
             <span className="detail-kicker">FILOSOFÍA</span>
@@ -132,7 +132,7 @@ export function CoalitionSection() {
             </p>
           </article>
         </div>
-      </DetailDrawer>
+      </DetailModal>
     </section>
   );
 }

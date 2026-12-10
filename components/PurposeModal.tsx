@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { MasterModal } from "./MasterModal";
 import styles from "./PurposeModal.module.css";
 
 export const purposeLabels = ["NUESTRA RAZÓN DE SER", "LA GENTE DE LA GUAIRA", "EL POTENCIAL DEL LITORAL OESTE"] as const;
@@ -34,38 +34,15 @@ const sectors: {icon: IconName; title: string; text: string}[] = [
 ];
 
 export function PurposeModal({active,onChange}: {active: number | null; onChange: (index: number | null) => void}) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const bodyRef = useRef<HTMLDivElement>(null);
-  const isOpen = active !== null;
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!isOpen || !dialog) return;
-    const previousFocus = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    const previousRootOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    dialog.showModal();
-    closeRef.current?.focus({preventScroll:true});
-    return () => {
-      if (dialog.open) dialog.close();
-      document.body.style.overflow = previousOverflow;
-      document.documentElement.style.overflow = previousRootOverflow;
-      previousFocus?.focus({preventScroll:true});
-    };
-  }, [isOpen]);
-  useEffect(() => { if (bodyRef.current) bodyRef.current.scrollTop = 0; }, [active]);
   const index = active ?? 0;
   return (
-    <dialog ref={dialogRef} className={styles.modal} aria-labelledby="purpose-modal-title"
-      onCancel={e => {e.preventDefault();onChange(null);}}
-      onClick={e => {if(e.target === e.currentTarget) {const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) onChange(null);}}}>
-      <header className={styles.header}>
-        <span>COSTA TEL AVIV / 0{index+1}</span>
-        <button ref={closeRef} type="button" className={styles.close} aria-label="Cerrar" onClick={()=>onChange(null)}>×</button>
-      </header>
-      <div ref={bodyRef} className={styles.body} tabIndex={0} aria-label="Contenido de la ventana">
+    <MasterModal open={active!==null} onClose={()=>onChange(null)} labelledBy="purpose-modal-title"
+      headerLabel={<>COSTA TEL AVIV / 0{index+1}</>} resetKey={active} kind="purpose"
+      footer={<footer className={styles.footer}>
+        <button type="button" onClick={()=>onChange((index+2)%3)}>← Anterior</button>
+        <div className={styles.dots} aria-label="Navegación entre ventanas">{purposeLabels.map((label,i)=><button type="button" key={label} aria-label={label} aria-current={i===index?"step":undefined} onClick={()=>onChange(i)}><span/></button>)}</div>
+        <button type="button" onClick={()=>onChange((index+1)%3)}>Siguiente →</button>
+      </footer>}>
         <div className={styles.intro}>
           <p className={styles.kicker}>{["IDENTIDAD INSTITUCIONAL","IMPACTO HUMANO · LA GUAIRA","DESARROLLO ECONÓMICO Y TERRITORIAL"][index]}</p>
           <h2 id="purpose-modal-title" className={styles.title}>{index===0?<><span>NUESTRA</span><span>RAZÓN DE SER.</span></>:index===1?<><span>SU GENTE.</span><span>SU TIERRA.</span><span>SU HOGAR.</span></>:<><span>LITORAL OESTE.</span><span>PRODUCTIVO.</span></>}</h2>
@@ -104,12 +81,6 @@ export function PurposeModal({active,onChange}: {active: number | null; onChange
         </div>}
         {index===1&&<p className={styles.conclusion}>Reconstruir hogares. Preservar comunidades.</p>}
         {index===2&&<div className={styles.conclusion}><div className={styles.equation}><span>VIVIENDA</span><b>+</b><span>EMPLEO</span><b>+</b><span>DESARROLLO</span></div><p>Una comunidad con futuro propio.</p></div>}
-      </div>
-      <footer className={styles.footer}>
-        <button type="button" onClick={()=>onChange((index+2)%3)}>← Anterior</button>
-        <div className={styles.dots} aria-label="Navegación entre ventanas">{purposeLabels.map((label,i)=><button type="button" key={label} aria-label={label} aria-current={i===index?"step":undefined} onClick={()=>onChange(i)}><span/></button>)}</div>
-        <button type="button" onClick={()=>onChange((index+1)%3)}>Siguiente →</button>
-      </footer>
-    </dialog>
+    </MasterModal>
   );
 }
