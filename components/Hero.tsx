@@ -108,19 +108,19 @@ export function Hero() {
 
       <DetailDrawer
         open={drawerOpen}
-        title={active === 2 ? "Nuestra razón de ser" : active === 3 ? "Coalición Humanitaria" : "Propósito"}
+        title={active === 1 ? "Nuestra razón de ser" : active === 3 ? "Coalición Humanitaria" : "Propósito"}
         onClose={() => setDrawerOpen(false)}
       >
         {active === 1 && (
           <p>
-            Costa Tel Aviv propone una comunidad para vivir, crecer y permanecer en La Guaira,
-            integrando vivienda, arraigo y oportunidades.
+            La filosofía humanitaria parte de una idea sencilla: las diferencias no deben impedir
+            que distintas voluntades se unan cuando existe una necesidad humana real.
           </p>
         )}
         {active === 2 && (
           <p>
-            La filosofía humanitaria parte de una idea sencilla: las diferencias no deben impedir
-            que distintas voluntades se unan cuando existe una necesidad humana real.
+            Costa Tel Aviv propone una comunidad para vivir, crecer y permanecer en La Guaira,
+            integrando vivienda, arraigo y oportunidades.
           </p>
         )}
         {active === 3 && (
