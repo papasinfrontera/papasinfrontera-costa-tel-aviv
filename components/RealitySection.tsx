@@ -43,7 +43,7 @@ function ProjectIcon({name}:{name:string}) {
 export function RealitySection() {
   const [active, setActive] = useState<number | null>(null);
   const [gallery, setGallery] = useState(0);
-  const [territoryView, setTerritoryView] = useState<"aerial" | "map">("aerial");
+  const [territoryView, setTerritoryView] = useState<"aerial" | "map" | "croquis">("croquis");
   const [planView, setPlanView] = useState<"territory" | "vision">("territory");
   const item = active !== null && active >= 0 ? modules[active] : null;
   const pictures = [
@@ -52,7 +52,7 @@ export function RealitySection() {
     ["/hero/hero-03-comunidad.webp","Vida comunitaria · visualización conceptual"],
     ["/hero/hero-04-voluntades.webp","Espacios de encuentro · visualización conceptual"],
   ];
-  function select(index:number) { setGallery(0); setTerritoryView("aerial"); setPlanView("territory"); setActive(index); }
+  function select(index:number) { setGallery(0); setTerritoryView("croquis"); setPlanView("territory"); setActive(index); }
   const previous = () => select(Math.max(-1,(active??-1)-1));
   const next = () => select(Math.min(7,(active??-1)+1));
   const navButtons = (top:boolean) => <nav className={top?"pe-nav-top":"pe-nav-bottom"} aria-label={top?"Navegación superior":"Navegación inferior"}><button type="button" aria-label="Ficha anterior" disabled={active===-1} onClick={previous}>←{!top&&<span> Anterior</span>}</button>{!top&&<div className="pe-progress"><strong aria-live="polite">{(active??-1)+2} / 9</strong><div aria-label="Seleccionar ficha">{Array.from({length:9},(_,i)=><button key={i} type="button" aria-label={i===0?"Resumen":modules[i-1].label} aria-current={active===i-1?"step":undefined} onClick={()=>select(i-1)}><span/></button>)}</div></div>}<button type="button" aria-label="Ficha siguiente" disabled={active===7} onClick={next}>{!top&&<span>Siguiente </span>}→</button></nav>;
@@ -95,9 +95,10 @@ export function RealitySection() {
             <div className="pe-media-slot">{active===0 ? <div className="pe-sprint02">
               <div className="pe-view-switch" aria-label="Vistas de ubicación">
                 <button type="button" aria-pressed={territoryView==="aerial"} onClick={()=>setTerritoryView("aerial")}>Vista aérea</button>
+                <button type="button" aria-pressed={territoryView==="croquis"} onClick={()=>setTerritoryView("croquis")}>Croquis de ubicación</button>
                 <button type="button" aria-pressed={territoryView==="map"} onClick={()=>setTerritoryView("map")}>Mapa regional</button>
               </div>
-              {territoryView==="aerial" ? <figure><img src="/hero/hero-01-territorio.webp" alt="Fotografía aérea del Litoral Oeste y el desarrollo Costalinda"/><figcaption>Fotografía original del territorio · Litoral Oeste.</figcaption></figure> : <figure><iframe title="Mapa regional de Punta Tarma, La Guaira" src="https://maps.google.com/maps?q=Punta%20Tarma%2C%20La%20Guaira%2C%20Venezuela&z=12&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/><figcaption>Mapa regional orientativo; no delimita el predio ni certifica su ubicación catastral.</figcaption></figure>}
+              {territoryView==="aerial" ? <figure><img src="/hero/hero-01-territorio.webp" alt="Fotografía aérea del Litoral Oeste y el desarrollo Costalinda"/><figcaption>Fotografía original del territorio · Litoral Oeste.</figcaption></figure> : territoryView==="croquis" ? <figure><a href="/hero/croquis-ubicacion.svg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar croquis original"><img src="/hero/croquis-ubicacion.svg" alt="Croquis de ubicación original: ruta costera desde el aeropuerto de Maiquetía hasta Costalinda II, 22 km aproximadamente"/></a><figcaption>Croquis original aportado por el promotor · ruta referencial. <a href="/hero/croquis-ubicacion.svg" target="_blank" rel="noopener noreferrer">Ampliar croquis ↗</a></figcaption></figure> : <figure><iframe title="Mapa regional de Punta Tarma, La Guaira" src="https://maps.google.com/maps?q=Punta%20Tarma%2C%20La%20Guaira%2C%20Venezuela&z=12&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/><figcaption>Mapa regional orientativo; no delimita el predio ni certifica su ubicación catastral.</figcaption></figure>}
               <div className="pe-sprint-metrics">
                 <div><strong>22 km</strong><span>Aeropuerto de Maiquetía</span></div>
                 <div><strong>17 km</strong><span>Terminal de Catia La Mar</span></div>
