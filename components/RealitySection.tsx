@@ -53,6 +53,9 @@ export function RealitySection() {
     ["/hero/hero-04-voluntades.webp","Espacios de encuentro · visualización conceptual"],
   ];
   function select(index:number) { setGallery(0); setTerritoryView("aerial"); setPlanView("territory"); setActive(index); }
+  const previous = () => select(Math.max(-1,(active??-1)-1));
+  const next = () => select(Math.min(7,(active??-1)+1));
+  const navButtons = (top:boolean) => <nav className={top?"pe-nav-top":"pe-nav-bottom"} aria-label={top?"Navegación superior":"Navegación inferior"}><button type="button" aria-label="Ficha anterior" disabled={active===-1} onClick={previous}>←{!top&&<span> Anterior</span>}</button>{!top&&<div className="pe-progress"><strong aria-live="polite">{(active??-1)+2} / 9</strong><div aria-label="Seleccionar ficha">{Array.from({length:9},(_,i)=><button key={i} type="button" aria-label={i===0?"Resumen":modules[i-1].label} aria-current={active===i-1?"step":undefined} onClick={()=>select(i-1)}><span/></button>)}</div></div>}<button type="button" aria-label="Ficha siguiente" disabled={active===7} onClick={next}>{!top&&<span>Siguiente </span>}→</button></nav>;
   return (
     <section id="reality" className="reality-section pe-section">
       <div className="reality-grid pe-grid">
@@ -80,7 +83,7 @@ export function RealitySection() {
       <div className="reality-landscape" aria-hidden="true">
         <div className="reality-sun"/><div className="reality-ridge reality-ridge--back"/><div className="reality-ridge reality-ridge--front"/><div className="reality-water"/>
       </div>
-      <DetailModal section="03 · PROYECTO" open={active!==null} title={item?.label ?? "El proyecto: una plataforma real"} onClose={()=>setActive(null)}>
+      <DetailModal section="03 · PROYECTO" open={active!==null} title={item?.label ?? "El proyecto: una plataforma real"} onClose={()=>setActive(null)} headerActions={navButtons(true)} footer={navButtons(false)}>
         <div className="pe-modal">
           <nav className="pe-tabs" aria-label="Módulos del proyecto">
             <button type="button" aria-pressed={active===-1} onClick={()=>select(-1)}>Resumen</button>
@@ -88,7 +91,8 @@ export function RealitySection() {
           </nav>
           {item ? <>
             <h3>{item.lead}</h3><p>{item.body}</p>
-            {active===0 ? <div className="pe-sprint02">
+            <div className={"pe-content-grid"+(item.rows.length===0?" pe-content-full":"")}>
+            <div className="pe-media-slot">{active===0 ? <div className="pe-sprint02">
               <div className="pe-view-switch" aria-label="Vistas de ubicación">
                 <button type="button" aria-pressed={territoryView==="aerial"} onClick={()=>setTerritoryView("aerial")}>Vista aérea</button>
                 <button type="button" aria-pressed={territoryView==="map"} onClick={()=>setTerritoryView("map")}>Mapa regional</button>
@@ -110,15 +114,16 @@ export function RealitySection() {
               <ol className="pe-phase-track" aria-label="Cinco etapas previstas del programa">{[1,2,3,4,5].map(n=><li key={n}><strong>{String(n).padStart(2,"0")}</strong><span>Etapa {n}</span></li>)}</ol>
               <p className="pe-note">Esquema de secuencia del programa; no representa ubicación, plazos ni asignación de viviendas por etapa.</p>
               <div className="pe-plan-pillars"><div><ProjectIcon name="home"/><strong>Vivienda</strong><span>Edificios y tipologías</span></div><div><ProjectIcon name="map"/><strong>Infraestructura</strong><span>Vialidad y servicios</span></div><div><ProjectIcon name="tree"/><strong>Comunidad</strong><span>Equipamiento y áreas verdes</span></div></div>
-            </div> : active===7 ? <figure><img src={pictures[gallery][0]} alt={pictures[gallery][1]}/><figcaption>{pictures[gallery][1]}</figcaption><div className="pe-gallery-controls"><button type="button" onClick={()=>setGallery((gallery+3)%4)}>← Anterior</button><span aria-live="polite">{gallery+1} / 4</span><button type="button" onClick={()=>setGallery((gallery+1)%4)}>Siguiente →</button></div></figure> : "image" in item && <figure><img src={item.image} alt={item.caption}/><figcaption>{item.caption}</figcaption></figure>}
-            {item.rows.length>0 && <table><caption>Indicadores y superficies</caption><tbody>{item.rows.map(([label,value])=><tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>}
+            </div> : active===7 ? <figure><img src={pictures[gallery][0]} alt={pictures[gallery][1]}/><figcaption>{pictures[gallery][1]}</figcaption><div className="pe-gallery-controls"><button type="button" onClick={()=>setGallery((gallery+3)%4)}>← Anterior</button><span aria-live="polite">{gallery+1} / 4</span><button type="button" onClick={()=>setGallery((gallery+1)%4)}>Siguiente →</button></div></figure> : "image" in item ? <figure><img src={item.image} alt={item.caption}/><figcaption>{item.caption}</figcaption></figure> : <div className="pe-media-placeholder">Material gráfico pendiente de incorporar.</div>}
+            </div>
+            {item.rows.length>0 && <div className="pe-data-slot"><table><caption>Indicadores y superficies</caption><tbody>{item.rows.map(([label,value])=><tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table></div>}
+            </div>
             {"note" in item && <p className="pe-note">{item.note}</p>}
           </> : <div className="detail-stack">
             <article><span className="detail-kicker">EXPERIENCIA</span><h3>Costalinda I demostró capacidad de ejecución.</h3><p>La experiencia previa aporta conocimiento constructivo, operación local y una base tangible sobre la cual evolucionar Costa Tel Aviv.</p></article>
             <article><span className="detail-kicker">TERRITORIO</span><h3>La Guaira y el Litoral Oeste son parte de la propuesta.</h3><p>El proyecto busca que las familias puedan reconstruir su vida sin abandonar sus vínculos, identidad y redes dentro del estado.</p></article>
             <article><span className="detail-kicker">PLATAFORMA</span><h3>Terrenos, infraestructura y desarrollo por etapas.</h3><p>La escala se plantea de manera progresiva, con una plataforma física existente y capacidad para organizar construcción, servicios y comunidad.</p></article>
           </div>}
-          <div className="pe-gallery-controls"><button type="button" disabled={active===-1} onClick={()=>select(Math.max(-1,(active??0)-1))}>← Anterior</button><span>{(active??-1)+2} / 9</span><button type="button" disabled={active===7} onClick={()=>select(Math.min(7,(active??-1)+1))}>Siguiente →</button></div>
         </div>
       </DetailModal>
       <style>{`
@@ -141,6 +146,25 @@ export function RealitySection() {
         .pe-modules button span:last-child{margin-left:auto;color:#1659a7}
         .pe-modules button:hover,.pe-modules button:focus-visible,.pe-tabs button:focus-visible,.pe-gallery-controls button:focus-visible{outline:2px solid #1659a7;outline-offset:-2px}
         .pe-modal{min-width:0;color:#344659}
+        .pe-content-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
+        .pe-content-full{grid-template-columns:minmax(0,1fr)}
+        .pe-media-slot{min-width:0}.pe-media-slot figure,.pe-media-slot .pe-sprint02{margin-top:0}
+        .pe-media-slot figure img{border-radius:8px}
+        .pe-data-slot{min-width:0;background:#f2f6fa;border-radius:8px;padding:16px}
+        .pe-data-slot table{margin:0;font-size:14px}
+        .pe-media-placeholder{min-height:220px;display:grid;place-items:center;padding:24px;background:#f2f6fa;border:1px dashed #b9c9d8;border-radius:8px;color:#49647d;text-align:center}
+        .pe-nav-top{display:flex;gap:8px;align-items:center}
+        .pe-nav-top>button,.pe-nav-bottom>button{border:1px solid #1659a7;background:white;color:#082b4c;font-weight:800;cursor:pointer;min-height:44px}
+        .pe-nav-top>button{border-radius:50%;width:44px;font-size:25px;line-height:1}
+        .pe-nav-top>button:last-child,.pe-nav-bottom>button:last-child{background:#082b4c;color:white}
+        .pe-nav-top>button:disabled,.pe-nav-bottom>button:disabled{opacity:.35;cursor:default}
+        .pe-nav-bottom{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 20px 16px;padding:12px 16px;background:white;border:1px solid #d5dbe1;border-radius:12px;box-shadow:0 -4px 22px #082b4c18,0 7px 18px #082b4c20;z-index:2}
+        .pe-nav-bottom>button{border-radius:8px;padding:9px 16px;font-size:18px}
+        .pe-progress{text-align:center;color:#082b4c;font-size:14px}.pe-progress>div{display:flex;justify-content:center}
+        .pe-progress button{display:grid;place-items:center;border:0;background:transparent;padding:0;width:18px;height:24px;cursor:pointer}
+        .pe-progress button span{width:8px;height:8px;border-radius:50%;background:#aab8c5}.pe-progress button[aria-current=step] span{background:#1659a7;width:11px;height:11px}
+        @media(max-width:767px){.pe-content-grid{grid-template-columns:1fr}.pe-nav-bottom{margin:4px 8px max(8px,env(safe-area-inset-bottom));padding:8px;gap:4px}.pe-nav-bottom>button{font-size:13px;padding:8px}.pe-progress button{width:12px}.pe-nav-top>button{width:36px;min-height:36px;font-size:20px}.pe-nav-top{gap:4px}}
+
         .pe-modal>h3{font-size:clamp(24px,3vw,38px);font-weight:800;line-height:1.15;color:#082b4c;margin:24px 0 12px}
         .pe-modal>p{margin:12px 0;line-height:1.55}
         .pe-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
