@@ -5,3 +5,5 @@
 - Desktop: images on the left, technical data and details on the right. Mobile: images first, data below. Gallery may occupy full width when there are no technical data.
 - Keep persistent top and bottom modal navigation and existing approved content. Label photos, plans and conceptual renders accurately.
 - Add new media by editing the media configuration; no redesign or new modal required. Validate preview before production.
+
+- Order images by the approved technical sequence; for Edificios show the internal elevation before renders. Label conceptual perspectives explicitly as Render. Use concise captions and omit redundant image counters (Imagen 1 de 2, etc.).
