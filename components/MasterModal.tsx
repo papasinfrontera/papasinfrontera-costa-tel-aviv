@@ -14,6 +14,7 @@ type MasterModalProps = {
   bodyClassName?: string;
   beforeBody?: ReactNode;
   footer?: ReactNode;
+  headerActions?: ReactNode;
   resetKey?: string | number | null;
   returnFocusRef?: RefObject<HTMLElement | null>;
   kind?: "detail" | "purpose" | "identity";
@@ -22,7 +23,7 @@ type MasterModalProps = {
 /** Shared central dialog shell. Content, navigation and approved typography remain in the caller. */
 export function MasterModal({
   open, onClose, labelledBy, headerLabel, children, id, bodyLabel = "Contenido de la ventana",
-  bodyClassName, beforeBody, footer, resetKey, returnFocusRef, kind = "detail",
+  bodyClassName, beforeBody, footer, headerActions, resetKey, returnFocusRef, kind = "detail",
 }: MasterModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -61,7 +62,7 @@ export function MasterModal({
       }}>
       <header className={styles.header}>
         <span>{headerLabel}</span>
-        <button ref={closeRef} type="button" className={styles.close} aria-label="Cerrar" onClick={onClose}>×</button>
+        <div style={{display:"flex",alignItems:"center",gap:8}}>{headerActions}<button ref={closeRef} type="button" className={styles.close} aria-label="Cerrar" onClick={onClose}>×</button></div>
       </header>
       {beforeBody}
       <div ref={bodyRef} className={styles.body+(bodyClassName?" "+bodyClassName:"")} tabIndex={0} aria-label={bodyLabel}>
