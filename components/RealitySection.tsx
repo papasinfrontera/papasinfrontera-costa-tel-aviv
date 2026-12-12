@@ -26,6 +26,7 @@ const modules = [
 
 const masterViews = [
  {src:"/hero/hero-01-territorio.webp",label:"Territorio existente",caption:"Fotografía original del territorio.",title:"Territorio existente",subtitle:"Plataforma territorial de Costalinda, Litoral Oeste de La Guaira.",rows:[["Terreno aproximado","13 ha · 130.000 m²"],["Etapas previstas","5"],["Edificios proyectados","34"],["Viviendas proyectadas","1.020"]]},
+ {src:"",label:"Master Plan general",caption:"Lámina general pendiente de incorporar.",title:"Master Plan general",subtitle:"Distribución territorial de las cinco etapas del desarrollo.",rows:[["Etapas","5"],["Edificios proyectados","34"],["Viviendas proyectadas","1.020"],["Estacionamientos previstos","510"],["Etapa 1","180 viviendas"],["Etapas 2, 3 y 4","540 viviendas"],["Etapa 5","300 viviendas"]]},
  {src:"/api/etapa-1",label:"Etapa 1",caption:"Plano original de implantación.",title:"Etapa 1",subtitle:"Primera fase del desarrollo residencial.",rows:[["Edificios","6 · 01–06"],["Viviendas","180"],["Estacionamientos previstos","90"],["Área del predio según lámina","33.327 m²"],["Área de implantación según lámina","27.117 m²"]]},
  {src:"/api/etapas-2-3-4",label:"Etapas 2, 3 y 4",caption:"Plano original de implantación conjunta.",title:"Etapas 2, 3 y 4",subtitle:"Desarrollo residencial y núcleo cívico comunitario.",rows:[["Edificios","18 · 07–24"],["Viviendas","540"],["Viviendas por etapa","180"],["Estacionamientos previstos","270"],["Equipamiento","Centro Cívico, plaza, Faro y espacios recreativos"]]},
  {src:"/api/etapa-5",label:"Etapa 5",caption:"Plano original de la etapa final.",title:"Etapa 5",subtitle:"Expansión final del desarrollo residencial.",rows:[["Edificios","10 · 25–34"],["Viviendas","300"],["Estacionamientos previstos","150"]]},
@@ -113,8 +114,7 @@ export function RealitySection() {
             </div> : active===1 ? <div className="pe-sprint02">
               <div className="pe-view-switch" aria-label="Seleccionar etapa">{masterViews.map((view,i)=><button type="button" key={view.label} aria-pressed={masterIndex===i} onClick={()=>setMasterIndex(i)}>{view.label}</button>)}</div>
               <h4>{masterView.title}</h4><p>{masterView.subtitle}</p>
-              <ProjectMediaViewer key={masterIndex} images={[masterView]}/>
-              {masterIndex===4&&<p className="pe-note">Lámina de disposición integral de las cinco etapas pendiente de incorporar.</p>}
+              {masterView.src ? <ProjectMediaViewer key={masterIndex} images={[masterView]}/> : <div className="pe-media-placeholder">Lámina general pendiente de incorporar.</div>}
             </div> : <ProjectMediaViewer key={active} images={mediaByModule[active??-1]??("image" in item?[{src:item.image,label:item.label,caption:item.caption}]:[])}/>}
 
             </div>
