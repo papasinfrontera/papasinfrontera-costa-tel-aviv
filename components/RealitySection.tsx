@@ -24,6 +24,7 @@ const modules = [
   { label: "Galería", icon: "image", lead: "Del territorio a la visión de comunidad.", body: "Una selección de la vista territorial y las visualizaciones conceptuales ya utilizadas en la experiencia Costa Tel Aviv.", rows: [], image: "/hero/hero-01-territorio.webp", caption: "Vista aérea del territorio." },
 ] as const;
 
+const masterEditorial = [["TERRITORIO EXISTENTE","Una plataforma para construir el futuro.","Ubicación estratégica e infraestructura existente.","Costa Tel Aviv se desarrolla sobre la plataforma territorial de Costalinda, en el Litoral Oeste de La Guaira, aprovechando su localización, infraestructura y experiencia constructiva."],["MASTER PLAN GENERAL","Cinco etapas. Una sola visión.","Planificación integral del territorio.","Una propuesta urbanística que integra vivienda, vialidad, servicios, espacios públicos y equipamiento comunitario en cinco etapas de desarrollo."],["ETAPA 1","El comienzo de una nueva comunidad.","6 edificios · 180 viviendas.","Primera implantación residencial, organizada sobre una plataforma que integra accesos, estacionamientos, servicios y áreas verdes."],["ETAPAS 2, 3 Y 4","El corazón de Costa Tel Aviv.","18 edificios · 540 viviendas.","El núcleo central del proyecto integra el desarrollo residencial con el Centro Cívico, la Plaza de los Voluntarios, el Faro, el Museo de la Vida y las áreas deportivas y recreativas."],["ETAPA 5","La consolidación del desarrollo.","10 edificios · 300 viviendas.","Última fase de expansión residencial, que completa el programa habitacional mediante una propuesta de integración urbana, vialidad y paisajismo."],["VISIÓN INTEGRAL","Una comunidad. Un futuro compartido.","5 etapas · 34 edificios · 1.020 viviendas.","Visualización conceptual del desarrollo terminado, donde la vivienda, la naturaleza y los espacios de encuentro convergen en una nueva comunidad."]];
 const masterViews = [
  {src:"/hero/hero-01-territorio.webp",label:"Territorio existente",caption:"Fotografía original del territorio.",title:"Territorio existente",subtitle:"Plataforma territorial de Costalinda, Litoral Oeste de La Guaira.",rows:[["Terreno aproximado","13 ha · 130.000 m²"],["Etapas previstas","5"],["Edificios proyectados","34"],["Viviendas proyectadas","1.020"]]},
  {src:"",label:"Master Plan general",caption:"Lámina general pendiente de incorporar.",title:"Master Plan general",subtitle:"Distribución territorial de las cinco etapas del desarrollo.",rows:[["Etapas","5"],["Edificios proyectados","34"],["Viviendas proyectadas","1.020"],["Estacionamientos previstos","510"],["Etapa 1","180 viviendas"],["Etapas 2, 3 y 4","540 viviendas"],["Etapa 5","300 viviendas"]]},
@@ -101,7 +102,7 @@ export function RealitySection() {
             {modules.map((module,index)=><button type="button" key={module.label} aria-pressed={active===index} onClick={()=>select(index)}>{module.label}</button>)}
           </nav>
           {item ? <>
-            <h3>{item.lead}</h3><p>{item.body}</p>
+            {active===1 ? <><div className="pe-sprint02 pe-master-selector"><div className="pe-view-switch" aria-label="Seleccionar etapa">{masterViews.map((view,i)=><button type="button" key={view.label} aria-pressed={masterIndex===i} onClick={()=>setMasterIndex(i)}>{view.label}</button>)}</div></div><div className="pe-master-editorial" aria-live="polite"><div className="pe-stage-label">{masterEditorial[masterIndex][0]}</div><h3>{masterEditorial[masterIndex][1]}</h3><h4>{masterEditorial[masterIndex][2]}</h4><p>{masterEditorial[masterIndex][3]}</p></div></> : <><h3>{item.lead}</h3><p>{item.body}</p></>}
             <div className={"pe-content-grid"+(item.rows.length===0?" pe-content-full":"")}>
             <div className="pe-media-slot">{active===0 ? <div className="pe-sprint02">
               <ProjectMediaViewer key="location" images={mediaByModule[0]!}/>
@@ -112,8 +113,8 @@ export function RealitySection() {
               <p className="pe-note">Distancias aproximadas según presentación institucional de Costalinda II, lámina 03; no son mediciones de ruta en tiempo real.</p>
               <a className="pe-map-link" href="https://www.google.com/maps/search/?api=1&query=Punta%20Tarma%2C%20La%20Guaira%2C%20Venezuela" target="_blank" rel="noopener noreferrer">Explorar el entorno en Google Maps ↗</a>
             </div> : active===1 ? <div className="pe-sprint02">
-              <div className="pe-view-switch" aria-label="Seleccionar etapa">{masterViews.map((view,i)=><button type="button" key={view.label} aria-pressed={masterIndex===i} onClick={()=>setMasterIndex(i)}>{view.label}</button>)}</div>
-              <h4>{masterView.title}</h4><p>{masterView.subtitle}</p>
+              
+              
               {masterView.src ? <ProjectMediaViewer key={masterIndex} images={[masterView]}/> : <div className="pe-media-placeholder">Lámina general pendiente de incorporar.</div>}
             </div> : <ProjectMediaViewer key={active} images={mediaByModule[active??-1]??("image" in item?[{src:item.image,label:item.label,caption:item.caption}]:[])}/>}
 
@@ -151,6 +152,7 @@ export function RealitySection() {
         .pe-media-viewer figure{margin:12px 0}.pe-media-viewer img{object-fit:contain}.pe-media-count{font-size:13px;color:#49647d;text-align:center;margin:8px 0}.pe-media-viewer .pe-view-switch{margin-bottom:12px}
         .pe-tunnel-details{margin:24px 0;color:#344659}.pe-tunnel-details h3{font-size:clamp(22px,3vw,32px);color:#082b4c;font-weight:800}.pe-tunnel-details h4{font-size:18px;color:#1659a7;margin:8px 0}.pe-tunnel-details p{margin:12px 0;line-height:1.6}
 
+        .pe-master-selector{margin:16px 0 22px}.pe-master-selector .pe-view-switch{display:flex;flex-wrap:wrap;gap:6px}.pe-master-selector .pe-view-switch button{flex:1 1 auto;min-height:42px;padding:8px 10px;font-size:13px;white-space:normal}.pe-master-editorial .pe-stage-label{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:.035em;color:#1659a7;margin-bottom:8px}.pe-master-editorial h3{margin:0 0 8px}.pe-master-editorial h4{font-size:18px;font-weight:700;color:#1659a7;margin:0 0 8px}.pe-master-editorial p{margin:0;line-height:1.55}.pe-master-editorial+.pe-content-grid{margin-top:16px}.pe-media-viewer figure img{max-height:none;height:auto;object-fit:contain}
         .pe-content-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
         .pe-content-full{grid-template-columns:minmax(0,1fr)}
         .pe-media-slot{min-width:0}.pe-media-slot figure,.pe-media-slot .pe-sprint02{margin-top:0}
