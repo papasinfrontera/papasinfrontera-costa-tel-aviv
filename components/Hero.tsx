@@ -11,6 +11,8 @@ export function Hero() {
   const [active, setActive] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [firstLoaded,setFirstLoaded]=useState(false);
+  const [visualActive,setVisualActive]=useState(0);
+  const loaded=useRef(new Set<number>());
   const [visited,setVisited]=useState<number[]>([0]);
   const touchStart = useRef<number | null>(null);
 
@@ -18,14 +20,15 @@ export function Hero() {
     const target=(index + heroSlides.length) % heroSlides.length;
     setVisited(old=>old.includes(target)?old:[...old,target]);
     setActive(target);
+    if(loaded.current.has(target))setVisualActive(target);
   }, []);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (media.matches || drawerOpen) return;
+    if (!firstLoaded || media.matches || drawerOpen) return;
     const timer = window.setInterval(() => goTo(active + 1), AUTOPLAY_MS);
     return () => window.clearInterval(timer);
-  }, [active, goTo, drawerOpen]);
+  }, [active, goTo, drawerOpen, firstLoaded]);
 
   useEffect(()=>{if(!firstLoaded)return;const next=(active+1)%heroSlides.length;const timer=window.setTimeout(()=>setVisited(old=>old.includes(next)?old:[...old,next]),180);return ()=>window.clearTimeout(timer);},[firstLoaded,active]);
 
@@ -63,7 +66,7 @@ export function Hero() {
         {heroSlides.map((item,index)=>{
           if(!visited.includes(index))return null;
           const {props}=getImageProps({src:item.image,alt:"",fill:true,sizes:"100vw",quality:75,loading:"eager",fetchPriority:index===0?"high":"low",style:{objectFit:"cover",objectPosition:item.position}});
-          return <div key={item.image} className={`hero-photo ${index===active?"is-active":""}`}><img {...props} onLoad={()=>{if(index===0)setFirstLoaded(true)}} onError={()=>{if(index===0)setFirstLoaded(true)}}/></div>;
+          return <div key={item.image} className={`hero-photo ${index===visualActive?"is-active":""}`}><img {...props} onLoad={()=>{loaded.current.add(index);if(index===0)setFirstLoaded(true);if(index===active)setVisualActive(index)}} onError={()=>{if(index===0)setFirstLoaded(true)}}/></div>;
         })}
       </div>
 
