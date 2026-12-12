@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { ProjectMediaViewer, type ProjectMedia } from "@/components/ProjectMediaViewer";
+import { useEffect, useState } from "react";
+import { ProjectMediaViewer, warmProjectImage, type ProjectMedia } from "@/components/ProjectMediaViewer";
 import { DetailModal } from "@/components/DetailModal";
 
 const stats = [
@@ -28,17 +28,17 @@ const masterEditorial = [["TERRITORIO EXISTENTE","Una plataforma para construir 
 const masterViews = [
  {src:"/hero/hero-01-territorio.webp",label:"Territorio existente",caption:"Fotografía original del territorio.",title:"Territorio existente",subtitle:"Plataforma territorial de Costalinda, Litoral Oeste de La Guaira.",rows:[["Terreno aproximado","13 ha · 130.000 m²"],["Etapas previstas","5"],["Edificios proyectados","34"],["Viviendas proyectadas","1.020"]]},
  {src:"",label:"Master Plan general",caption:"Lámina general pendiente de incorporar.",title:"Master Plan general",subtitle:"Distribución territorial de las cinco etapas del desarrollo.",rows:[["Etapas","5"],["Edificios proyectados","34"],["Viviendas proyectadas","1.020"],["Estacionamientos previstos","510"],["Etapa 1","180 viviendas"],["Etapas 2, 3 y 4","540 viviendas"],["Etapa 5","300 viviendas"]]},
- {src:"/api/etapa-1",label:"Etapa 1",caption:"Plano original de implantación.",title:"Etapa 1",subtitle:"Primera fase del desarrollo residencial.",rows:[["Edificios","6 · 01–06"],["Viviendas","180"],["Estacionamientos previstos","90"],["Área del predio según lámina","33.327 m²"],["Área de implantación según lámina","27.117 m²"]]},
- {src:"/api/etapas-2-3-4",label:"Etapas 2, 3 y 4",caption:"Plano original de implantación conjunta.",title:"Etapas 2, 3 y 4",subtitle:"Desarrollo residencial y núcleo cívico comunitario.",rows:[["Edificios","18 · 07–24"],["Viviendas","540"],["Viviendas por etapa","180"],["Estacionamientos previstos","270"],["Equipamiento","Centro Cívico, plaza, Faro y espacios recreativos"]]},
- {src:"/api/etapa-5",label:"Etapa 5",caption:"Plano original de la etapa final.",title:"Etapa 5",subtitle:"Expansión final del desarrollo residencial.",rows:[["Edificios","10 · 25–34"],["Viviendas","300"],["Estacionamientos previstos","150"]]},
+ {src:"/hero/originals/etapa-1.png",label:"Etapa 1",caption:"Plano original de implantación.",title:"Etapa 1",subtitle:"Primera fase del desarrollo residencial.",rows:[["Edificios","6 · 01–06"],["Viviendas","180"],["Estacionamientos previstos","90"],["Área del predio según lámina","33.327 m²"],["Área de implantación según lámina","27.117 m²"]]},
+ {src:"/hero/originals/etapas-2-3-4.png",label:"Etapas 2, 3 y 4",caption:"Plano original de implantación conjunta.",title:"Etapas 2, 3 y 4",subtitle:"Desarrollo residencial y núcleo cívico comunitario.",rows:[["Edificios","18 · 07–24"],["Viviendas","540"],["Viviendas por etapa","180"],["Estacionamientos previstos","270"],["Equipamiento","Centro Cívico, plaza, Faro y espacios recreativos"]]},
+ {src:"/hero/originals/etapa-5.png",label:"Etapa 5",caption:"Plano original de la etapa final.",title:"Etapa 5",subtitle:"Expansión final del desarrollo residencial.",rows:[["Edificios","10 · 25–34"],["Viviendas","300"],["Estacionamientos previstos","150"]]},
  {src:"/hero/hero-04-voluntades.webp",label:"Render · Visión integral",caption:"Render conceptual de comunidad; no constituye un plano integrado de implantación.",title:"Visión integral",subtitle:"Programa completo de desarrollo en cinco etapas.",rows:[["Etapas","5"],["Edificios proyectados","34"],["Viviendas proyectadas","1.020"],["Estacionamientos previstos","510"],["Etapa 1","180 viviendas"],["Etapas 2, 3 y 4","540 viviendas"],["Etapa 5","300 viviendas"]]}
 ];
 
 const mediaByModule: Partial<Record<number, readonly ProjectMedia[]>> = {
- 0:[{src:"/hero/croquis-ubicacion.svg",label:"Croquis de ubicación",caption:"Croquis original aportado por el promotor · ruta referencial."},{src:"/api/mapa-regional",label:"Mapa regional",caption:"Imagen satelital regional de referencia, presentada sin alteraciones."},{src:"/hero/hero-01-territorio.webp",label:"Vista aérea",caption:"Fotografía original del territorio · Litoral Oeste."}],
+ 0:[{src:"/hero/croquis-ubicacion.svg",label:"Croquis de ubicación",caption:"Croquis original aportado por el promotor · ruta referencial."},{src:"/hero/originals/mapa-regional.png",label:"Mapa regional",caption:"Imagen satelital regional de referencia, presentada sin alteraciones."},{src:"/hero/hero-01-territorio.webp",label:"Vista aérea",caption:"Fotografía original del territorio · Litoral Oeste."}],
  1:masterViews,
- 3:[{src:"/api/tunel-obra",label:"Equipos y encofrados",caption:"Fotografía de obra y encofrados tipo túnel"},{src:"/api/tunel-tecnico",label:"Sistema túnel",caption:"Sistema constructivo tipo túnel · fortalezas y ventajas estructurales"}],
- 4:[{src:"/api/planta-edificio",label:"Planta tipo",caption:"Plano de planta tipo · seis apartamentos por nivel."},{src:"/api/fachada-interna",label:"Fachada interna",caption:"Plano de fachada interna · escala indicada 1:50."},{src:"/api/edificios-perspectiva",label:"Render · Perspectiva",caption:"Render arquitectónico conceptual."},{src:"/hero/hero-04-voluntades.webp",label:"Render · Conjunto",caption:"Render conceptual del conjunto residencial."}],
+ 3:[{src:"/hero/originals/tunel-obra.png",label:"Equipos y encofrados",caption:"Fotografía de obra y encofrados tipo túnel"},{src:"/hero/originals/tunel-tecnico.png",label:"Sistema túnel",caption:"Sistema constructivo tipo túnel · fortalezas y ventajas estructurales"}],
+ 4:[{src:"/hero/originals/planta-edificio.png",label:"Planta tipo",caption:"Plano de planta tipo · seis apartamentos por nivel."},{src:"/hero/originals/fachada-interna.png",label:"Fachada interna",caption:"Plano de fachada interna · escala indicada 1:50."},{src:"/hero/originals/edificios-perspectiva.png",label:"Render · Perspectiva",caption:"Render arquitectónico conceptual."},{src:"/hero/hero-04-voluntades.webp",label:"Render · Conjunto",caption:"Render conceptual del conjunto residencial."}],
  7:[{src:"/hero/hero-01-territorio.webp",label:"Territorio",caption:"Vista aérea del territorio"},{src:"/hero/hero-02-faro.webp",label:"Render · Faro-Museo",caption:"Render conceptual del Faro-Museo."},{src:"/hero/hero-03-comunidad.webp",label:"Render · Comunidad",caption:"Render conceptual de vida comunitaria."},{src:"/hero/hero-04-voluntades.webp",label:"Render · Encuentro",caption:"Render conceptual de espacios de encuentro."}]
 };
 
@@ -63,6 +63,7 @@ export function RealitySection() {
   const [active, setActive] = useState<number | null>(null);
   const [masterIndex,setMasterIndex]=useState(0);
   const masterView=masterViews[masterIndex];
+  useEffect(()=>{if(active!==1)return;const next=masterViews.slice(masterIndex+1).find(v=>v.src);const timer=window.setTimeout(()=>warmProjectImage(next?.src),800);return ()=>window.clearTimeout(timer)},[active,masterIndex]);
   const item = active !== null && active >= 0 ? modules[active] : null;
   function select(index:number) { setMasterIndex(0); setActive(index); }
   const previous = () => select(Math.max(-1,(active??-1)-1));
@@ -102,7 +103,7 @@ export function RealitySection() {
             {modules.map((module,index)=><button type="button" key={module.label} aria-pressed={active===index} onClick={()=>select(index)}>{module.label}</button>)}
           </nav>
           {item ? <>
-            {active===1 ? <><div className="pe-sprint02 pe-master-selector"><div className="pe-view-switch" aria-label="Seleccionar etapa">{masterViews.map((view,i)=><button type="button" key={view.label} aria-pressed={masterIndex===i} onClick={()=>setMasterIndex(i)}>{view.label}</button>)}</div></div><div className="pe-master-editorial" aria-live="polite"><div className="pe-stage-label">{masterEditorial[masterIndex][0]}</div><h3>{masterEditorial[masterIndex][1]}</h3><h4>{masterEditorial[masterIndex][2]}</h4><p>{masterEditorial[masterIndex][3]}</p></div></> : <><h3>{item.lead}</h3><p>{item.body}</p></>}
+            {active===1 ? <><div className="pe-sprint02 pe-master-selector"><div className="pe-view-switch" aria-label="Seleccionar etapa">{masterViews.map((view,i)=><button type="button" key={view.label} aria-pressed={masterIndex===i} onPointerEnter={()=>warmProjectImage(view.src)} onFocus={()=>warmProjectImage(view.src)} onClick={()=>setMasterIndex(i)}>{view.label}</button>)}</div></div><div className="pe-master-editorial" aria-live="polite"><div className="pe-stage-label">{masterEditorial[masterIndex][0]}</div><h3>{masterEditorial[masterIndex][1]}</h3><h4>{masterEditorial[masterIndex][2]}</h4><p>{masterEditorial[masterIndex][3]}</p></div></> : <><h3>{item.lead}</h3><p>{item.body}</p></>}
             <div className={"pe-content-grid"+(item.rows.length===0?" pe-content-full":"")}>
             <div className="pe-media-slot">{active===0 ? <div className="pe-sprint02">
               <ProjectMediaViewer key="location" images={mediaByModule[0]!}/>
@@ -149,7 +150,7 @@ export function RealitySection() {
         .pe-modules button span:last-child{margin-left:auto;color:#1659a7}
         .pe-modules button:hover,.pe-modules button:focus-visible,.pe-tabs button:focus-visible,.pe-gallery-controls button:focus-visible{outline:2px solid #1659a7;outline-offset:-2px}
         .pe-modal{min-width:0;color:#344659}
-        .pe-media-viewer figure{margin:12px 0}.pe-media-viewer img{object-fit:contain}.pe-media-count{font-size:13px;color:#49647d;text-align:center;margin:8px 0}.pe-media-viewer .pe-view-switch{margin-bottom:12px}
+        .pe-image-frame{position:relative;min-height:180px;background:#f2f6fa;border-radius:8px;overflow:hidden}.pe-image-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;color:#49647d;font-size:14px}.pe-image-status button{border:1px solid #1659a7;background:white;color:#082b4c;padding:8px;cursor:pointer}.pe-media-viewer figure{margin:12px 0}.pe-media-viewer img{object-fit:contain}.pe-media-count{font-size:13px;color:#49647d;text-align:center;margin:8px 0}.pe-media-viewer .pe-view-switch{margin-bottom:12px}
         .pe-tunnel-details{margin:24px 0;color:#344659}.pe-tunnel-details h3{font-size:clamp(22px,3vw,32px);color:#082b4c;font-weight:800}.pe-tunnel-details h4{font-size:18px;color:#1659a7;margin:8px 0}.pe-tunnel-details p{margin:12px 0;line-height:1.6}
 
         .pe-master-selector{margin:16px 0 22px}.pe-master-selector .pe-view-switch{display:flex;flex-wrap:wrap;gap:6px}.pe-master-selector .pe-view-switch button{flex:1 1 auto;min-height:42px;padding:8px 10px;font-size:13px;white-space:normal}.pe-master-editorial .pe-stage-label{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:.035em;color:#1659a7;margin-bottom:8px}.pe-master-editorial h3{margin:0 0 8px}.pe-master-editorial h4{font-size:18px;font-weight:700;color:#1659a7;margin:0 0 8px}.pe-master-editorial p{margin:0;line-height:1.55}.pe-master-editorial+.pe-content-grid{margin-top:16px}.pe-media-viewer figure img{max-height:none;height:auto;object-fit:contain}
