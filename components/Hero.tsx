@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getImageProps } from "next/image";
+import { mediaPreview, mediaSrcSet } from "@/data/media";
 import { heroSlides } from "@/data/site";
 import { DetailModal } from "@/components/DetailModal";
 
@@ -65,8 +65,7 @@ export function Hero() {
       <div className="hero-visual" aria-hidden="true">
         {heroSlides.map((item,index)=>{
           if(!visited.includes(index))return null;
-          const {props}=getImageProps({src:item.image,alt:"",fill:true,sizes:"100vw",quality:75,loading:"eager",fetchPriority:index===0?"high":"low",style:{objectFit:"cover",objectPosition:item.position}});
-          return <div key={item.image} className={`hero-photo ${index===visualActive?"is-active":""}`}><img {...props} onLoad={()=>{loaded.current.add(index);if(index===0)setFirstLoaded(true);if(index===active)setVisualActive(index)}} onError={()=>{if(index===0)setFirstLoaded(true)}}/></div>;
+          return <div key={item.image} className={`hero-photo ${index===visualActive?"is-active":""}`}><img src={mediaPreview(item.image,1280)} srcSet={mediaSrcSet(item.image)} sizes="100vw" alt="" loading="eager" decoding={index===0?"auto":"async"} fetchPriority={index===0?"high":index===active?"auto":"low"} style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",objectPosition:item.position}} onLoad={()=>{loaded.current.add(index);if(index===0)setFirstLoaded(true);if(index===active)setVisualActive(index)}} onError={event=>{const el=event.currentTarget;if(!el.dataset.localFallback){el.dataset.localFallback="1";el.srcset=mediaSrcSet(item.image,true)??"";el.src=mediaPreview(item.image,1280,true);}else if(index===0)setFirstLoaded(true);}}/></div>;
         })}
       </div>
 
