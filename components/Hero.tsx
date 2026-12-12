@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { getImageProps } from "next/image";
 import { heroSlides } from "@/data/site";
 import { DetailModal } from "@/components/DetailModal";
 
@@ -9,10 +10,14 @@ const AUTOPLAY_MS = 7000;
 export function Hero() {
   const [active, setActive] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [firstLoaded,setFirstLoaded]=useState(false);
+  const [visited,setVisited]=useState<number[]>([0]);
   const touchStart = useRef<number | null>(null);
 
   const goTo = useCallback((index: number) => {
-    setActive((index + heroSlides.length) % heroSlides.length);
+    const target=(index + heroSlides.length) % heroSlides.length;
+    setVisited(old=>old.includes(target)?old:[...old,target]);
+    setActive(target);
   }, []);
 
   useEffect(() => {
@@ -21,6 +26,8 @@ export function Hero() {
     const timer = window.setInterval(() => goTo(active + 1), AUTOPLAY_MS);
     return () => window.clearInterval(timer);
   }, [active, goTo, drawerOpen]);
+
+  useEffect(()=>{if(!firstLoaded)return;const next=(active+1)%heroSlides.length;const timer=window.setTimeout(()=>setVisited(old=>old.includes(next)?old:[...old,next]),180);return ()=>window.clearTimeout(timer);},[firstLoaded,active]);
 
   const onTouchStart = (event: React.TouchEvent) => {
     touchStart.current = event.touches[0]?.clientX ?? null;
@@ -53,16 +60,11 @@ export function Hero() {
       aria-label="Presentación Costa Tel Aviv"
     >
       <div className="hero-visual" aria-hidden="true">
-        {heroSlides.map((item, index) => (
-          <div
-            key={item.image}
-            className={`hero-photo ${index === active ? "is-active" : ""}`}
-            style={{
-              backgroundImage: `url("${item.image}")`,
-              backgroundPosition: item.position,
-            }}
-          />
-        ))}
+        {heroSlides.map((item,index)=>{
+          if(!visited.includes(index))return null;
+          const {props}=getImageProps({src:item.image,alt:"",fill:true,sizes:"100vw",quality:75,loading:"eager",fetchPriority:index===0?"high":"low",style:{objectFit:"cover",objectPosition:item.position}});
+          return <div key={item.image} className={`hero-photo ${index===active?"is-active":""}`}><img {...props} onLoad={()=>{if(index===0)setFirstLoaded(true)}} onError={()=>{if(index===0)setFirstLoaded(true)}}/></div>;
+        })}
       </div>
 
 
