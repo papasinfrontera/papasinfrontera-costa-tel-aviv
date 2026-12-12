@@ -14,3 +14,7 @@
 - Stage identifier: prominent uppercase institutional blue; headline: large navy; subtitle: concise key indicators; description: short and contextual.
 - Place the view selector across the full modal width above dynamic content. Preserve left image/right data layout and responsive stacking. No duplicate headings or image counters.
 - Master Plan order: Territorio existente, Master Plan general, Etapa 1, Etapas 2, 3 y 4, Etapa 5, Render · Visión integral. General plan artwork intentionally pending.
+
+## PE-PERF-01 — Media performance
+
+Prioritize the first Hero scene; use responsive WebP and defer the next scene until the initial one loads. Keep the previous photo visible until its replacement is ready. Build original PNGs from stored source bytes as static files, preserving the originals. Warm the next view and hovered/focused selectors, display loading and retry states, and do not fetch all full-resolution plans at initial page load. Validate deployment and measure real-device performance before declaring speed improvements.
