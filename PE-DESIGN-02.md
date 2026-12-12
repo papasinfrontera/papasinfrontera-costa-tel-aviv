@@ -7,3 +7,10 @@
 - Add new media by editing the media configuration; no redesign or new modal required. Validate preview before production.
 
 - Order images by the approved technical sequence; for Edificios show the internal elevation before renders. Label conceptual perspectives explicitly as Render. Use concise captions and omit redundant image counters (Imagen 1 de 2, etc.).
+
+## PE-DESIGN-03 — Dynamic contextual content
+
+- Maintain fixed modal title and navigation. For each selected stage or distinct view, update the stage identifier, editorial headline, subtitle, description, original image and corresponding technical data together.
+- Stage identifier: prominent uppercase institutional blue; headline: large navy; subtitle: concise key indicators; description: short and contextual.
+- Place the view selector across the full modal width above dynamic content. Preserve left image/right data layout and responsive stacking. No duplicate headings or image counters.
+- Master Plan order: Territorio existente, Master Plan general, Etapa 1, Etapas 2, 3 y 4, Etapa 5, Render · Visión integral. General plan artwork intentionally pending.
