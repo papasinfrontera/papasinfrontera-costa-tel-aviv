@@ -49,49 +49,6 @@ export function VenezuelaRenaceSection() {
         ))}
       </div>
 
-      <div className="renace-note">
-        <div>
-          <span>MARCO ACTUAL</span>
-          <h3>Venezuela Renace no se presenta aquí como financiador de la construcción.</h3>
-        </div>
-        <p>
-          Su relevancia está en la fase posterior: la posible adquisición de viviendas terminadas
-          por familias elegibles dentro de las condiciones vigentes del programa.
-        </p>
-      </div>
-
-      <div className="renace-facts">
-        <article>
-          <span>HASTA</span>
-          <strong>80%</strong>
-          <p>de subsidio directo para viviendas de hasta el equivalente a USD 70.000, según las condiciones vigentes.</p>
-        </article>
-
-        <article>
-          <span>PLAZO</span>
-          <strong>25 AÑOS</strong>
-          <p>con período de gracia de 12 meses, sujeto a evaluación bancaria y requisitos.</p>
-        </article>
-
-        <article>
-          <span>TASA</span>
-          <strong>5%</strong>
-          <p>anual preferencial bajo el esquema publicado para el crédito social.</p>
-        </article>
-      </div>
-
-      <div className="renace-eligibility">
-        <div>
-          <p className="section-index">IMPORTANTE</p>
-          <h3>NO ES AUTOMÁTICO.<br />ES UN MECANISMO SUJETO A ELEGIBILIDAD.</h3>
-        </div>
-        <p>
-          La versión pública de Costa Tel Aviv debe dejar claro que cualquier acceso al programa
-          depende de requisitos oficiales, documentación, evaluación bancaria y aprobación de las
-          autoridades competentes.
-        </p>
-      </div>
-
       <DetailModal section="07 · VENEZUELA RENACE" open={open} title="Venezuela Renace — referencia de programa vigente" onClose={() => setOpen(false)}>
         <div className="detail-stack">
           <article>
@@ -130,6 +87,7 @@ export function VenezuelaRenaceSection() {
               de referencia. No se afirma convenio, alianza, aprobación de unidades ni compromiso de
               financiamiento para el proyecto.
             </p>
+            <p>El programa se considera para la posible adquisición de viviendas terminadas, no como financiador de la construcción. El acceso no es automático: depende de requisitos oficiales, documentación, evaluación bancaria y aprobación de las autoridades competentes.</p>
           </article>
         </div>
       </DetailModal>
