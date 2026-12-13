@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MasterModal } from "@/components/MasterModal";
 import { DetailModal } from "@/components/DetailModal";
 
 const traceSteps = [
@@ -99,6 +100,7 @@ export function FeasibilitySection() {
   }, [playing, month]);
   const [tab, setTab] = useState(0);
   const selected = impactTabs[tab];
+  const goTo = (index: number) => {setTab(Math.max(0, Math.min(impactTabs.length-1,index)));setActiveStep(null);setOverviewOpen(false);};
   const [activeStep, setActiveStep] = useState<(typeof traceSteps)[number] | null>(null);
   const [overviewOpen, setOverviewOpen] = useState(false);
 
@@ -161,15 +163,12 @@ export function FeasibilitySection() {
             </div>
 
       </DetailModal>
-      <DetailModal section="06 · IMPACTO SOCIAL / FACTIBILIDAD / TRAZABILIDAD" open={explorerOpen} title={impactTabs[tab].label} onClose={()=>{setExplorerOpen(false);setActiveStep(null);setOverviewOpen(false);}}>
+      <MasterModal id="impact-master-explorer" open={explorerOpen} labelledBy="impact-explorer-title" headerLabel="COSTA TEL AVIV / 06 · IMPACTO SOCIAL · FACTIBILIDAD · TRAZABILIDAD" resetKey={tab} onClose={()=>{setExplorerOpen(false);setActiveStep(null);setOverviewOpen(false);}} headerActions={<div className="impact-nav-head"><button type="button" disabled={tab===0} onClick={()=>goTo(tab-1)} aria-label="Módulo anterior">←</button><button type="button" disabled={tab===7} onClick={()=>goTo(tab+1)} aria-label="Módulo siguiente">→</button></div>} footer={<div className="impact-nav-footer"><button type="button" disabled={tab===0} onClick={()=>goTo(tab-1)}>← Anterior</button><div className="impact-nav-progress"><strong>{tab+1} / 8</strong><div>{impactTabs.map((item,i)=><button type="button" key={item.label} aria-current={tab===i?"step":undefined} aria-label={"Ir a "+item.label} onClick={()=>goTo(i)}><span/></button>)}</div></div><button type="button" disabled={tab===7} onClick={()=>goTo(tab+1)}>Siguiente →</button></div>} beforeBody={<div className="impact-nav-tabs" role="tablist" aria-label="Módulos humanitarios" onKeyDown={e=>{let next=tab;if(e.key==="ArrowRight")next=(tab+1)%8;else if(e.key==="ArrowLeft")next=(tab+7)%8;else if(e.key==="Home")next=0;else if(e.key==="End")next=7;else return;e.preventDefault();goTo(next);document.getElementById("impact-tab-"+next)?.focus();}}>{impactTabs.map((item,i)=><button type="button" key={item.label} id={"impact-tab-"+i} role="tab" aria-selected={tab===i} aria-controls="impact-panel" tabIndex={tab===i?0:-1} onClick={()=>goTo(i)}>{item.label}</button>)}</div>}>
               <div  className="impact-explorer" style={{maxWidth: 1280, margin: "0 auto", padding: 0, color: "#0b2d4e", background: "#fff"}}>
         
         
-        <div role="tablist" aria-label="Impacto social y factibilidad" style={{display:"flex", gap:8, overflowX:"auto", padding:"4px 4px 12px"}}
-          onKeyDown={e=>{let next=tab; if(e.key==="ArrowRight") next=(tab+1)%impactTabs.length; else if(e.key==="ArrowLeft") next=(tab+impactTabs.length-1)%impactTabs.length; else if(e.key==="Home") next=0; else if(e.key==="End") next=impactTabs.length-1; else return; e.preventDefault();setTab(next);document.getElementById("impact-tab-"+next)?.focus();}}>
-          {impactTabs.map((item,index)=><button key={item.label} id={"impact-tab-"+index} type="button" role="tab" aria-selected={tab===index} aria-controls={"impact-panel-"+index} tabIndex={tab===index?0:-1} onClick={()=>{setTab(index);setActiveStep(null);setOverviewOpen(false);}} style={{flex:"0 0 auto",minHeight:44,padding:"12px 18px",fontWeight:700,border:"1px solid #cbd5e1",background:tab===index?"#0b2d4e":"#fff",color:tab===index?"#fff":"#0b2d4e",cursor:"pointer"}}>{item.label}</button>)}
-        </div>
-        <div id={"impact-panel-"+tab} role="tabpanel" aria-labelledby={"impact-tab-"+tab} tabIndex={0} style={{borderTop:"1px solid #dbe3ec",padding:"28px 0"}}>
+        <h2 id="impact-explorer-title" className="impact-modal-title">{selected.label}</h2>
+        <div id="impact-panel" role="tabpanel" aria-labelledby={"impact-tab-"+tab} tabIndex={0} style={{borderTop:"1px solid #dbe3ec",padding:"28px 0"}}>
           <p style={{fontSize:12,fontWeight:700,letterSpacing:".12em",marginBottom:12}}>0{tab+1} / {selected.label.toUpperCase()}</p>
           <h4 style={{fontSize:"clamp(24px,3vw,40px)",fontWeight:800,lineHeight:1.15,marginBottom:12}}>{selected.title}</h4>
           <p style={{maxWidth:850,lineHeight:1.6,marginBottom:24}}>{selected.text}</p>
@@ -279,7 +278,7 @@ export function FeasibilitySection() {
       </div>
 
 
-      </DetailModal>
+      </MasterModal>
       <style>{`
         #feasibility{background:#f7f5f0;color:#082b4c}
         .impact-compact{width:min(1180px,calc(100% - 64px));margin:0 auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,34px);padding:clamp(84px,12vh,130px) 0 clamp(24px,5vh,60px);box-sizing:border-box}
@@ -291,6 +290,17 @@ export function FeasibilitySection() {
         @media(max-height:760px) and (min-width:901px){.impact-compact{padding-top:76px;padding-bottom:18px;gap:14px}.impact-mini{gap:6px;padding:12px 18px}.impact-mini svg{max-height:72px}.impact-title{margin:12px 0}.impact-discover{padding-top:9px}}
         @media(max-width:900px){.impact-compact{width:calc(100% - 36px);padding-top:100px;gap:20px}.impact-main{grid-template-columns:1fr;gap:18px}.impact-title{font-size:clamp(28px,7.2cqw,52px);margin:12px 0}.impact-lead{margin-bottom:6px}.impact-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media(max-width:420px){.impact-compact{width:calc(100% - 28px);padding-top:84px}.impact-mini{padding:12px;gap:6px}.impact-mini-top p{font-size:10px}.impact-controls button{font-size:11px;padding:5px}.impact-links button{font-size:12px;padding:8px;gap:5px}.impact-title{font-size:clamp(26px,8.6cqw,36px)}.impact-trace-detail .traceability-rail{grid-template-columns:1fr}}
+        #impact-master-explorer{height:min(86dvh,880px);max-height:90dvh}
+        .impact-modal-title{font-family:var(--font-display);font-weight:900;font-size:clamp(32px,4.5vw,60px);line-height:1;letter-spacing:-.05em;margin:0 0 12px;color:#082b4c}
+        .impact-nav-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px 40px;border-bottom:1px solid #dbe4ec;flex:0 0 auto;background:white}
+        .impact-nav-tabs button{min-height:42px;padding:7px 9px;border:1px solid #d5dbe1;background:white;color:#082b4c;font-size:13px;font-weight:700;text-align:center;cursor:pointer}
+        .impact-nav-tabs button[aria-selected=true]{background:#082b4c;color:white;border-color:#082b4c}
+        .impact-nav-head{display:flex;gap:6px}.impact-nav-head button{border:1px solid #1659a7;width:40px;height:40px;border-radius:50%;font-size:22px;font-weight:800;background:white;color:#082b4c}.impact-nav-head button:last-child{background:#082b4c;color:white}
+        .impact-nav-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;padding:12px 24px;border-top:1px solid #dbe4ec;background:white}
+        .impact-nav-footer>button{min-height:44px;padding:8px 16px;border:1px solid #1659a7;border-radius:6px;font-weight:750;color:#082b4c;background:white}.impact-nav-footer>button:last-child{background:#082b4c;color:white}
+        .impact-nav-head button:disabled,.impact-nav-footer>button:disabled{opacity:.35;cursor:default}
+        .impact-nav-progress{text-align:center;color:#082b4c;font-size:13px}.impact-nav-progress>div{display:flex;justify-content:center}.impact-nav-progress button{width:20px;height:24px;display:grid;place-items:center}.impact-nav-progress button span{width:8px;height:8px;border-radius:50%;background:#b4c2cf}.impact-nav-progress button[aria-current=step] span{background:#1659a7;width:11px;height:11px}
+        @media(max-width:767px){#impact-master-explorer{height:100dvh;max-height:none}.impact-nav-tabs{padding:8px 12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.impact-nav-tabs button{min-height:36px;font-size:12px}.impact-nav-head button{width:32px;height:32px;font-size:18px}.impact-nav-footer{padding:8px 10px max(8px,env(safe-area-inset-bottom));gap:4px}.impact-nav-footer>button{padding:6px 8px;font-size:12px}.impact-nav-progress button{width:15px}}
       `}</style>
     </section>
   );
