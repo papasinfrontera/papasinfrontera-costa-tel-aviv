@@ -20,10 +20,11 @@ const modules = [
   { label: "Sistema constructivo", icon: "helmet", lead: "Experiencia constructiva y producción seriada.", body: "La documentación conceptual de Costalinda identifica el sistema túnel de concreto armado como una solución repetitiva para construcción seriada.", rows: [["Sistema","Túnel de concreto armado"],["Antecedente","Costalinda I: 280 viviendas ejecutadas"],["Cálculo estructural","Por validar para el alcance definitivo"]], note: "Las fotografías de obra, detalles de encofrado y especificaciones estructurales se incorporarán cuando estén validados." },
   { label: "Edificios", icon: "building", lead: "Una escala arquitectónica repetible.", body: "La experiencia previa aporta conocimiento constructivo, operación local y una base tangible sobre la cual evolucionar Costa Tel Aviv.", rows: [["Dimensiones del edificio","20,62 × 18 m"],["Niveles","5 · PB + 4"],["Apartamentos por planta","6"],["Apartamentos por edificio","30"],["Apartamentos 1, 2, 5 y 6","52,44 m² c/u"],["Apartamentos 3 y 4","51,36 m² c/u"],["Edificios proyectados","34"],["Total proyectado","1.020 viviendas"]], image: "/hero/hero-04-voluntades.webp", caption: "Perspectiva conceptual; no representa un corte constructivo certificado.", note: "Planta tipo y fachada interna aportadas por el promotor. Cálculo definitivo de superficies y validación técnica pendientes." },
   { label: "Viviendas", icon: "home", lead: "Espacios para vivir y permanecer.", body: "Las tipologías de referencia documentadas son de 51,36 m² y 52,44 m². La vivienda tipo se comunica de manera aproximada como 52 m².", rows: [["Tipología referencial A","51,36 m²"],["Tipología referencial B","52,44 m²"],["Vivienda tipo","52 m² aprox."],["Área habitacional indicativa","53.040 m² (1.020 × 52 m²)"]], note: "La superficie indicativa no es área bruta construida ni un cómputo definitivo. Plantas y distribución por tipología pendientes de validación." },
-  { label: "Urbanismo", icon: "tree", lead: "Vivienda, servicios y espacios de encuentro.", body: "La propuesta contempla urbanismo básico, servicios y equipamiento comunitario. La documentación reporta infraestructura de agua y obras preliminares de urbanismo.", rows: [["Estacionamientos estimados","510"],["Criterio de cálculo","1 puesto / 2 viviendas"],["Vialidad y equipamiento","Superficies por validar"]], image: "/hero/hero-03-comunidad.webp", caption: "Render conceptual de espacios de convivencia." },
+  { label: "Terreno", icon: "map", lead: "La base territorial del proyecto.", body: "Descripción e identificación de los terrenos: información y datos de los lotes pendientes de suministro.", rows: [], image: "/hero/hero-01-territorio.webp", caption: "Fotografía aérea original del territorio Costalinda." },
   { label: "Galería", icon: "image", lead: "Del territorio a la visión de comunidad.", body: "Una selección de la vista territorial y las visualizaciones conceptuales ya utilizadas en la experiencia Costa Tel Aviv.", rows: [], image: "/hero/hero-01-territorio.webp", caption: "Vista aérea del territorio." },
 ] as const;
 
+const explorerOrder = [-1,6,0,1,2,3,4,5,7] as const;
 const masterEditorial = [["TERRITORIO EXISTENTE","Una plataforma para construir el futuro.","Ubicación estratégica e infraestructura existente.","Costa Tel Aviv se desarrolla sobre la plataforma territorial de Costalinda, en el Litoral Oeste de La Guaira, aprovechando su localización, infraestructura y experiencia constructiva."],["MASTER PLAN GENERAL","Cinco etapas. Una sola visión.","Planificación integral del territorio.","Una propuesta urbanística que integra vivienda, vialidad, servicios, espacios públicos y equipamiento comunitario en cinco etapas de desarrollo."],["ETAPA 1","El comienzo de una nueva comunidad.","6 edificios · 180 viviendas.","Primera implantación residencial, organizada sobre una plataforma que integra accesos, estacionamientos, servicios y áreas verdes."],["ETAPAS 2, 3 Y 4","El corazón de Costa Tel Aviv.","18 edificios · 540 viviendas.","El núcleo central del proyecto integra el desarrollo residencial con el Centro Cívico, la Plaza de los Voluntarios, el Faro, el Museo de la Vida y las áreas deportivas y recreativas."],["ETAPA 5","La consolidación del desarrollo.","10 edificios · 300 viviendas.","Última fase de expansión residencial, que completa el programa habitacional mediante una propuesta de integración urbana, vialidad y paisajismo."],["VISIÓN INTEGRAL","Una comunidad. Un futuro compartido.","5 etapas · 34 edificios · 1.020 viviendas.","Visualización conceptual del desarrollo terminado, donde la vivienda, la naturaleza y los espacios de encuentro convergen en una nueva comunidad."]];
 const masterViews = [
  {src:"/hero/hero-01-territorio.webp",label:"Territorio existente",caption:"Fotografía original del territorio.",title:"Territorio existente",subtitle:"Plataforma territorial de Costalinda, Litoral Oeste de La Guaira.",rows:[["Terreno aproximado","13 ha · 130.000 m²"],["Etapas previstas","5"],["Edificios proyectados","34"],["Viviendas proyectadas","1.020"]]},
@@ -66,20 +67,21 @@ export function RealitySection() {
   useEffect(()=>{if(active!==1)return;const next=masterViews.slice(masterIndex+1).find(v=>v.src);const timer=window.setTimeout(()=>warmProjectImage(next?.src),800);return ()=>window.clearTimeout(timer)},[active,masterIndex]);
   const item = active !== null && active >= 0 ? modules[active] : null;
   function select(index:number) { setMasterIndex(0); setActive(index); }
-  const previous = () => select(Math.max(-1,(active??-1)-1));
-  const next = () => select(Math.min(7,(active??-1)+1));
-  const navButtons = (top:boolean) => <nav className={top?"pe-nav-top":"pe-nav-bottom"} aria-label={top?"Navegación superior":"Navegación inferior"}><button type="button" aria-label="Ficha anterior" disabled={active===-1} onClick={previous}>←{!top&&<span> Anterior</span>}</button>{!top&&<div className="pe-progress"><strong aria-live="polite">{(active??-1)+2} / 9</strong><div aria-label="Seleccionar ficha">{Array.from({length:9},(_,i)=><button key={i} type="button" aria-label={i===0?"Resumen":modules[i-1].label} aria-current={active===i-1?"step":undefined} onClick={()=>select(i-1)}><span/></button>)}</div></div>}<button type="button" aria-label="Ficha siguiente" disabled={active===7} onClick={next}>{!top&&<span>Siguiente </span>}→</button></nav>;
+  const position = explorerOrder.findIndex(index=>index===(active??-1));
+  const previous = () => select(explorerOrder[Math.max(0,position-1)]);
+  const next = () => select(explorerOrder[Math.min(explorerOrder.length-1,position+1)]);
+  const navButtons = (top:boolean) => <nav className={top?"pe-nav-top":"pe-nav-bottom"} aria-label={top?"Navegación superior":"Navegación inferior"}><button type="button" aria-label="Ficha anterior" disabled={active===-1} onClick={previous}>←{!top&&<span> Anterior</span>}</button>{!top&&<div className="pe-progress"><strong aria-live="polite">{position+1} / 9</strong><div aria-label="Seleccionar ficha">{explorerOrder.map(index=><button key={index} type="button" aria-label={index===-1?"Promotores y trayectoria":modules[index].label} aria-current={active===index?"step":undefined} onClick={()=>select(index)}><span/></button>)}</div></div>}<button type="button" aria-label="Ficha siguiente" disabled={active===7} onClick={next}>{!top&&<span>Siguiente </span>}→</button></nav>;
   return (
     <section id="reality" className="reality-section pe-section">
       <div className="reality-grid pe-grid">
         <div className="reality-copy pe-copy">
-          <p className="section-index section-index--dark">03 / PROYECTO</p>
+          <p className="section-index section-index--dark">03 / PROYECTO Y EXPERIENCIA</p>
           <h2 className="reality-title pe-title">
             <span>BASES SÓLIDAS.</span>
             <span>UNA GRAN VISIÓN.</span>
             <span>UN FUTURO POSIBLE.</span>
           </h2>
-          <p className="reality-lead">Experiencia constructiva, infraestructura existente y planificación técnica al servicio de una nueva comunidad en La Guaira.</p>
+          <p className="reality-lead">Trayectoria empresarial, experiencia constructiva, infraestructura existente y planificación técnica al servicio de una nueva comunidad en La Guaira.</p>
           <button type="button" className="story-link story-link--dark" onClick={() => select(-1)} aria-haspopup="dialog">EXPLORAR EL PROYECTO <span aria-hidden="true">+</span></button>
         </div>
         <div className="pe-stats" aria-label="Indicadores del proyecto">
@@ -89,18 +91,18 @@ export function RealitySection() {
         <nav className="pe-explorer" aria-label="Dimensiones del proyecto">
           <p>DESCUBRE CADA DIMENSIÓN DEL PROYECTO</p>
           <div className="pe-modules">
-            {modules.map((module,index)=><button type="button" key={module.label} onClick={()=>select(index)} aria-haspopup="dialog"><ProjectIcon name={module.icon}/><span>{module.label}</span><span aria-hidden="true">↗</span></button>)}
+            {explorerOrder.filter(index=>index!==-1).map(index=>{const module=modules[index];return <button type="button" key={module.label} onClick={()=>select(index)} aria-haspopup="dialog"><ProjectIcon name={module.icon}/><span>{module.label}</span><span aria-hidden="true">↗</span></button>})}
           </div>
         </nav>
       </div>
       <div className="reality-landscape" aria-hidden="true">
         <div className="reality-sun"/><div className="reality-ridge reality-ridge--back"/><div className="reality-ridge reality-ridge--front"/><div className="reality-water"/>
       </div>
-      <DetailModal section="03 · PROYECTO" open={active!==null} title={item?.label ?? "El proyecto: una plataforma real"} onClose={()=>setActive(null)} headerActions={navButtons(true)} footer={navButtons(false)}>
+      <DetailModal section="03 · PROYECTO Y EXPERIENCIA" open={active!==null} title={item?.label ?? "El proyecto: una plataforma real"} onClose={()=>setActive(null)} headerActions={navButtons(true)} footer={navButtons(false)}>
         <div className="pe-modal">
           <nav className="pe-tabs" aria-label="Módulos del proyecto">
-            <button type="button" aria-pressed={active===-1} onClick={()=>select(-1)}>Resumen</button>
-            {modules.map((module,index)=><button type="button" key={module.label} aria-pressed={active===index} onClick={()=>select(index)}>{module.label}</button>)}
+            <button type="button" aria-pressed={active===-1} onClick={()=>select(-1)}>Promotores y trayectoria</button>
+            {explorerOrder.filter(index=>index!==-1).map(index=><button type="button" key={modules[index].label} aria-pressed={active===index} onClick={()=>select(index)}>{modules[index].label}</button>)}
           </nav>
           {item ? <>
             {active===1 ? <><div className="pe-sprint02 pe-master-selector"><div className="pe-view-switch" aria-label="Seleccionar etapa">{masterViews.map((view,i)=><button type="button" key={view.label} aria-pressed={masterIndex===i} onPointerEnter={()=>warmProjectImage(view.src)} onFocus={()=>warmProjectImage(view.src)} onClick={()=>setMasterIndex(i)}>{view.label}</button>)}</div></div><div className="pe-master-editorial" aria-live="polite"><div className="pe-stage-label">{masterEditorial[masterIndex][0]}</div><h3>{masterEditorial[masterIndex][1]}</h3><h4>{masterEditorial[masterIndex][2]}</h4><p>{masterEditorial[masterIndex][3]}</p></div></> : <><h3>{item.lead}</h3><p>{item.body}</p></>}
@@ -124,9 +126,7 @@ export function RealitySection() {
             </div>
             {"note" in item && active!==3 && <p className="pe-note">{item.note}</p>}
           </> : <div className="detail-stack">
-            <article><span className="detail-kicker">EXPERIENCIA</span><h3>Costalinda I demostró capacidad de ejecución.</h3><p>La experiencia previa aporta conocimiento constructivo, operación local y una base tangible sobre la cual evolucionar Costa Tel Aviv.</p></article>
-            <article><span className="detail-kicker">TERRITORIO</span><h3>La Guaira y el Litoral Oeste son parte de la propuesta.</h3><p>El proyecto busca que las familias puedan reconstruir su vida sin abandonar sus vínculos, identidad y redes dentro del estado.</p></article>
-            <article><span className="detail-kicker">PLATAFORMA</span><h3>Terrenos, infraestructura y desarrollo por etapas.</h3><p>La escala se plantea de manera progresiva, con una plataforma física existente y capacidad para organizar construcción, servicios y comunidad.</p></article>
+            <article><span className="detail-kicker">PROMOTORES Y TRAYECTORIA</span><h3>Trayectoria empresarial y experiencia de los promotores.</h3><p>Reseña institucional pendiente de suministro.</p></article>
           </div>}
         </div>
       </DetailModal>
