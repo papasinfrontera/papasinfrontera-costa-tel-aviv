@@ -68,30 +68,6 @@ export function CoalitionSection() {
         </div>
       </div>
 
-      <div className="coalition-manifesto">
-        <p className="coalition-manifesto-kicker">UNA IDEA QUE GUÍA LA ACCIÓN</p>
-        <blockquote>
-          <span>LAS DIFERENCIAS PUEDEN SEPARARNOS.</span>
-          <span>UNA CAUSA HUMANA PUEDE UNIRNOS.</span>
-        </blockquote>
-        <div className="coalition-manifesto-footer">
-          <p>
-            Filosofía humanitaria que inspira la articulación internacional del proyecto.
-          </p>
-          <button onClick={() => setOpen(true)}>CÓMO SE CONVIERTE EN ACCIÓN +</button>
-        </div>
-      </div>
-
-      <div className="coalition-action">
-        <div>
-          <p className="section-index">PARTICIPAR</p>
-          <h3>SUMAR UNA VOLUNTAD.</h3>
-        </div>
-        <a href="#participate">
-          QUIERO PARTICIPAR <span aria-hidden="true">→</span>
-        </a>
-      </div>
-
       <DetailModal section="05 · COALICIÓN HUMANITARIA" open={open} title="Una coalición abierta de capacidades" onClose={() => setOpen(false)}>
         <div className="detail-stack">
           <article>
