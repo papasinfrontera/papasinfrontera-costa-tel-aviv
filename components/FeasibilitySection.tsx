@@ -70,10 +70,12 @@ const pillars = [
 
 const impactTabs = [
   { label: "Impacto humano", title: "1.020 hogares. 5.100 vidas.", text: "Una comunidad proyectada para familias que necesitan recuperar su vivienda. Cinco personas por hogar como premisa de planificación.", metrics: [["1.020","Viviendas objetivo"],["5.100","Personas estimadas"],["34","Edificios proyectados"]] },
-  { label: "Factibilidad", title: "Una ejecución progresiva.", text: "Sistema túnel, organización por etapas y capacidad de producción sujeta a validación técnica.", metrics: [["9","Viviendas por semana · un equipo"],["18","Viviendas por semana · dos equipos"],["5","Etapas previstas"]] },
-  { label: "Plan humanitario", title: "De la solidaridad a la realidad.", text: "Modelo de aportes y posible adquisición mediante Venezuela Renace, sujeto a elegibilidad y aprobación. El objetivo es evitar deuda de adquisición para las familias. Los montos detallados permanecen en revisión privada.", metrics: [] },
-  { label: "Cronograma", title: "El nacimiento de una comunidad.", text: "La programación proyectada contempla entregas progresivas. El Pasaporte Digital conservará la historia de cada edificio cuando exista información oficial.", metrics: [["60","Viviendas por grupo previsto"],["17","Grupos de entrega"]] },
-  { label: "Aportes", title: "Sumar capacidades. Multiplicar solidaridad.", text: "Donaciones monetarias, materiales, servicios y pagos directos podrán vincularse con necesidades verificadas. La Ruta de la Luz explica la trazabilidad.", metrics: [] },
+  { label: "Factibilidad técnica", title: "Una ejecución progresiva.", text: "Sistema túnel, organización por etapas y capacidad de producción sujeta a validación técnica.", metrics: [["9","Viviendas por semana · un equipo"],["18","Viviendas por semana · dos equipos"],["5","Etapas previstas"]] },
+  { label: "Modelo humanitario", title: "De la solidaridad a la realidad.", text: "Modelo de aportes y posible adquisición mediante Venezuela Renace, sujeto a elegibilidad y aprobación. El objetivo es evitar deuda de adquisición para las familias. Los montos detallados permanecen en revisión privada.", metrics: [] },
+  { label: "Factibilidad financiera", title: "Recursos con propósito.", text: "Este módulo organizará el presupuesto, la captación y la sostenibilidad financiera. Los indicadores detallados se incorporarán tras su conciliación y autorización de publicación.", metrics: [] },
+  { label: "Cronograma y entregas", title: "El nacimiento de una comunidad.", text: "La programación proyectada contempla entregas progresivas. El Pasaporte Digital conservará la historia de cada edificio cuando exista información oficial.", metrics: [["60","Viviendas por grupo previsto"],["17","Grupos de entrega"]] },
+  { label: "Aportes humanitarios", title: "Sumar capacidades. Multiplicar solidaridad.", text: "Donaciones monetarias, materiales, servicios y pagos directos podrán vincularse con necesidades verificadas. La Ruta de la Luz explica la trazabilidad.", metrics: [] },
+  { label: "Trazabilidad", title: "La Ruta de la Luz.", text: "Cada aporte podrá vincularse con su destino, los hitos de ejecución, las evidencias y el impacto. Modelo conceptual sujeto a implementación y validación.", metrics: [] },
   { label: "Legado social", title: "Mucho más que viviendas.", text: "Educación, deporte y espacios de convivencia forman parte de la visión comunitaria. Las áreas y presupuestos definitivos requieren validación.", metrics: [["6.000 m²","Equipamiento educativo previsto"],["2.500 m²","Deporte y usos múltiples previstos"]] },
 ] as const;
 
@@ -105,9 +107,10 @@ export function FeasibilitySection() {
       <div className="impact-compact">
         <div className="impact-main">
           <div className="impact-copy">
-            <p className="section-index section-index--dark">06 / IMPACTO SOCIAL &amp; FACTIBILIDAD</p>
+            <p className="section-index section-index--dark">06 / IMPACTO SOCIAL · FACTIBILIDAD · TRAZABILIDAD</p>
             <h2 className="impact-title"><span>1.020 HOGARES.</span><span>5.100 VIDAS.</span><span>UN NUEVO FUTURO.</span></h2>
-            <p className="impact-lead">Descubre cómo la solidaridad puede transformar el futuro de una comunidad, mes a mes.</p>
+            <p className="impact-lead">Una visión humanitaria respaldada por capacidad constructiva, planificación financiera y un modelo de trazabilidad que conecta cada aporte con su impacto.</p>
+            <div className="impact-principles"><span>FACTIBLE.</span><span>ESCALABLE.</span><span>TRANSPARENTE.</span></div>
             <button type="button" className="impact-link" onClick={()=>{setTab(1);setExplorerOpen(true);}}>EXPLORAR LA FACTIBILIDAD →</button>
           </div>
           <article className="impact-mini" aria-label="Simulador de impacto humanitario">
@@ -124,7 +127,7 @@ export function FeasibilitySection() {
         </div>
         <div className="impact-discover" id="traceability"><p>DESCUBRIR EL PROYECTO HUMANITARIO</p><div className="impact-links">{impactTabs.map((item,i)=><button type="button" key={item.label} onClick={()=>{setTab(i);setActiveStep(null);setOverviewOpen(false);setExplorerOpen(true);}}><span>{String(i+1).padStart(2,"0")}</span><strong>{item.label}</strong><span aria-hidden="true">↗</span></button>)}</div></div>
       </div>
-      <DetailModal section="06 · IMPACTO SOCIAL & FACTIBILIDAD" open={expanded} title="Simulador de impacto humanitario" onClose={()=>setExpanded(false)}>
+      <DetailModal section="06 · IMPACTO SOCIAL / FACTIBILIDAD / TRAZABILIDAD" open={expanded} title="Simulador de impacto humanitario" onClose={()=>setExpanded(false)}>
                     <div style={{maxWidth:1200,margin:"0 auto"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
                 <p className="section-index">PROYECCIÓN HUMANITARIA</p>
@@ -158,7 +161,7 @@ export function FeasibilitySection() {
             </div>
 
       </DetailModal>
-      <DetailModal section="06 · IMPACTO SOCIAL & FACTIBILIDAD" open={explorerOpen} title={impactTabs[tab].label} onClose={()=>{setExplorerOpen(false);setActiveStep(null);setOverviewOpen(false);}}>
+      <DetailModal section="06 · IMPACTO SOCIAL / FACTIBILIDAD / TRAZABILIDAD" open={explorerOpen} title={impactTabs[tab].label} onClose={()=>{setExplorerOpen(false);setActiveStep(null);setOverviewOpen(false);}}>
               <div  className="impact-explorer" style={{maxWidth: 1280, margin: "0 auto", padding: 0, color: "#0b2d4e", background: "#fff"}}>
         
         
@@ -201,7 +204,7 @@ export function FeasibilitySection() {
             </p>
           </article>
         </div>)}
-          {tab===3 && (<div id="impact-passport" className="impact-passport-detail">
+          {tab===4 && (<div id="impact-passport" className="impact-passport-detail">
         <div className="digital-passport-copy">
           <p className="section-index">EVOLUCIÓN DEL SISTEMA</p>
           <h3>PASAPORTE DIGITAL DEL EDIFICIO.</h3>
@@ -229,7 +232,7 @@ export function FeasibilitySection() {
           </small>
         </div>
       </div>)}
-          {tab===4 && (<div id="impact-trace-detail" className="impact-trace-detail">
+          {tab===6 && (<div id="impact-trace-detail" className="impact-trace-detail">
         <div className="traceability-heading">
           <div>
             <p className="section-index section-index--gold">TRANSPARENCIA DIGITAL</p>
@@ -271,7 +274,7 @@ export function FeasibilitySection() {
           </p>
         </div>
       </div>)}
-          <p style={{fontSize:12,marginTop:20,color:"#52677a"}}>Propuesta en revisión · indicadores de planificación, no resultados ejecutados.</p>
+          <p style={{fontSize:12,marginTop:20,color:"#52677a"}}>Propuesta en revisión · contenidos introductorios e indicadores de planificación, no resultados ejecutados.</p>
         </div>
       </div>
 
@@ -282,8 +285,8 @@ export function FeasibilitySection() {
         .impact-compact{width:min(1180px,calc(100% - 64px));margin:0 auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,34px);padding:clamp(84px,12vh,130px) 0 clamp(24px,5vh,60px);box-sizing:border-box}
         .impact-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
         .impact-copy{min-width:0;container-type:inline-size}.impact-title{font-family:var(--font-display);font-weight:900;font-size:clamp(26px,9.2cqw,59px);line-height:1.02;letter-spacing:-.055em;margin:18px 0}.impact-title span{display:block}.impact-title span:last-child{color:#23865b}.impact-lead{font-size:clamp(15px,1.4vw,20px);line-height:1.45;max-width:490px;margin:0 0 18px}.impact-link{font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:4px;min-height:44px}
-        .impact-mini{min-width:0;background:#fff;border:1px solid #d5dbe1;border-radius:10px;padding:clamp(14px,2vw,24px);display:grid;gap:9px}.impact-mini-top,.impact-month,.impact-progress-label{display:flex;align-items:center;justify-content:space-between;gap:8px}.impact-mini-top p{font-size:11px;font-weight:800;letter-spacing:.04em}.impact-open{border:1px solid #d5dbe1;padding:7px 10px;font-size:12px;font-weight:700;white-space:nowrap;min-height:36px}.impact-month>strong{font-size:clamp(22px,2.6vw,34px);font-weight:850;white-space:nowrap}.impact-controls{display:flex;gap:4px;align-items:center}.impact-controls button{min-height:36px;min-width:30px;padding:5px 7px;border:1px solid #d5dbe1;font-size:12px;font-weight:700}.impact-controls button:disabled{opacity:.4}.impact-controls .impact-play{background:#082b4c;color:white}.impact-mini input{width:100%;accent-color:#23865b;margin:0;height:28px}.impact-ticks{display:flex;justify-content:space-between;font-size:10px;color:#49647d}.impact-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.impact-metrics small{font-size:12px;color:#49647d;display:block}.impact-metrics strong{font-size:clamp(30px,4vw,48px);font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}.impact-metrics>div+div strong{color:#23865b}.impact-mini svg{display:block;width:100%;max-height:104px}.impact-progress{height:10px;background:#e5eaf0;border-radius:3px;overflow:hidden}.impact-progress>div{height:100%;background:#23865b}.impact-progress-label{font-size:12px;font-weight:700}.impact-note{font-size:10px;color:#49647d;line-height:1.3;margin:0}
-        .impact-discover{border-top:1px solid #d5dbe1;padding-top:14px;scroll-margin-top:90px}.impact-discover>p{font-size:11px;font-weight:800;letter-spacing:.06em;margin-bottom:9px}.impact-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.impact-links button{display:flex;align-items:center;gap:9px;text-align:left;background:#fff;border:1px solid #d5dbe1;padding:9px 12px;min-height:44px;font-size:13px;color:#082b4c}.impact-links button span:first-child{color:#1659a7;font-size:11px}.impact-links button span:last-child{margin-left:auto;color:#1659a7}.impact-links button:hover{border-color:#1659a7}.impact-compact button:focus-visible{outline:2px solid #1659a7;outline-offset:2px}
+        .impact-principles{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px;font-weight:850;letter-spacing:.035em;margin:0 0 4px}.impact-principles span:nth-child(2){color:#1659a7}.impact-principles span:nth-child(3){color:#23865b}.impact-mini{min-width:0;background:#fff;border:1px solid #d5dbe1;border-radius:10px;padding:clamp(14px,2vw,24px);display:grid;gap:9px}.impact-mini-top,.impact-month,.impact-progress-label{display:flex;align-items:center;justify-content:space-between;gap:8px}.impact-mini-top p{font-size:11px;font-weight:800;letter-spacing:.04em}.impact-open{border:1px solid #d5dbe1;padding:7px 10px;font-size:12px;font-weight:700;white-space:nowrap;min-height:36px}.impact-month>strong{font-size:clamp(22px,2.6vw,34px);font-weight:850;white-space:nowrap}.impact-controls{display:flex;gap:4px;align-items:center}.impact-controls button{min-height:36px;min-width:30px;padding:5px 7px;border:1px solid #d5dbe1;font-size:12px;font-weight:700}.impact-controls button:disabled{opacity:.4}.impact-controls .impact-play{background:#082b4c;color:white}.impact-mini input{width:100%;accent-color:#23865b;margin:0;height:28px}.impact-ticks{display:flex;justify-content:space-between;font-size:10px;color:#49647d}.impact-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.impact-metrics small{font-size:12px;color:#49647d;display:block}.impact-metrics strong{font-size:clamp(30px,4vw,48px);font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}.impact-metrics>div+div strong{color:#23865b}.impact-mini svg{display:block;width:100%;max-height:104px}.impact-progress{height:10px;background:#e5eaf0;border-radius:3px;overflow:hidden}.impact-progress>div{height:100%;background:#23865b}.impact-progress-label{font-size:12px;font-weight:700}.impact-note{font-size:10px;color:#49647d;line-height:1.3;margin:0}
+        .impact-discover{border-top:1px solid #d5dbe1;padding-top:14px;scroll-margin-top:90px}.impact-discover>p{font-size:11px;font-weight:800;letter-spacing:.06em;margin-bottom:9px}.impact-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.impact-links button{display:flex;align-items:center;gap:9px;text-align:left;background:#fff;border:1px solid #d5dbe1;padding:9px 12px;min-height:44px;font-size:12px;color:#082b4c}.impact-links button span:first-child{color:#1659a7;font-size:11px}.impact-links button span:last-child{margin-left:auto;color:#1659a7}.impact-links button:hover{border-color:#1659a7}.impact-compact button:focus-visible{outline:2px solid #1659a7;outline-offset:2px}
         .impact-trace-detail,.impact-passport-detail{margin:24px 0;padding:18px;background:#f2f6fa;color:#082b4c}.impact-trace-detail .traceability-heading{display:block}.impact-trace-detail .traceability-heading h3,.impact-passport-detail h3{font-size:clamp(22px,4vw,36px);color:#082b4c}.impact-trace-detail .traceability-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}.impact-trace-detail .traceability-step{display:flex;align-items:center;justify-content:flex-start;gap:8px;border:1px solid #d5dbe1;background:white;color:#082b4c;padding:9px;min-height:44px}.impact-trace-detail .traceability-node{display:inline-flex;min-width:24px;width:auto;height:auto;background:none;border:0;color:#082b4c}.impact-trace-detail .traceability-node i,.impact-trace-detail .traceability-line{display:none}.impact-trace-detail .traceability-callout{display:block;background:#fff;color:#082b4c;padding:16px}.impact-trace-description{padding:14px;background:white;margin:12px 0}.impact-passport-detail .passport-card{margin-top:18px}
         @media(max-height:760px) and (min-width:901px){.impact-compact{padding-top:76px;padding-bottom:18px;gap:14px}.impact-mini{gap:6px;padding:12px 18px}.impact-mini svg{max-height:72px}.impact-title{margin:12px 0}.impact-discover{padding-top:9px}}
         @media(max-width:900px){.impact-compact{width:calc(100% - 36px);padding-top:100px;gap:20px}.impact-main{grid-template-columns:1fr;gap:18px}.impact-title{font-size:clamp(28px,7.2cqw,52px);margin:12px 0}.impact-lead{margin-bottom:6px}.impact-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
