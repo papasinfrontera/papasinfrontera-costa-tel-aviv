@@ -15,6 +15,7 @@ La rama anterior se conserva sin cambios. No publicar en producción.
 - PD-10: No modificar producción sin autorización.
 - PD-11: No exponer información financiera confidencial, ni siquiera en código público o Preview.
 - PD-12: Cada avance dispone de Preview en Vercel Cuenta #2; verificar compilación y revisión visual antes de aprobación.
+- PD-13: Al terminar cada mejora, Sprint o corrección, entregar enlace directo al Preview de Vercel Cuenta #2, versión, commit y estado comprobado. No presentar BUILDING como entrega visual disponible. Confirmar READY y verificar acceso cuando sea posible; si la autenticación impide comprobarlo, declarar el bloqueo, proporcionar enlace alternativo y no desactivar protección ni tocar producción.
 ## Roadmap y puertas de aprobación
 00 Seguridad y protocolos; 01 Hero y ocho accesos; 02 Master Explorer y matriz de datos; 03 Impacto humano; 04 Factibilidad técnica; 05 Modelo humanitario; 06 Factibilidad financiera; 07 Cronograma y Digital Twin; 08 Aportes; 09 Trazabilidad y Pasaporte Digital; 10 Legado social; 11 Integración de datos; 12 QA integral.
 Detener tras 01. El Sprint 02 y siguientes requieren aprobación independiente. 
