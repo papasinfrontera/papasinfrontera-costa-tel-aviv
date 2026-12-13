@@ -35,3 +35,7 @@ PD-19: presentación inicial ejecutiva. El detalle financiero, flujo mensual, ca
 PD-20: Gantt técnico de actividades y seis entregas completas, filtros por etapa; cinco etapas urbanísticas, V-A y V-B. Sin cobros monetarios detallados en la web.
 PD-21: escenario de referencia adaptable a acuerdos institucionales. No compromisos confirmados, resultados ejecutados ni modelo definitivo.
 Fuente ejecutiva: Dashboard V2.3, blob 17234a27ebcc2b0cb2960be5ad789434ae10c594. 46 meses, 90 días; costos de prolongación, capacidad de equipos y habitabilidad independiente pendientes de validar. E00–E09 implementación; E10 requiere compilación, HTTP y revisión visual. No modificar producción.
+
+
+## PD-22 — Publicación de cambios aprobados
+Autorización expresa del 13 diciembre 2026: cada cambio aprobado por el usuario se publica en producción después de respaldo, Preview READY, HTTP 200 y comprobación del contenido. No requiere nueva autorización salvo exclusión explícita, cambios fuera de alcance o problemas de verificación. Mantener checkpoint de reversión y verificar la URL de producción. V1.14.2: commit de código 18277cd3e7d8de5b3ef0ac9b9946af12f782c50d; despliegue de producción solicitado dpl_dykuT1pHDbXprdGCNVY2zbwLP8X4. El detalle financiero permanece en repositorio privado; no publicar modelos sin validar.
