@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { deliveries } from "@/lib/humanitarian-master";
+import { HumanitarianSchedule } from "@/components/HumanitarianSchedule";
 import { DetailModal } from "@/components/DetailModal";
 
 const traceSteps = [
@@ -65,9 +67,9 @@ const traceSteps = [
 const impactTabs = [
   { label: "Impacto humano", title: "1.020 hogares. 5.100 vidas.", text: "Una comunidad proyectada para familias que necesitan recuperar su vivienda. Cinco personas por hogar como premisa de planificación.", metrics: [["1.020","Viviendas objetivo"],["5.100","Personas estimadas"],["34","Edificios proyectados"]] },
   { label: "Factibilidad técnica", title: "Capacidad de ejecución. Impacto a escala.", text: "La producción seriada permite planificar una ampliación progresiva de la capacidad constructiva. Los rendimientos son premisas del escenario, no avances realizados.", metrics: [] },
-  { label: "Modelo humanitario", title: "De la solidaridad a la realidad.", text: "Modelo de aportes y posible adquisición mediante Venezuela Renace, sujeto a elegibilidad y aprobación. El objetivo es evitar deuda de adquisición para las familias. Los montos detallados permanecen en revisión privada.", metrics: [] },
-  { label: "Factibilidad financiera", title: "Recursos con propósito.", text: "La viabilidad depende de coordinar los aportes, las obligaciones de obra y los cobros efectivos, manteniendo una reserva de liquidez. La evaluación se realiza mediante un modelo financiero privado.", metrics: [] },
-  { label: "Cronograma y entregas", title: "El nacimiento de una comunidad.", text: "La programación proyectada contempla entregas progresivas. El Pasaporte Digital conservará la historia de cada edificio cuando exista información oficial.", metrics: [["60","Viviendas por grupo previsto"],["17","Grupos de entrega"]] },
+  { label: "Modelo humanitario", title: "De la solidaridad a la realidad.", text: "Modelo de aportes y posible adquisición mediante Venezuela Renace, sujeto a elegibilidad y aprobación. El objetivo es evitar deuda de adquisición para las familias. Los resultados financieros del modelo se integrarán progresivamente.", metrics: [] },
+  { label: "Factibilidad financiera", title: "Recursos con propósito.", text: "La viabilidad depende de coordinar los aportes, las obligaciones de obra y los cobros efectivos, manteniendo una reserva de liquidez. La evaluación se realiza mediante un modelo financiero maestro.", metrics: [] },
+  { label: "Cronograma y entregas", title: "Una ejecución por etapas.", text: "Cronograma maestro de urbanismo, estructura, acabados, entregas y liquidaciones proyectadas.", metrics: [] },
   { label: "Aportes humanitarios", title: "Sumar capacidades. Multiplicar solidaridad.", text: "Donaciones monetarias, materiales, servicios y pagos directos podrán vincularse con necesidades verificadas. La Ruta de la Luz explica la trazabilidad.", metrics: [] },
   { label: "Trazabilidad", title: "La Ruta de la Luz.", text: "Cada aporte podrá vincularse con su destino, los hitos de ejecución, las evidencias y el impacto. Modelo conceptual sujeto a implementación y validación.", metrics: [] },
   { label: "Legado social", title: "Mucho más que viviendas.", text: "Educación, deporte y espacios de convivencia forman parte de la visión comunitaria. Las áreas y presupuestos definitivos requieren validación.", metrics: [["6.000 m²","Equipamiento educativo previsto"],["2.500 m²","Deporte y usos múltiples previstos"]] },
@@ -79,7 +81,7 @@ export function FeasibilitySection() {
   const [view, setView] = useState<"homes" | "buildings">("homes");
   const [expanded, setExpanded] = useState(false);
   const [explorerOpen, setExplorerOpen] = useState(false);
-  const dates = [7,8,9,9,10,12,17,18,19,20,22,27,28,29,30,37,38];
+  const dates = deliveries;
   const groups = dates.filter(d => d <= month).length;
   const homes = groups * 60;
   const percent = homes / 1020 * 100;
@@ -202,7 +204,7 @@ export function FeasibilitySection() {
             <h3>Cómo se multiplica la solidaridad</h3><p>La posible recuperación de recursos mediante la adquisición de viviendas terminadas permitiría sostener nuevas etapas. Explora la lógica propuesta.</p>
             <div className="impact-model-flow" role="group" aria-label="Flujo conceptual de recursos">{["Aportes iniciales","Ejecución","Adquisición","Continuidad","Legado social"].map((s,i)=><button key={s} type="button" aria-pressed={modelStep===i} onClick={()=>setModelStep(i)}><small>{String(i+1).padStart(2,"0")}</small><strong>{s}</strong></button>)}</div>
             <div className="impact-model-explain" aria-live="polite"><strong>{["Capital humanitario de arranque","Producción y habitabilidad","Evaluación y liquidación","Continuidad condicionada","Recursos sociales potenciales"][modelStep]}</strong><p>{["La Coalición movilizaría los aportes necesarios para iniciar las obras y cubrir necesidades aprobadas.","Los recursos se asignarían a etapas de ejecución, hasta obtener viviendas habitables y documentadas.","Las unidades terminadas podrían acogerse al mecanismo Renace, si se aprueban las familias, las viviendas y el procedimiento de cobro.","Los desembolsos efectivamente recibidos podrían contribuir a la continuidad de las etapas, conforme al flujo de caja y los compromisos pendientes.","Solo después de cubrir obligaciones y preservar las reservas necesarias se evaluaría la disponibilidad de recursos para equipamiento comunitario."][modelStep]}</p></div>
-            <p className="impact-note">Escenario conceptual V2.1. No existe aquí confirmación de convenio, fondos recibidos, mecanismo de liquidación aprobado ni compromiso de subsidio. Los montos y el multiplicador cuantitativo permanecen en el modelo privado hasta autorización expresa.</p>
+            <p className="impact-note">Escenario conceptual V2.1. No existe aquí confirmación de convenio, fondos recibidos, mecanismo de liquidación aprobado ni compromiso de subsidio. Los montos y el multiplicador cuantitativo se integrarán en los próximos sprints.</p>
             <div className="impact-model-links"><button type="button" className="impact-link" onClick={()=>{setExplorerOpen(false);window.requestAnimationFrame(()=>document.getElementById("venezuela-renace")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));}}>CONSULTAR VENEZUELA RENACE · BLOQUE 07 →</button><button type="button" className="impact-link" onClick={()=>goTo(3)}>EXPLORAR FACTIBILIDAD FINANCIERA →</button><button type="button" className="impact-link" onClick={()=>goTo(6)}>EXPLORAR TRAZABILIDAD →</button></div>
           </section>}
           {tab===3 && <section className="impact-finance">
@@ -214,12 +216,13 @@ export function FeasibilitySection() {
             <h3>Sensibilidad al plazo de liquidación</h3><p>Selecciona un plazo para visualizar la diferencia temporal entre una entrega y su posible cobro. Esta demostración no calcula saldos, necesidades de capital ni rentabilidad.</p>
             <div className="impact-finance-switch" role="group" aria-label="Plazo hipotético de liquidación">{[60,90,120].map(d=><button type="button" key={d} aria-pressed={paymentLag===d} onClick={()=>setPaymentLag(d)}>{d} días</button>)}</div>
             <div className="impact-finance-timeline" aria-label={"Entrega en mes 7 y posible liquidación en mes "+(7+paymentLag/30)}><div><small>ENTREGA</small><strong>M7</strong></div><div className="impact-finance-track"><div style={{width:paymentLag/120*100+"%"}}/><span>{paymentLag} días de espera</span></div><div><small>COBRO POSIBLE</small><strong>M{7+paymentLag/30}</strong></div></div>
-            <div className="impact-finance-result" aria-live="polite"><strong>{paymentLag===90?"Escenario base de planificación":paymentLag===60?"Escenario de cobro anticipado respecto a la base":"Escenario de mayor presión de liquidez"}</strong><p>{paymentLag===90?"El modelo privado considera este plazo como hipótesis base.":paymentLag===60?"El cobro se desplazaría un mes antes del escenario base, si se cumplen las condiciones.":"El cobro se desplazaría un mes después del escenario base; el modelo requiere evaluar recursos adicionales o reprogramación."}</p></div>
+            <div className="impact-finance-result" aria-live="polite"><strong>{paymentLag===90?"Escenario base de planificación":paymentLag===60?"Escenario de cobro anticipado respecto a la base":"Escenario de mayor presión de liquidez"}</strong><p>{paymentLag===90?"El modelo maestro considera este plazo como hipótesis base.":paymentLag===60?"El cobro se desplazaría un mes antes del escenario base, si se cumplen las condiciones.":"El cobro se desplazaría un mes después del escenario base; el modelo requiere evaluar recursos adicionales o reprogramación."}</p></div>
             <h3>Disciplina financiera y transparencia</h3><ul className="impact-finance-rules"><li>Distinguir aportes previstos, comprometidos y efectivamente recibidos.</li><li>Los materiales y pagos directos sustituyen egresos aplicables; no se contabilizan como efectivo ni dos veces.</li><li>El eventual remanente social no constituye utilidad distribuible ni recursos comprometidos.</li></ul>
-            <p className="impact-note">Modelo humanitario V2.1 en revisión privada. Los plazos son hipótesis de simulación, no condiciones confirmadas de Renace. Los montos, saldos, reservas y resultados de sensibilidad requieren autorización expresa antes de su publicación.</p>
+            <p className="impact-note">Modelo humanitario V2.1 en revisión privada. Los plazos son hipótesis de simulación, no condiciones confirmadas de Renace. Los montos, saldos, reservas y resultados de sensibilidad se integrarán desde la fuente maestra en los próximos sprints.</p>
             <div className="impact-model-links"><button type="button" className="impact-link" onClick={()=>goTo(2)}>CONSULTAR MODELO HUMANITARIO →</button><button type="button" className="impact-link" onClick={()=>goTo(4)}>CONSULTAR CRONOGRAMA →</button><button type="button" className="impact-link" onClick={()=>goTo(6)}>CONSULTAR TRAZABILIDAD →</button></div>
           </section>}
-          {tab===4 && (<div id="impact-passport" className="impact-passport-detail">
+          {tab===4 && <HumanitarianSchedule lag={paymentLag/30}/>}
+          {tab===6 && (<div id="impact-passport" className="impact-passport-detail">
         <div className="digital-passport-copy">
           <p className="section-index">EVOLUCIÓN DEL SISTEMA</p>
           <h3>PASAPORTE DIGITAL DEL EDIFICIO.</h3>
