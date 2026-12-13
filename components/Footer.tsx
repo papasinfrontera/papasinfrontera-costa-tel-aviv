@@ -35,7 +35,7 @@ export function Footer() {
           <h3>IMPACTO</h3>
           <a href="#coalition">05 Coalición Humanitaria</a>
           <a href="#feasibility">06 Trazabilidad</a>
-          <a href="#venezuela-renace">07 Venezuela Renace</a>
+          <a href="#venezuela-renace">07 Articulación Institucional</a>
           <a href="#invitation">08 Invitación</a>
         </div>
 
