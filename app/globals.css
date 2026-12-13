@@ -3043,3 +3043,9 @@ dialog.smart-menu::backdrop { background:transparent; }
 .story-section--purpose .story-content { container-type:inline-size; }
 .story-section--purpose .story-title { font-size:clamp(26px, 9.1cqw, 104px); max-width:100%; }
 .story-section--purpose .story-title span { white-space:nowrap; }
+
+/* CP-WEB-26: light institutional transition banner only */
+.invitation-final{width:100%;max-width:none;padding:72px max(20px,calc((100% - 1180px)/2));background:#f7f2e8;color:#082b4c;border-bottom:0;box-sizing:border-box}
+.invitation-final-copy > span,.invitation-final-coalition > span,.invitation-final-copy p{color:#526477}
+.invitation-final-copy h3,.invitation-final-coalition strong{color:#082b4c}
+@media(max-width:640px){.invitation-final{width:100%;padding:48px 18px;gap:32px}}
