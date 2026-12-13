@@ -1,0 +1,31 @@
+"use client";
+import {useState} from "react";
+import {D,P,baseline} from "@/lib/humanitarian-master";
+const colors=["#d5a52c","#245895","#217c57","#a4a9b2","#16803d"];
+const labels=["Urbanismo","Estructura y cerramientos","Acabados e instalaciones","Protocolización","Cobro Renace"];
+const money=(v:number)=>v.toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+export function HumanitarianSchedule({lag}:{lag:number}){
+ const [phase,setPhase]=useState(0),[detail,setDetail]=useState(true);
+ const groups=D.groups.filter(g=>!phase||g.stage===phase), buildings=groups.reduce((s,g)=>s+g.n,0), homes=buildings*30, events=groups.flatMap(g=>g.deliv).sort((a,b)=>a-b), start=Math.min(...groups.map(g=>g.s)),first=events[0],last=events[events.length-1], horizon=38+lag;
+ const X=(m:number)=>152+m*26;
+ const rows=detail?groups.map(g=>({label:g.label,groups:[g]})):[1,2,3,4,5].filter(s=>!phase||s===phase).map(s=>({label:"Etapa "+s,groups:groups.filter(g=>g.stage===s)}));
+ const H=rows.length*38+44,W=X(horizon)+30;
+ const rect=(a:number,b:number,y:number,c:string,h:number,key:string)=><rect key={key} x={X(a)} y={y} width={Math.max(1,(b-a)*26)} height={h} fill={c} rx="2"/>;
+ return <section className="hm-schedule">
+ <p className="hm-kicker">PLANIFICACIÓN MAESTRA · DASHBOARD V2.1</p>
+ <h3>De la primera obra a la última entrega.</h3>
+ <div className="hm-controls"><label>Seleccionar etapa<select value={phase} onChange={e=>setPhase(Number(e.target.value))}><option value={0}>Todas las etapas</option>{[1,2,3,4,5].map(n=><option key={n} value={n}>Etapa {n}</option>)}</select></label><div role="group" aria-label="Vista del cronograma"><button type="button" aria-pressed={!detail} onClick={()=>setDetail(false)}>Por etapas</button><button type="button" aria-pressed={detail} onClick={()=>setDetail(true)}>Detalle original</button></div></div>
+ <div className="hm-kpis">{[[buildings,"Edificios"],[homes,"Viviendas / familias"],[homes*5,"Personas estimadas"],["M"+start,"Inicio"],["M"+first,"Primera entrega"],["M"+last,"Última entrega"],[events.length,"Entregas parciales"],[homes/2,"Estacionamientos estimados"],["M"+(last+lag),"Último cobro"],[money(homes/30*P),"Valor habitacional"],[money(homes/30*P*.8),"Renace proyectado"],[money(homes/30*P*.2),"Complemento Coalición"]].map(([v,l])=><article key={l}><small>{l}</small><strong>{typeof v==="number"?v.toLocaleString("es-ES"):v}</strong></article>)}</div>
+ <div className="hm-legend">{labels.map((l,i)=><span key={l}><i style={{background:colors[i]}}/>{l}</span>)}</div>
+ <p className="hm-note">Desplaza horizontalmente para consultar todos los meses. Selecciona una etapa para examinar sus grupos y actividades. Plazo de liquidación: {lag*30} días (hipótesis compartida con Factibilidad financiera).</p>
+ <div className="hm-scroll" tabIndex={0} aria-label="Diagrama Gantt desplazable"><svg viewBox={"0 0 "+W+" "+H} style={{minWidth:W,width:"100%",height:"auto",display:"block"}} role="img" aria-label="Cronograma original de urbanismo, estructura, acabados, protocolización y cobro">
+ {rows.map((r,i)=><rect key={r.label} x="0" y={26+i*38} width={W} height="38" fill={i%2?"#fff":"#f2f6fa"}/>)}
+ {Array.from({length:horizon+1},(_,m)=><g key={m}><line x1={X(m)} x2={X(m)} y1="23" y2={H-7} stroke="#dbe4ec"/><text x={X(m)} y="15" textAnchor="middle" fontSize="10" fill="#082b4c">M{m}</text></g>)}
+ {rows.map((r,i)=>{const y=29+i*38;return <g key={r.label}><text x="4" y={y+13} fontSize="11" fill="#082b4c">{r.label}</text>{r.groups.map(g=><g key={g.label}><title>{g.label} · inicio M{g.s} · entregas {g.deliv.map(m=>"M"+m).join(", ")}</title>{rect(g.u,g.end,y,colors[0],4,"u")}{rect(g.v,g.v+g.d,y+6,colors[1],10,"e")}{rect(g.v+g.d/g.n,g.end,y+19,colors[2],8,"a")}{g.deliv.map(e=><g key={e}>{rect(e,e+lag,y+6,colors[3],8,"p")}<circle cx={X(e+lag)} cy={y+10} r="4" fill={colors[4]}><title>Cobro proyectado M{e+lag}</title></circle></g>)}</g>)}</g>})}
+ </svg></div>
+ <p className="hm-note">M0 = procura y terreno. Los períodos y barras se recuperan del Gantt V2.1; 15 grupos constructivos y 17 entregas de 60 viviendas. Urbanismo se prolonga hasta la entrega. El valor habitacional por etapa se deriva del valor contractual uniforme por edificio; no equivale a flujo de caja autónomo de la etapa. No son obras ejecutadas ni cobros garantizados.</p>
+ <p className="hm-note">Fuente: Dashboard Humanitario #02 V2.1 · escenario base de aportes {money(baseline.cap)} · programación sujeta a validación técnica y disponibilidad de recursos.</p>
+ <style>{`
+ .hm-schedule{color:#082b4c;margin:16px 0}.hm-kicker{font-size:12px;font-weight:800;letter-spacing:.08em;color:#1659a7}.hm-schedule h3{font-size:clamp(24px,3vw,34px);font-weight:850;line-height:1.2;margin:12px 0 20px}.hm-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:12px 0}.hm-controls label{font-size:13px;font-weight:700;flex:1;min-width:180px}.hm-controls select{display:block;width:100%;height:44px;border:1px solid #cbd5e1;background:white;color:#082b4c;padding:8px}.hm-controls>div{display:flex;gap:6px}.hm-controls button{min-height:44px;border:1px solid #cbd5e1;padding:8px 12px;font-size:13px;font-weight:700}.hm-controls button[aria-pressed=true]{background:#082b4c;color:white}.hm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.hm-kpis article{border:1px solid #dbe4ec;background:#f2f6fa;border-radius:6px;padding:13px;min-width:0}.hm-kpis small{display:block;font-size:12px;color:#49647d}.hm-kpis strong{font-size:clamp(18px,2.6vw,30px);font-weight:850;line-height:1.2;overflow-wrap:anywhere}.hm-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:18px 0 8px}.hm-legend span{display:flex;gap:5px;align-items:center}.hm-legend i{width:10px;height:10px;border-radius:50%}.hm-scroll{overflow-x:auto;border:1px solid #dbe4ec;border-radius:6px;padding:6px;background:white}.hm-note{font-size:13px;line-height:1.5;color:#49647d;margin:10px 0}.hm-schedule button:focus-visible,.hm-scroll:focus-visible{outline:2px solid #1659a7;outline-offset:2px}@media(max-width:700px){.hm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-controls>div{width:100%}.hm-controls button{flex:1}}
+ `}</style></section>
+}
