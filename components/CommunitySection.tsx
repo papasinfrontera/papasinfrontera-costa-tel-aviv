@@ -122,26 +122,6 @@ export function CommunitySection() {
         </div>
       </nav>
 
-      <div id="community-gallery" className="community-gallery">
-        <article className="community-card community-card--sunset">
-          <div className="community-card-media" aria-hidden="true" />
-          <div className="community-card-copy">
-            <span>FARO-MUSEO</span>
-            <h3>La luz como símbolo arquitectónico.</h3>
-            <button onClick={() => setFocus("lighthouse")}>EXPLORAR +</button>
-          </div>
-        </article>
-
-        <article className="community-card community-card--aerial">
-          <div className="community-card-media" aria-hidden="true" />
-          <div className="community-card-copy">
-            <span>NÚCLEO CENTRAL</span>
-            <h3>Un espacio para encontrarse, aprender y permanecer.</h3>
-            <button onClick={() => setFocus("plaza")}>EXPLORAR +</button>
-          </div>
-        </article>
-      </div>
-
       {selected && (
         <DetailModal section="04 · COMUNIDAD" open title={selected.title} onClose={() => setFocus(null)}>
           <div className="community-detail">
