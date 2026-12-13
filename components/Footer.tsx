@@ -1,3 +1,4 @@
+import { InstitutionalNoticeFooter } from "@/components/InstitutionalNotice";
 import { IdentityLink } from "@/components/InstitutionalIdentity";
 
 export function Footer() {
@@ -40,7 +41,7 @@ export function Footer() {
 
         <div>
           <h3>EXPLORAR</h3>
-          <a href="#community-gallery">Faro-Museo</a>
+          <a href="#community">Faro-Museo</a>
           <button type="button" disabled title="Pendiente de publicación">Plan Maestro · Próximamente</button>
           <a href="#traceability">Transparencia</a>
           <button type="button" disabled title="Pendiente de publicación">Documentos · Próximamente</button>
@@ -54,6 +55,7 @@ export function Footer() {
         </div>
       </div>
 
+      <InstitutionalNoticeFooter />
       <div className="footer-bottom">
         <span>© Costa Tel Aviv</span>
         <nav aria-label="Enlaces institucionales">
