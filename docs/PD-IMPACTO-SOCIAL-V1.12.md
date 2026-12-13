@@ -28,3 +28,10 @@ Checkpoint base 13c2693325a698ad8e4b8ce8cca7ce83630d0c3f. C00 protocolos; C01 mo
 Detener tras 01. El Sprint 02 y siguientes requieren aprobación independiente. 
 ## Validación
 Comparar cambios con checkpoint base; preservar los otros siete bloques, calculadora y controles existentes; verificar accesos, desktop/mobile y protección de datos. La compilación READY no sustituye revisión visual. No incluir cifras financieras detalladas en esta fase.
+
+
+## Master V1.14 — alcance ejecutivo aprobado
+PD-19: presentación inicial ejecutiva. El detalle financiero, flujo mensual, captación por tramos, fórmulas y sensibilidad se mantienen en el repositorio privado independiente. Sustituye el alcance de publicación amplia de PD-11; conservar información consolidada autorizada. Historial de versiones anteriores permanece, no equivale a eliminación retroactiva.
+PD-20: Gantt técnico de actividades y seis entregas completas, filtros por etapa; cinco etapas urbanísticas, V-A y V-B. Sin cobros monetarios detallados en la web.
+PD-21: escenario de referencia adaptable a acuerdos institucionales. No compromisos confirmados, resultados ejecutados ni modelo definitivo.
+Fuente ejecutiva: Dashboard V2.3, blob 17234a27ebcc2b0cb2960be5ad789434ae10c594. 46 meses, 90 días; costos de prolongación, capacidad de equipos y habitabilidad independiente pendientes de validar. E00–E09 implementación; E10 requiere compilación, HTTP y revisión visual. No modificar producción.
