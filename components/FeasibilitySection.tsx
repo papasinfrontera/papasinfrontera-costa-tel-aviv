@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MasterModal } from "@/components/MasterModal";
 import { DetailModal } from "@/components/DetailModal";
 
 const traceSteps = [
@@ -163,11 +162,11 @@ export function FeasibilitySection() {
             </div>
 
       </DetailModal>
-      <MasterModal id="impact-master-explorer" open={explorerOpen} labelledBy="impact-explorer-title" headerLabel="COSTA TEL AVIV / 06 · IMPACTO SOCIAL · FACTIBILIDAD · TRAZABILIDAD" resetKey={tab} onClose={()=>{setExplorerOpen(false);setActiveStep(null);setOverviewOpen(false);}} headerActions={<div className="impact-nav-head"><button type="button" disabled={tab===0} onClick={()=>goTo(tab-1)} aria-label="Módulo anterior">←</button><button type="button" disabled={tab===7} onClick={()=>goTo(tab+1)} aria-label="Módulo siguiente">→</button></div>} footer={<div className="impact-nav-footer"><button type="button" disabled={tab===0} onClick={()=>goTo(tab-1)}>← Anterior</button><div className="impact-nav-progress"><strong>{tab+1} / 8</strong><div>{impactTabs.map((item,i)=><button type="button" key={item.label} aria-current={tab===i?"step":undefined} aria-label={"Ir a "+item.label} onClick={()=>goTo(i)}><span/></button>)}</div></div><button type="button" disabled={tab===7} onClick={()=>goTo(tab+1)}>Siguiente →</button></div>} beforeBody={<div className="impact-nav-tabs" role="tablist" aria-label="Módulos humanitarios" onKeyDown={e=>{let next=tab;if(e.key==="ArrowRight")next=(tab+1)%8;else if(e.key==="ArrowLeft")next=(tab+7)%8;else if(e.key==="Home")next=0;else if(e.key==="End")next=7;else return;e.preventDefault();goTo(next);document.getElementById("impact-tab-"+next)?.focus();}}>{impactTabs.map((item,i)=><button type="button" key={item.label} id={"impact-tab-"+i} role="tab" aria-selected={tab===i} aria-controls="impact-panel" tabIndex={tab===i?0:-1} onClick={()=>goTo(i)}>{item.label}</button>)}</div>}>
+      <DetailModal section="06 · IMPACTO SOCIAL · FACTIBILIDAD · TRAZABILIDAD" open={explorerOpen} title={selected.label} onClose={()=>{setExplorerOpen(false);setActiveStep(null);setOverviewOpen(false);}} headerActions={<div className="impact-nav-head"><button type="button" disabled={tab===0} onClick={()=>goTo(tab-1)} aria-label="Módulo anterior">←</button><button type="button" disabled={tab===7} onClick={()=>goTo(tab+1)} aria-label="Módulo siguiente">→</button></div>} footer={<div className="impact-nav-footer"><button type="button" disabled={tab===0} onClick={()=>goTo(tab-1)}>← Anterior</button><div className="impact-nav-progress"><strong aria-live="polite">{tab+1} / 8</strong><div>{impactTabs.map((item,i)=><button type="button" key={item.label} aria-current={tab===i?"step":undefined} aria-label={"Ir a "+item.label} onClick={()=>goTo(i)}><span/></button>)}</div></div><button type="button" disabled={tab===7} onClick={()=>goTo(tab+1)}>Siguiente →</button></div>}>
               <div  className="impact-explorer" style={{maxWidth: 1280, margin: "0 auto", padding: 0, color: "#0b2d4e", background: "#fff"}}>
         
         
-        <h2 id="impact-explorer-title" className="impact-modal-title">{selected.label}</h2>
+        <div className="impact-nav-tabs" role="tablist" aria-label="Módulos humanitarios" onKeyDown={e=>{let next=tab;if(e.key==="ArrowRight")next=(tab+1)%8;else if(e.key==="ArrowLeft")next=(tab+7)%8;else if(e.key==="Home")next=0;else if(e.key==="End")next=7;else return;e.preventDefault();goTo(next);document.getElementById("impact-tab-"+next)?.focus();}}>{impactTabs.map((item,i)=><button type="button" key={item.label} id={"impact-tab-"+i} role="tab" aria-selected={tab===i} aria-controls="impact-panel" tabIndex={tab===i?0:-1} onClick={()=>goTo(i)}>{item.label}</button>)}</div>
         <div id="impact-panel" role="tabpanel" aria-labelledby={"impact-tab-"+tab} tabIndex={0} style={{borderTop:"1px solid #dbe3ec",padding:"28px 0"}}>
           <p style={{fontSize:12,fontWeight:700,letterSpacing:".12em",marginBottom:12}}>0{tab+1} / {selected.label.toUpperCase()}</p>
           <h4 style={{fontSize:"clamp(24px,3vw,40px)",fontWeight:800,lineHeight:1.15,marginBottom:12}}>{selected.title}</h4>
@@ -175,6 +174,19 @@ export function FeasibilitySection() {
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,190px),1fr))",gap:12}}>
             {selected.metrics.map(([value,label])=><article key={label} style={{background:"#f0f5f9",padding:20,borderRadius:6}}><strong style={{display:"block",fontSize:"clamp(26px,4vw,48px)",fontWeight:800,lineHeight:1.1}}>{value}</strong><p style={{marginTop:8}}>{label}</p></article>)}
           </div>
+          {tab===0 && <section className="impact-human-detail">
+            <h3>Una comunidad que crece con cada entrega.</h3>
+            <div className="impact-human-grid"><article><strong>300</strong><span>Personas estimadas por entrega de 60 viviendas</span></article><article><strong>150</strong><span>Personas estimadas por edificio de 30 viviendas</span></article><article><strong>5</strong><span>Personas por hogar · premisa de planificación</span></article></div>
+            <h3>Impacto acumulado proyectado</h3>
+            <svg viewBox="0 0 600 210" role="img" aria-label="Curva escalonada del impacto proyectado, de cero a 5100 personas" style={{width:"100%",maxHeight:300}}>
+              {[0,1700,3400,5100].map(v=><g key={v}><line x1="48" x2="580" y1={175-v/5100*150} y2={175-v/5100*150} stroke="#dbe4ec"/><text x="42" y={179-v/5100*150} textAnchor="end" fontSize="12" fill="#49647d">{fmt(v)}</text></g>)}
+              <path d={Array.from({length:39},(_,m)=>{const x=48+m/38*532,y=175-dates.filter(d=>d<=m).length*300/5100*150;return m===0?"M"+x+" "+y:"H"+x+" V"+y;}).join(" ")} fill="none" stroke="#23865b" strokeWidth="3" strokeLinejoin="round"/>
+              {[0,10,20,30,38].map(m=><text key={m} x={48+m/38*532} y="198" textAnchor="middle" fontSize="12" fill="#49647d">M{m}</text>)}
+            </svg>
+            <div className="impact-human-grid">{[7,20,38].map(m=>{const n=dates.filter(d=>d<=m).length*60;return <article key={m}><span>MES {m}</span><strong>{fmt(n*5)}</strong><span>{fmt(n)} familias · { (n/1020*100).toFixed(1)}%</span></article>})}</div>
+            <p className="impact-note">Proyección del escenario humanitario vigente en la calculadora. Las entregas requieren condiciones de habitabilidad, recursos y validación. La selección de beneficiarios queda pendiente de criterios formalmente aprobados.</p>
+            <button type="button" className="impact-link" onClick={()=>{setExplorerOpen(false);setExpanded(true);}}>EXPLORAR EL SIMULADOR →</button>
+          </section>}
           {tab===1 && <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,210px),1fr))",gap:12,margin:"24px 0"}}>{pillars.map(p=><article key={p.label} style={{border:"1px solid #dbe3ec",padding:18}}><strong>{p.label}.</strong><p>{p.text}</p></article>)}</div>}
           {tab===1 && <button className="story-link" type="button" onClick={()=>setOverviewOpen(v=>!v)}>CONOCER LA TRAZABILIDAD {overviewOpen?"−":"+"}</button>}
           {tab===1 && overviewOpen && (<div className="detail-stack">
@@ -278,7 +290,7 @@ export function FeasibilitySection() {
       </div>
 
 
-      </MasterModal>
+      </DetailModal>
       <style>{`
         #feasibility{background:#f7f5f0;color:#082b4c}
         .impact-compact{width:min(1180px,calc(100% - 64px));margin:0 auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,34px);padding:clamp(84px,12vh,130px) 0 clamp(24px,5vh,60px);box-sizing:border-box}
@@ -290,17 +302,23 @@ export function FeasibilitySection() {
         @media(max-height:760px) and (min-width:901px){.impact-compact{padding-top:76px;padding-bottom:18px;gap:14px}.impact-mini{gap:6px;padding:12px 18px}.impact-mini svg{max-height:72px}.impact-title{margin:12px 0}.impact-discover{padding-top:9px}}
         @media(max-width:900px){.impact-compact{width:calc(100% - 36px);padding-top:100px;gap:20px}.impact-main{grid-template-columns:1fr;gap:18px}.impact-title{font-size:clamp(28px,7.2cqw,52px);margin:12px 0}.impact-lead{margin-bottom:6px}.impact-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media(max-width:420px){.impact-compact{width:calc(100% - 28px);padding-top:84px}.impact-mini{padding:12px;gap:6px}.impact-mini-top p{font-size:10px}.impact-controls button{font-size:11px;padding:5px}.impact-links button{font-size:12px;padding:8px;gap:5px}.impact-title{font-size:clamp(26px,8.6cqw,36px)}.impact-trace-detail .traceability-rail{grid-template-columns:1fr}}
-        #impact-master-explorer{height:min(86dvh,880px);max-height:90dvh}
-        .impact-modal-title{font-family:var(--font-display);font-weight:900;font-size:clamp(32px,4.5vw,60px);line-height:1;letter-spacing:-.05em;margin:0 0 12px;color:#082b4c}
-        .impact-nav-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px 40px;border-bottom:1px solid #dbe4ec;flex:0 0 auto;background:white}
-        .impact-nav-tabs button{min-height:42px;padding:7px 9px;border:1px solid #d5dbe1;background:white;color:#082b4c;font-size:13px;font-weight:700;text-align:center;cursor:pointer}
-        .impact-nav-tabs button[aria-selected=true]{background:#082b4c;color:white;border-color:#082b4c}
-        .impact-nav-head{display:flex;gap:6px}.impact-nav-head button{border:1px solid #1659a7;width:40px;height:40px;border-radius:50%;font-size:22px;font-weight:800;background:white;color:#082b4c}.impact-nav-head button:last-child{background:#082b4c;color:white}
-        .impact-nav-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;padding:12px 24px;border-top:1px solid #dbe4ec;background:white}
-        .impact-nav-footer>button{min-height:44px;padding:8px 16px;border:1px solid #1659a7;border-radius:6px;font-weight:750;color:#082b4c;background:white}.impact-nav-footer>button:last-child{background:#082b4c;color:white}
-        .impact-nav-head button:disabled,.impact-nav-footer>button:disabled{opacity:.35;cursor:default}
-        .impact-nav-progress{text-align:center;color:#082b4c;font-size:13px}.impact-nav-progress>div{display:flex;justify-content:center}.impact-nav-progress button{width:20px;height:24px;display:grid;place-items:center}.impact-nav-progress button span{width:8px;height:8px;border-radius:50%;background:#b4c2cf}.impact-nav-progress button[aria-current=step] span{background:#1659a7;width:11px;height:11px}
-        @media(max-width:767px){#impact-master-explorer{height:100dvh;max-height:none}.impact-nav-tabs{padding:8px 12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.impact-nav-tabs button{min-height:36px;font-size:12px}.impact-nav-head button{width:32px;height:32px;font-size:18px}.impact-nav-footer{padding:8px 10px max(8px,env(safe-area-inset-bottom));gap:4px}.impact-nav-footer>button{padding:6px 8px;font-size:12px}.impact-nav-progress button{width:15px}}
+        .impact-nav-head{display:flex;gap:8px;align-items:center}
+        .impact-nav-head>button,.impact-nav-footer>button{border:1px solid #1659a7;background:white;color:#082b4c;font-weight:800;cursor:pointer;min-height:44px}
+        .impact-nav-head>button{border-radius:50%;width:44px;font-size:25px;line-height:1}
+        .impact-nav-head>button:last-child,.impact-nav-footer>button:last-child{background:#082b4c;color:white}
+        .impact-nav-head>button:disabled,.impact-nav-footer>button:disabled{opacity:.35;cursor:default}
+        .impact-nav-footer{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 20px 16px;padding:12px 16px;background:white;border:1px solid #d5dbe1;border-radius:12px;box-shadow:0 -4px 22px #082b4c18,0 7px 18px #082b4c20;z-index:2}
+        .impact-nav-footer>button{border-radius:8px;padding:9px 16px;font-size:18px}
+        .impact-nav-progress{text-align:center;color:#082b4c;font-size:14px}.impact-nav-progress>div{display:flex;justify-content:center}
+        .impact-nav-progress button{display:grid;place-items:center;border:0;background:transparent;padding:0;width:18px;height:24px;cursor:pointer}
+        .impact-nav-progress button span{width:8px;height:8px;border-radius:50%;background:#aab8c5}.impact-nav-progress button[aria-current=step] span{background:#1659a7;width:11px;height:11px}
+        @media(max-width:767px){.pe-content-grid{grid-template-columns:1fr}.impact-nav-footer{margin:4px 8px max(8px,env(safe-area-inset-bottom));padding:8px;gap:4px}.impact-nav-footer>button{font-size:13px;padding:8px}.impact-nav-progress button{width:12px}.impact-nav-head>button{width:36px;min-height:36px;font-size:20px}.impact-nav-head{gap:4px}}
+        .impact-nav-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
+        .impact-nav-tabs button,.pe-gallery-controls button{min-height:44px;border:1px solid #d5dbe1;padding:8px 12px;background:#fff;color:#082b4c;font-size:14px;font-weight:700;cursor:pointer}
+        .impact-nav-tabs button[aria-selected=true]{background:#082b4c;color:#fff;border-color:#082b4c}
+        dialog:has(.impact-explorer){height:min(86dvh,880px)}
+        @media(max-width:767px){dialog:has(.impact-explorer){height:100dvh}.impact-nav-tabs button{font-size:13px;padding:7px 9px}}
+        .impact-human-detail h3{font-size:clamp(22px,3vw,32px);font-weight:800;margin:24px 0 12px;color:#082b4c}.impact-human-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.impact-human-grid article{background:#f2f6fa;padding:14px;border:1px solid #e4ebf2;border-radius:6px;display:flex;flex-direction:column;gap:6px}.impact-human-grid strong{font-size:clamp(26px,4vw,42px);line-height:1;color:#23865b;font-weight:850}.impact-human-grid span{font-size:13px;color:#49647d}@media(max-width:480px){.impact-human-grid{grid-template-columns:1fr}}
       `}</style>
     </section>
   );
