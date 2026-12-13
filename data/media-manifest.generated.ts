@@ -1,1 +1,2 @@
-// Generated during build. Local sources remain available.\nexport default {};\n
+// Generated during build. Local sources remain available.
+export default {};
