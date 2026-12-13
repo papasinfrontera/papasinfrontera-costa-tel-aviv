@@ -83,6 +83,7 @@ export function RealitySection() {
           </h2>
           <p className="reality-lead">Trayectoria empresarial, experiencia constructiva, infraestructura existente y planificación técnica al servicio de una nueva comunidad en La Guaira.</p>
           <button type="button" className="story-link story-link--dark" onClick={() => select(-1)} aria-haspopup="dialog">EXPLORAR EL PROYECTO <span aria-hidden="true">+</span></button>
+          <button type="button" className="pe-promoter-link" onClick={()=>select(-1)} aria-haspopup="dialog"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18M10 13v3h4v-3"/></svg><span><strong>PROMOTORES Y TRAYECTORIA</strong><small>Más de seis décadas. Dos generaciones.</small></span><span aria-hidden="true">↗</span></button>
         </div>
         <div className="pe-stats" aria-label="Indicadores del proyecto">
           {stats.map(stat => <article className="pe-stat" key={stat.label}><ProjectIcon name={stat.icon}/><strong>{stat.value}</strong><span>{stat.label}</span></article>)}
@@ -125,8 +126,29 @@ export function RealitySection() {
             {item.rows.length>0 && <div className="pe-data-slot"><table><caption>{active===1?"Datos de la etapa / vista":"Indicadores y superficies"}</caption><tbody>{(active===1?masterView.rows:item.rows).map(([label,value])=><tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>{active===3 && <section className="pe-tunnel-details"><h3>Ingeniería y Sistema Constructivo</h3><h4>Confiabilidad estructural, industrialización y control de ejecución</h4><p>El <strong>sistema tipo túnel</strong> integra muros y losas de concreto en una estructura monolítica, favoreciendo rigidez, repetitividad y control constructivo.</p><p>Las edificaciones de <strong>Costalinda I</strong> presentaron un <strong>comportamiento favorable durante los eventos sísmicos de 2026</strong>, antecedente que será complementado con evaluaciones geotécnicas y sismorresistentes para la nueva etapa.</p><p className="pe-note">Antecedente reportado por el promotor; no sustituye una evaluación estructural independiente.</p></section>}</div>}
             </div>
             {"note" in item && active!==3 && <p className="pe-note">{item.note}</p>}
-          </> : <div className="detail-stack">
-            <article><span className="detail-kicker">PROMOTORES Y TRAYECTORIA</span><h3>Trayectoria empresarial y experiencia de los promotores.</h3><p>Reseña institucional pendiente de suministro.</p></article>
+          </> : <div className="pe-promoter-wrap">
+            <article className="pe-promoter-document" lang="es">
+<span className="detail-kicker">PROMOTORES Y TRAYECTORIA</span>
+<h3>Experiencia que respalda una gran visión</h3>
+<h4>Primera etapa — Un legado empresarial iniciado en los años sesenta</h4>
+<p>La trayectoria empresarial que respalda el proyecto Costa Tel Aviv tiene sus raíces en una tradición familiar iniciada en la década de 1960, vinculada a la promoción inmobiliaria, el urbanismo y la construcción en Venezuela.</p>
+<p>Este legado, iniciado por el padre de Rafael Domingo Fonseca Idler, empresario y urbanista, fue continuado posteriormente por su hijo, representante de la segunda generación empresarial.</p>
+<p>Durante esta primera etapa se participó en la promoción y el desarrollo de importantes proyectos residenciales y turísticos, entre los que destacan Junkolandia, Hotel Casa de Campo, Villa de Izcaragua, Hacienda Mirador de La Lagunita y Coco Mar, entre otros.</p>
+<p>Estas experiencias permitieron consolidar amplias capacidades en planificación urbanística, movimiento de tierras, acondicionamiento de terrenos, construcción de carreteras, vialidad, infraestructura y redes de servicios, desarrollando una visión integral de la transformación del territorio y la creación de comunidades.</p>
+<h4>Segunda etapa — Evolución y especialización constructiva desde 2007</h4>
+<p>A partir de 2007, bajo el liderazgo de Rafael Domingo Fonseca Idler y a través del Complejo Habitacional Costa Linda 2007, C.A., se inició una nueva etapa empresarial orientada al desarrollo habitacional de gran escala y a la incorporación de sistemas industrializados de construcción, particularmente el sistema tipo túnel de concreto armado.</p>
+<p>Esta segunda generación dio continuidad al conocimiento acumulado en urbanismo, infraestructura y promoción inmobiliaria, incorporando nuevas tecnologías, metodologías constructivas y capacidades de gestión orientadas a la producción seriada de viviendas y a la eficiencia de los procesos de ejecución.</p>
+<p>Entre los antecedentes de esta etapa destaca el desarrollo habitacional Costalinda I, con 280 apartamentos en el Litoral Oeste del estado La Guaira. Asimismo, se cuenta con experiencia especializada en la ejecución de estructuras mediante sistema túnel en los desarrollos habitacionales Mare Abajo, con 1.200 unidades, y Maca Socialista, con 280 unidades.</p>
+<p>En conjunto, estas experiencias representan una participación en la ejecución de estructuras correspondientes a 1.760 unidades habitacionales, equivalentes a una superficie habitacional referencial de 133.760 m², en proyectos vinculados tanto al sector público como al privado.</p>
+<h4>Capacidad empresarial y articulación de grandes proyectos</h4>
+<p>Una de las principales fortalezas consolidadas a lo largo de esta trayectoria generacional es la experiencia y capacidad para estructurar consorcios empresariales destinados a la ejecución de proyectos de gran escala.</p>
+<p>Esta capacidad comprende la integración de empresas constructoras, profesionales especializados, equipos multidisciplinarios de ingeniería y arquitectura, maquinaria, tecnologías constructivas, proveedores de materiales, servicios técnicos y capacidades financieras, bajo una estrategia coordinada de planificación, administración y ejecución.</p>
+<p>La combinación de experiencia urbanística, promoción inmobiliaria, construcción industrializada y articulación empresarial constituye una plataforma de capacidades para abordar desarrollos habitacionales e infraestructuras de gran dimensión.</p>
+<h4>Costa Tel Aviv — La evolución de un legado empresarial</h4>
+<p>Costa Tel Aviv representa la evolución de más de seis décadas de tradición empresarial, poniendo la experiencia acumulada durante dos generaciones, el conocimiento técnico y la capacidad de organización al servicio de una nueva comunidad y de una misión humanitaria.</p>
+<p>El proyecto no nace de una idea aislada, sino de un legado familiar, una plataforma territorial existente y una trayectoria empresarial que encuentra un nuevo propósito en la transformación social.</p>
+<p className="pe-promoter-conclusion"><strong>Más de seis décadas de experiencia. Dos generaciones empresariales. Una nueva visión de futuro.</strong></p>
+</article>
           </div>}
         </div>
       </DetailModal>
@@ -210,6 +232,11 @@ export function RealitySection() {
         @media(max-width:480px){.pe-plan-pillars{grid-template-columns:1fr}.pe-sprint02 .pe-view-switch button{flex:1 1 120px}.pe-phase-track li{padding:8px 2px}.pe-phase-track span{font-size:11px}}
         @media(max-width:1000px){.pe-section .pe-grid{grid-template-columns:minmax(0,1fr);width:calc(100% - 40px);gap:24px}.pe-section .pe-copy{max-width:none}.pe-section .pe-title{font-size:clamp(28px,9.3cqw,76px)}.pe-stat strong{font-size:clamp(34px,6vw,54px)}}
         @media(max-width:767px){.pe-section .pe-grid{width:calc(100% - 36px);padding-top:112px;padding-bottom:180px;gap:24px}.pe-section .pe-title{font-size:clamp(25px,9.3cqw,54px)}.pe-stat{padding:14px 12px;gap:7px}.pe-stat strong{font-size:clamp(28px,8vw,42px)}.pe-stat span{font-size:13px}.pe-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.pe-modules button{min-height:64px;font-size:13px;padding:10px;gap:7px}.pe-modules svg{width:22px;height:22px}.pe-modal table{font-size:14px}.pe-tabs button{font-size:13px;padding:7px 9px}.pe-modal .pe-note{font-size:13px}}
+
+        .pe-promoter-link{display:flex;align-items:center;gap:12px;width:min(100%,430px);margin-top:18px;padding:12px 14px;min-height:64px;background:#fff;color:#082b4c;border:1px solid #b4c5d5;text-align:left;cursor:pointer}
+        .pe-promoter-link>svg{flex-shrink:0;color:#1659a7}.pe-promoter-link>span:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}.pe-promoter-link strong{font-size:13px;font-weight:800;letter-spacing:.025em}.pe-promoter-link small{font-size:12px;color:#49647d;font-weight:500;line-height:1.4}.pe-promoter-link>span:last-child{color:#1659a7;font-weight:800}.pe-promoter-link:hover,.pe-promoter-link:focus-visible{outline:2px solid #1659a7;outline-offset:-2px}
+        .pe-promoter-wrap{width:100%;min-width:0}.pe-promoter-document{max-width:780px;margin:0 auto;padding:clamp(8px,2vw,24px) clamp(8px,2vw,24px) 28px;color:#344659;line-height:1.75}.pe-promoter-document h3{font-size:clamp(25px,3vw,36px);color:#082b4c;line-height:1.15;font-weight:800;margin:10px 0 24px}.pe-promoter-document h4{font-size:clamp(18px,2.2vw,23px);color:#082b4c;font-weight:750;line-height:1.35;margin:26px 0 12px}.pe-promoter-document p{font-size:16px;line-height:1.75;margin:0 0 15px;text-align:justify;hyphens:auto;overflow-wrap:break-word}.pe-promoter-document .pe-promoter-conclusion{border-top:1px solid #d5dbe1;padding-top:18px;margin-top:24px;color:#1659a7;text-align:left}
+        @media(max-width:640px){.pe-promoter-document{padding:8px 2px 20px}.pe-promoter-document p{text-align:left;font-size:15px}.pe-promoter-link{width:100%}}
       `}</style>
     </section>
   );
