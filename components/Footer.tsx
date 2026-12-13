@@ -60,6 +60,7 @@ export function Footer() {
         <span>© Costa Tel Aviv</span>
         <nav aria-label="Enlaces institucionales">
           <a href="#participate">Participación</a>
+          <a href="#technology-lab">Technology Lab</a>
           <button type="button" disabled title="Pendiente de publicación">Privacidad · Próximamente</button>
           <button type="button" disabled title="Pendiente de publicación">Aviso legal · Próximamente</button>
         </nav>
