@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { deliveries } from "@/lib/humanitarian-master";
+import { reference, deliveries, homesAt, horizon, coalition, contract, renace, complement, resources, reserve, social, usd, mill } from "@/lib/humanitarian-master";
 import { HumanitarianSchedule } from "@/components/HumanitarianSchedule";
 import { DetailModal } from "@/components/DetailModal";
 
@@ -65,9 +65,9 @@ const traceSteps = [
 ] as const;
 
 const impactTabs = [
-  { label: "Impacto humano", title: "1.020 hogares. 5.100 vidas.", text: "Una comunidad proyectada para familias que necesitan recuperar su vivienda. Cinco personas por hogar como premisa de planificación.", metrics: [["1.020","Viviendas objetivo"],["5.100","Personas estimadas"],["34","Edificios proyectados"]] },
+  { label: "Dashboard Ejecutivo", title: "1.020 hogares. 5.100 vidas.", text: "Una comunidad proyectada para familias que necesitan recuperar su vivienda. Cinco personas por hogar como premisa de planificación.", metrics: [["1.020","Familias objetivo"],["5.100","Personas estimadas"],["34","Edificios"],["46","Meses de ejecución"],["510","Estacionamientos"],["6","Entregas proyectadas"]] },
   { label: "Factibilidad técnica", title: "Capacidad de ejecución. Impacto a escala.", text: "La producción seriada permite planificar una ampliación progresiva de la capacidad constructiva. Los rendimientos son premisas del escenario, no avances realizados.", metrics: [] },
-  { label: "Modelo humanitario", title: "De la solidaridad a la realidad.", text: "Modelo de aportes y posible adquisición mediante Venezuela Renace, sujeto a elegibilidad y aprobación. El objetivo es evitar deuda de adquisición para las familias. Los resultados financieros del modelo se integrarán progresivamente.", metrics: [] },
+  { label: "Modelo humanitario", title: "De la solidaridad a la realidad.", text: "Modelo de aportes y posible adquisición mediante Venezuela Renace, sujeto a elegibilidad y aprobación. El objetivo es evitar deuda de adquisición para las familias. La distribución propuesta distingue vivienda y equipamiento social.", metrics: [] },
   { label: "Factibilidad financiera", title: "Recursos con propósito.", text: "La viabilidad depende de coordinar los aportes, las obligaciones de obra y los cobros efectivos, manteniendo una reserva de liquidez. La evaluación se realiza mediante un modelo financiero maestro.", metrics: [] },
   { label: "Cronograma y entregas", title: "Una ejecución por etapas.", text: "Cronograma maestro de urbanismo, estructura, acabados, entregas y liquidaciones proyectadas.", metrics: [] },
   { label: "Aportes humanitarios", title: "Sumar capacidades. Multiplicar solidaridad.", text: "Donaciones monetarias, materiales, servicios y pagos directos podrán vincularse con necesidades verificadas. La Ruta de la Luz explica la trazabilidad.", metrics: [] },
@@ -83,19 +83,18 @@ export function FeasibilitySection() {
   const [explorerOpen, setExplorerOpen] = useState(false);
   const dates = deliveries;
   const groups = dates.filter(d => d <= month).length;
-  const homes = groups * 60;
+  const homes = homesAt(month);
   const percent = homes / 1020 * 100;
   const fmt = (n: number) => new Intl.NumberFormat("es-ES", {useGrouping:"always"}).format(n);
-  const selectMonth = (m: number) => { setPlaying(false); setMonth(Math.max(0,Math.min(38,m))); };
+  const selectMonth = (m: number) => { setPlaying(false); setMonth(Math.max(0,Math.min(horizon,m))); };
   useEffect(() => {
     if (!playing) return;
-    if (month >= 38) { setPlaying(false); return; }
-    const timer = window.setTimeout(() => setMonth(m => Math.min(38,m+1)), 650);
+    if (month >= horizon) { setPlaying(false); return; }
+    const timer = window.setTimeout(() => setMonth(m => Math.min(horizon,m+1)), 650);
     return () => window.clearTimeout(timer);
   }, [playing, month]);
   const [tab, setTab] = useState(0);
   const [modelStep,setModelStep]=useState(0);
-  const [paymentLag,setPaymentLag]=useState(90);
   const selected = impactTabs[tab];
   const goTo = (index: number) => {setTab(Math.max(0, Math.min(impactTabs.length-1,index)));setActiveStep(null);};
   const [activeStep, setActiveStep] = useState<(typeof traceSteps)[number] | null>(null);
@@ -110,13 +109,13 @@ export function FeasibilitySection() {
             <h2 className="impact-title"><span>1.020 HOGARES.</span><span>5.100 VIDAS.</span><span>UN NUEVO FUTURO.</span></h2>
             <p className="impact-lead">Una visión humanitaria respaldada por capacidad constructiva, planificación financiera y un modelo de trazabilidad que conecta cada aporte con su impacto.</p>
             <div className="impact-principles"><span>FACTIBLE.</span><span>ESCALABLE.</span><span>TRANSPARENTE.</span></div>
-            <button type="button" className="impact-link" onClick={()=>{setTab(1);setExplorerOpen(true);}}>EXPLORAR LA FACTIBILIDAD →</button>
+            <button type="button" className="impact-link" onClick={()=>{setTab(0);setExplorerOpen(true);}}>EXPLORAR LA FACTIBILIDAD →</button>
           </div>
           <article className="impact-mini" aria-label="Simulador de impacto humanitario">
             <div className="impact-mini-top"><p>SIMULADOR DE IMPACTO HUMANITARIO</p><button type="button" className="impact-open" onClick={()=>setExpanded(true)}>Ampliar ↗</button></div>
-            <div className="impact-month"><strong>MES {String(month).padStart(2,"0")}</strong><div className="impact-controls"><button type="button" disabled={month===0} onClick={()=>selectMonth(month-1)} aria-label="Mes anterior">←</button><button type="button" className="impact-play" onClick={()=>{if(playing)setPlaying(false);else{if(month===38)setMonth(0);setPlaying(true);}}}>{playing?"Ⅱ Pausar":"▶ Reproducir"}</button><button type="button" disabled={month===38} onClick={()=>selectMonth(month+1)} aria-label="Mes siguiente">→</button></div></div>
-            <input type="range" min={0} max={38} value={month} onChange={e=>selectMonth(Number(e.target.value))} aria-label="Mes proyectado" />
-            <div className="impact-ticks"><span>Inicio</span><span>M10</span><span>M20</span><span>M30</span><span>M38</span></div>
+            <div className="impact-month"><strong>MES {String(month).padStart(2,"0")}</strong><div className="impact-controls"><button type="button" disabled={month===0} onClick={()=>selectMonth(month-1)} aria-label="Mes anterior">←</button><button type="button" className="impact-play" onClick={()=>{if(playing)setPlaying(false);else{if(month===horizon)setMonth(0);setPlaying(true);}}}>{playing?"Ⅱ Pausar":"▶ Reproducir"}</button><button type="button" disabled={month===horizon} onClick={()=>selectMonth(month+1)} aria-label="Mes siguiente">→</button></div></div>
+            <input type="range" min={0} max={horizon} value={month} onChange={e=>selectMonth(Number(e.target.value))} aria-label="Mes proyectado" />
+            <div className="impact-ticks"><span>Inicio</span><span>M10</span><span>M20</span><span>M30</span><span>M46</span></div>
             <div className="impact-metrics"><div><small>Familias con vivienda</small><strong>{fmt(homes)}</strong></div><div><small>Vidas beneficiadas</small><strong>{fmt(homes*5)}</strong></div></div>
             <svg viewBox="0 0 340 66" role="img" aria-label={fmt(homes)+" hogares proyectados"}>{Array.from({length:102},(_,i)=><g key={i} transform={"translate("+(5+(i%34)*9.75)+","+(2+Math.floor(i/34)*21)+")"} fill={i<homes/10?"#23865b":"#cbd5e1"}><path d="M0 7 L4 1 L8 7 V18 H0Z"/><rect x="3" y="11" width="2" height="7" fill="white"/></g>)}</svg>
             <div role="progressbar" aria-label="Impacto proyectado" aria-valuenow={Number(percent.toFixed(1))} aria-valuemin={0} aria-valuemax={100} className="impact-progress"><div style={{width:percent+"%"}}/></div>
@@ -137,12 +136,12 @@ export function FeasibilitySection() {
                 <strong style={{fontSize:"clamp(30px,4vw,54px)",fontWeight:800}}>MES {String(month).padStart(2,"0")}</strong>
                 <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
                   <button type="button" onClick={()=>selectMonth(month-1)} disabled={month===0} aria-label="Mes anterior" style={{border:"1px solid #cbd5e1",minWidth:44,minHeight:44,borderRadius:6}}>←</button>
-                  <button type="button" onClick={()=>{if(playing)setPlaying(false);else{if(month===38)setMonth(0);setPlaying(true);}}} style={{background:"#0b2d4e",color:"#fff",padding:"10px 18px",minHeight:44,borderRadius:6,fontWeight:700}}>{playing?"Ⅱ Pausar":"▶ Reproducir"}</button>
-                  <button type="button" onClick={()=>selectMonth(month+1)} disabled={month===38} aria-label="Mes siguiente" style={{border:"1px solid #cbd5e1",minWidth:44,minHeight:44,borderRadius:6}}>→</button>
+                  <button type="button" onClick={()=>{if(playing)setPlaying(false);else{if(month===horizon)setMonth(0);setPlaying(true);}}} style={{background:"#0b2d4e",color:"#fff",padding:"10px 18px",minHeight:44,borderRadius:6,fontWeight:700}}>{playing?"Ⅱ Pausar":"▶ Reproducir"}</button>
+                  <button type="button" onClick={()=>selectMonth(month+1)} disabled={month===horizon} aria-label="Mes siguiente" style={{border:"1px solid #cbd5e1",minWidth:44,minHeight:44,borderRadius:6}}>→</button>
                 </div>
               </div>
-              <input type="range" min={0} max={38} value={month} onChange={e=>selectMonth(Number(e.target.value))} aria-label="Mes de ejecución proyectado" style={{width:"100%",accentColor:"#23865b",height:44,marginTop:12}}/>
-              <div style={{display:"flex",justifyContent:"space-between",fontSize:12,color:"#52677a"}}>{["Inicio","M10","M20","M30","M38"].map(v=><span key={v}>{v}</span>)}</div>
+              <input type="range" min={0} max={horizon} value={month} onChange={e=>selectMonth(Number(e.target.value))} aria-label="Mes de ejecución proyectado" style={{width:"100%",accentColor:"#23865b",height:44,marginTop:12}}/>
+              <div style={{display:"flex",justifyContent:"space-between",fontSize:12,color:"#52677a"}}>{["Inicio","M10","M20","M30","M46"].map(v=><span key={v}>{v}</span>)}</div>
               <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:16,margin:"28px 0"}}>
                 {[["Familias con vivienda",fmt(homes),"De 1.020 familias proyectadas"],["Vidas beneficiadas",fmt(homes*5),"De 5.100 personas estimadas"]].map(([label,value,note],i)=><div key={label}><p style={{fontSize:"clamp(12px,1.5vw,18px)",color:"#52677a"}}>{label}</p><strong style={{display:"block",fontSize:"clamp(30px,6vw,84px)",lineHeight:1.15,fontWeight:850,color:i?"#23865b":"#0b2d4e",fontVariantNumeric:"tabular-nums"}}>{value}</strong><small>{note}</small></div>)}
               </div>
@@ -154,9 +153,9 @@ export function FeasibilitySection() {
               <div role="progressbar" aria-label="Impacto humanitario acumulado proyectado" aria-valuenow={Number(percent.toFixed(1))} aria-valuemin={0} aria-valuemax={100} style={{height:16,background:"#e5eaf0",borderRadius:5,overflow:"hidden"}}><div style={{height:"100%",width:percent+"%",background:"#23865b"}}/></div>
               <div style={{display:"flex",justifyContent:"space-between",gap:12,marginTop:10,fontWeight:700}}><span>Impacto humanitario acumulado</span><strong style={{color:"#23865b"}}>{percent.toFixed(1)}%</strong></div>
               <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:10,margin:"24px 0"}}>
-              {[[homes/30+"/34","Edificios entregados"],[groups+"/17","Entregas parciales"],[fmt(1020-homes),"Hogares pendientes"]].map(([v,l])=><div key={l} style={{borderTop:"1px solid #dbe3ec",paddingTop:14}}><strong style={{fontSize:"clamp(20px,3vw,36px)",display:"block"}}>{v}</strong><small>{l}</small></div>)}</div>
-              <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>{[[0,"Reiniciar"],[7,"Primera entrega"],[38,"Impacto total"]].map(([m,l])=><button key={m} type="button" onClick={()=>selectMonth(Number(m))} style={{border:"1px solid #cbd5e1",padding:"10px 14px",minHeight:44,borderRadius:6,fontWeight:700}}>{l}</button>)}</div>
-              <p style={{fontSize:12,color:"#52677a",marginTop:22}}>Proyección basada en el escenario humanitario V2.1. Cinco personas por hogar. No representa entregas realizadas; fechas sujetas a validación técnica y disponibilidad de recursos.</p>
+              {[[homes/30+"/34","Edificios entregados"],[groups+"/6","Entregas programadas"],[fmt(1020-homes),"Hogares pendientes"]].map(([v,l])=><div key={l} style={{borderTop:"1px solid #dbe3ec",paddingTop:14}}><strong style={{fontSize:"clamp(20px,3vw,36px)",display:"block"}}>{v}</strong><small>{l}</small></div>)}</div>
+              <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>{[[0,"Reiniciar"],[10,"Primera entrega"],[46,"Impacto total"]].map(([m,l])=><button key={m} type="button" onClick={()=>selectMonth(Number(m))} style={{border:"1px solid #cbd5e1",padding:"10px 14px",minHeight:44,borderRadius:6,fontWeight:700}}>{l}</button>)}</div>
+              <p style={{fontSize:12,color:"#52677a",marginTop:22}}>Proyección basada en el escenario humanitario V2.3. Cinco personas por hogar. No representa entregas realizadas; fechas sujetas a validación técnica y disponibilidad de recursos.</p>
             </div>
 
       </DetailModal>
@@ -165,26 +164,14 @@ export function FeasibilitySection() {
         
         
         <div className="impact-nav-tabs" role="tablist" aria-label="Módulos humanitarios" onKeyDown={e=>{let next=tab;if(e.key==="ArrowRight")next=(tab+1)%8;else if(e.key==="ArrowLeft")next=(tab+7)%8;else if(e.key==="Home")next=0;else if(e.key==="End")next=7;else return;e.preventDefault();goTo(next);document.getElementById("impact-tab-"+next)?.focus();}}>{impactTabs.map((item,i)=><button type="button" key={item.label} id={"impact-tab-"+i} role="tab" aria-selected={tab===i} aria-controls="impact-panel" tabIndex={tab===i?0:-1} onClick={()=>goTo(i)}>{item.label}</button>)}</div>
-        <div id="impact-panel" role="tabpanel" aria-labelledby={"impact-tab-"+tab} tabIndex={0} style={{borderTop:"1px solid #dbe3ec",padding:"28px 0"}}>
+        <p className="exec-reference"><strong>ESCENARIO DE REFERENCIA</strong> · Propuesta técnica, económica y humanitaria abierta a la evaluación conjunta. Los mecanismos de ejecución, financiamiento y participación podrán adaptarse a los lineamientos y acuerdos institucionales.</p><div id="impact-panel" role="tabpanel" aria-labelledby={"impact-tab-"+tab} tabIndex={0} style={{borderTop:"1px solid #dbe3ec",padding:"28px 0"}}>
           <p style={{fontSize:12,fontWeight:700,letterSpacing:".12em",marginBottom:12}}>0{tab+1} / {selected.label.toUpperCase()}</p>
           <h4 style={{fontSize:"clamp(24px,3vw,40px)",fontWeight:800,lineHeight:1.15,marginBottom:12}}>{selected.title}</h4>
           <p style={{maxWidth:850,lineHeight:1.6,marginBottom:24}}>{selected.text}</p>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,190px),1fr))",gap:12}}>
             {selected.metrics.map(([value,label])=><article key={label} style={{background:"#f0f5f9",padding:20,borderRadius:6}}><strong style={{display:"block",fontSize:"clamp(26px,4vw,48px)",fontWeight:800,lineHeight:1.1}}>{value}</strong><p style={{marginTop:8}}>{label}</p></article>)}
           </div>
-          {tab===0 && <section className="impact-human-detail">
-            <h3>Una comunidad que crece con cada entrega.</h3>
-            <div className="impact-human-grid"><article><strong>300</strong><span>Personas estimadas por entrega de 60 viviendas</span></article><article><strong>150</strong><span>Personas estimadas por edificio de 30 viviendas</span></article><article><strong>5</strong><span>Personas por hogar · premisa de planificación</span></article></div>
-            <h3>Impacto acumulado proyectado</h3>
-            <svg viewBox="0 0 600 210" role="img" aria-label="Curva escalonada del impacto proyectado, de cero a 5100 personas" style={{width:"100%",maxHeight:300}}>
-              {[0,1700,3400,5100].map(v=><g key={v}><line x1="48" x2="580" y1={175-v/5100*150} y2={175-v/5100*150} stroke="#dbe4ec"/><text x="42" y={179-v/5100*150} textAnchor="end" fontSize="12" fill="#49647d">{fmt(v)}</text></g>)}
-              <path d={Array.from({length:39},(_,m)=>{const x=48+m/38*532,y=175-dates.filter(d=>d<=m).length*300/5100*150;return m===0?"M"+x+" "+y:"H"+x+" V"+y;}).join(" ")} fill="none" stroke="#23865b" strokeWidth="3" strokeLinejoin="round"/>
-              {[0,10,20,30,38].map(m=><text key={m} x={48+m/38*532} y="198" textAnchor="middle" fontSize="12" fill="#49647d">M{m}</text>)}
-            </svg>
-            <div className="impact-human-grid">{[7,20,38].map(m=>{const n=dates.filter(d=>d<=m).length*60;return <article key={m}><span>MES {m}</span><strong>{fmt(n*5)}</strong><span>{fmt(n)} familias · { (n/1020*100).toFixed(1)}%</span></article>})}</div>
-            <p className="impact-note">Proyección del escenario humanitario vigente en la calculadora. Las entregas requieren condiciones de habitabilidad, recursos y validación. La selección de beneficiarios queda pendiente de criterios formalmente aprobados.</p>
-            <button type="button" className="impact-link" onClick={()=>{setExplorerOpen(false);setExpanded(true);}}>EXPLORAR EL SIMULADOR →</button>
-          </section>}
+          {tab===0 && <section className="impact-human-detail"><h3>Dimensión económica de referencia</h3><div className="exec-grid">{[[mill(coalition),"Captación humanitaria"],[mill(renace),"Renace proyectado"],[mill(resources),"Recursos totales"],[mill(contract),"Presupuesto habitacional"],[mill(social),"Fondo social potencial bruto"],[(resources/coalition).toFixed(2).replace(".",",")+"×","Multiplicador de recursos"],["6.000 m²","Equipamiento educativo"],["2.500 m²","Deporte y usos múltiples"]].map(([v,l])=><article key={l}><strong>{v}</strong><small>{l}</small></article>)}</div><p className="impact-note">Montos proyectados; presupuesto base sin costos de prolongación aún por validar. Fondo social condicionado a obligaciones y reservas.</p><h3>Familias beneficiadas acumuladas</h3><svg viewBox="0 0 600 210" role="img" aria-label="Proyección escalonada de 1020 familias" style={{width:"100%",maxHeight:300}}>{[0,180,360,540,720,900,1020].map(v=><g key={v}><line x1="48" x2="580" y1={175-v/1020*150} y2={175-v/1020*150} stroke="#dbe4ec"/><text x="42" y={179-v/1020*150} textAnchor="end" fontSize="11">{v}</text></g>)}<path d={Array.from({length:horizon+1},(_,m)=>{const x=48+m/horizon*532,y=175-homesAt(m)/1020*150;return m===0?"M"+x+" "+y:"H"+x+" V"+y}).join(" ")} fill="none" stroke="#23865b" strokeWidth="3"/>{[0,...deliveries].map(m=><text key={m} x={48+m/horizon*532} y="198" textAnchor="middle" fontSize="11">M{m}</text>)}</svg><button className="impact-link" onClick={()=>goTo(4)}>CONSULTAR CRONOGRAMA →</button></section>}
           {tab===1 && <section className="impact-tech">
             <div className="impact-tech-grid">{[{phase:"ETAPA 1",teams:1,pours:3,rate:9},{phase:"ETAPAS 2–5",teams:2,pours:6,rate:18}].map(v=><article key={v.phase}><p className="impact-tech-kicker">{v.phase}</p><strong className="impact-tech-rate">{v.rate}</strong><p>Viviendas por semana · meta de producción estructural</p><div className="impact-tech-bar"><div style={{width:v.rate/18*100+"%"}}/></div><dl><dt>Equipos de túneles</dt><dd>{v.teams}</dd><dt>Vaciados por semana</dt><dd>{v.pours}</dd><dt>Viviendas por vaciado</dt><dd>3</dd></dl></article>)}</div>
             <div className="impact-tech-equation"><strong>2×</strong><div><h3>Capacidad semanal proyectada</h3><p>La incorporación de un segundo equipo duplica el rendimiento estructural previsto, sujeto a disponibilidad de equipos, personal, materiales y logística.</p></div></div>
@@ -194,34 +181,23 @@ export function FeasibilitySection() {
             <h3>Consultar la fuente técnica</h3><p>Los planos, geología, sistema constructivo, edificios y urbanismo se mantienen en el Project Explorer del bloque 03.</p>
             <button type="button" className="impact-link" onClick={()=>{setExplorerOpen(false);window.requestAnimationFrame(()=>document.getElementById("reality")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));}}>IR AL PROJECT EXPLORER · BLOQUE 03 →</button>
             <button type="button" className="impact-link" style={{display:"block"}} onClick={()=>goTo(6)}>CONSULTAR TRAZABILIDAD →</button>
-            <p className="impact-note">Fuente de rendimientos: escenario humanitario V2.1, cronograma maestro. La documentación técnica de referencia se conserva en el bloque 03.</p>
+            <p className="impact-note">Fuente de rendimientos: escenario humanitario V2.3, cronograma maestro. La documentación técnica de referencia se conserva en el bloque 03.</p>
           </section>}
           {tab===2 && <section className="impact-model">
             <h3>Dos mecanismos. Un propósito común.</h3>
             <div className="impact-model-grid"><article><span>01 · COALICIÓN HUMANITARIA</span><h4>Movilizar solidaridad</h4><p>Aportes monetarios, materiales y servicios para habilitar la ejecución y cubrir el complemento de adquisición previsto.</p></article><article><span>02 · VENEZUELA RENACE</span><h4>Facilitar la adquisición</h4><p>Posible subsidio para viviendas terminadas y familias elegibles, sujeto a condiciones y aprobación. No es financiamiento anticipado de obra.</p></article></div>
             <h3>Objetivo de cobertura de la adquisición</h3><div className="impact-model-bar" role="img" aria-label="Escenario objetivo: 80 por ciento subsidio Renace y 20 por ciento complemento de la Coalición"><div>80%</div><div>20%</div></div><div className="impact-model-legend"><span>Subsidio Renace proyectado</span><span>Complemento humanitario previsto</span></div><p className="impact-note">Distribución objetivo del valor de adquisición, no de los recursos totales del proyecto. Sujeta a elegibilidad, aceptación del complemento y aprobación institucional.</p>
-            <div className="impact-model-goal"><strong>Sin deuda de adquisición</strong><p>La meta es cubrir el valor elegible de la vivienda sin trasladar a las familias el crédito complementario. No es una garantía ni implica ausencia de gastos futuros de mantenimiento o servicios.</p></div>
+            <div className="exec-grid"><article><strong>{usd(renace)}</strong><small>Renace proyectado · 80%</small></article><article><strong>{usd(complement)}</strong><small>Complemento Coalición · 20%</small></article></div><h3>Programa social complementario</h3><div className="exec-social">100% COALICIÓN HUMANITARIA</div><p>Educación, deporte, capacitación y equipamiento comunitario.</p><div className="impact-model-goal"><strong>Sin deuda de adquisición</strong><p>La meta es cubrir el valor elegible de la vivienda sin trasladar a las familias el crédito complementario. No es una garantía ni implica ausencia de gastos futuros de mantenimiento o servicios.</p></div>
             <h3>Cómo se multiplica la solidaridad</h3><p>La posible recuperación de recursos mediante la adquisición de viviendas terminadas permitiría sostener nuevas etapas. Explora la lógica propuesta.</p>
             <div className="impact-model-flow" role="group" aria-label="Flujo conceptual de recursos">{["Aportes iniciales","Ejecución","Adquisición","Continuidad","Legado social"].map((s,i)=><button key={s} type="button" aria-pressed={modelStep===i} onClick={()=>setModelStep(i)}><small>{String(i+1).padStart(2,"0")}</small><strong>{s}</strong></button>)}</div>
             <div className="impact-model-explain" aria-live="polite"><strong>{["Capital humanitario de arranque","Producción y habitabilidad","Evaluación y liquidación","Continuidad condicionada","Recursos sociales potenciales"][modelStep]}</strong><p>{["La Coalición movilizaría los aportes necesarios para iniciar las obras y cubrir necesidades aprobadas.","Los recursos se asignarían a etapas de ejecución, hasta obtener viviendas habitables y documentadas.","Las unidades terminadas podrían acogerse al mecanismo Renace, si se aprueban las familias, las viviendas y el procedimiento de cobro.","Los desembolsos efectivamente recibidos podrían contribuir a la continuidad de las etapas, conforme al flujo de caja y los compromisos pendientes.","Solo después de cubrir obligaciones y preservar las reservas necesarias se evaluaría la disponibilidad de recursos para equipamiento comunitario."][modelStep]}</p></div>
-            <p className="impact-note">Escenario conceptual V2.1. No existe aquí confirmación de convenio, fondos recibidos, mecanismo de liquidación aprobado ni compromiso de subsidio. Los montos y el multiplicador cuantitativo se integrarán en los próximos sprints.</p>
+            <p className="impact-note">Escenario conceptual V2.3. No existe aquí confirmación de convenio, fondos recibidos, mecanismo de liquidación aprobado ni compromiso de subsidio. Los valores corresponden al escenario de referencia.</p>
             <div className="impact-model-links"><button type="button" className="impact-link" onClick={()=>{setExplorerOpen(false);window.requestAnimationFrame(()=>document.getElementById("venezuela-renace")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));}}>CONSULTAR VENEZUELA RENACE · BLOQUE 07 →</button><button type="button" className="impact-link" onClick={()=>goTo(3)}>EXPLORAR FACTIBILIDAD FINANCIERA →</button><button type="button" className="impact-link" onClick={()=>goTo(6)}>EXPLORAR TRAZABILIDAD →</button></div>
           </section>}
-          {tab===3 && <section className="impact-finance">
-            <h3>Cuatro controles para sostener la ejecución.</h3>
-            <div className="impact-finance-grid">{[["01","Captación por tramos","Coordinar la disponibilidad de aportes con las necesidades de inicio, ampliación y continuidad de obra."],["02","Presupuesto y aplicación","Relacionar los recursos con partidas aprobadas, obligaciones y avances. El complemento humanitario de adquisición está contemplado en el modelo."],["03","Liquidez y reserva","Evaluar la caja disponible antes de los cobros, no únicamente el saldo al cierre de cada período."],["04","Sensibilidad financiera","Analizar el efecto de retrasos de liquidación y determinar si se necesitan aportes adicionales o reprogramación."]].map(([n,t,d])=><article key={n}><small>{n}</small><h4>{t}</h4><p>{d}</p></article>)}</div>
-            <h3>Planificación de la captación</h3>
-            <div className="impact-finance-tranches">{[["M0","Inicio","Terreno y primera etapa"],["M2","Ampliación","Segunda etapa"],["M7","Continuidad","Tercera etapa y continuidad"]].map(([m,t,d])=><article key={m}><strong>{m}</strong><div><h4>{t}</h4><p>{d}</p></div></article>)}</div>
-            <p className="impact-note">Hitos de captación proyectados en el escenario V2.1; no representan aportes comprometidos ni recibidos.</p>
-            <h3>Sensibilidad al plazo de liquidación</h3><p>Selecciona un plazo para visualizar la diferencia temporal entre una entrega y su posible cobro. Esta demostración no calcula saldos, necesidades de capital ni rentabilidad.</p>
-            <div className="impact-finance-switch" role="group" aria-label="Plazo hipotético de liquidación">{[60,90,120].map(d=><button type="button" key={d} aria-pressed={paymentLag===d} onClick={()=>setPaymentLag(d)}>{d} días</button>)}</div>
-            <div className="impact-finance-timeline" aria-label={"Entrega en mes 7 y posible liquidación en mes "+(7+paymentLag/30)}><div><small>ENTREGA</small><strong>M7</strong></div><div className="impact-finance-track"><div style={{width:paymentLag/120*100+"%"}}/><span>{paymentLag} días de espera</span></div><div><small>COBRO POSIBLE</small><strong>M{7+paymentLag/30}</strong></div></div>
-            <div className="impact-finance-result" aria-live="polite"><strong>{paymentLag===90?"Escenario base de planificación":paymentLag===60?"Escenario de cobro anticipado respecto a la base":"Escenario de mayor presión de liquidez"}</strong><p>{paymentLag===90?"El modelo maestro considera este plazo como hipótesis base.":paymentLag===60?"El cobro se desplazaría un mes antes del escenario base, si se cumplen las condiciones.":"El cobro se desplazaría un mes después del escenario base; el modelo requiere evaluar recursos adicionales o reprogramación."}</p></div>
-            <h3>Disciplina financiera y transparencia</h3><ul className="impact-finance-rules"><li>Distinguir aportes previstos, comprometidos y efectivamente recibidos.</li><li>Los materiales y pagos directos sustituyen egresos aplicables; no se contabilizan como efectivo ni dos veces.</li><li>El eventual remanente social no constituye utilidad distribuible ni recursos comprometidos.</li></ul>
-            <p className="impact-note">Modelo humanitario V2.1 en revisión privada. Los plazos son hipótesis de simulación, no condiciones confirmadas de Renace. Los montos, saldos, reservas y resultados de sensibilidad se integrarán desde la fuente maestra en los próximos sprints.</p>
-            <div className="impact-model-links"><button type="button" className="impact-link" onClick={()=>goTo(2)}>CONSULTAR MODELO HUMANITARIO →</button><button type="button" className="impact-link" onClick={()=>goTo(4)}>CONSULTAR CRONOGRAMA →</button><button type="button" className="impact-link" onClick={()=>goTo(6)}>CONSULTAR TRAZABILIDAD →</button></div>
-          </section>}
-          {tab===4 && <HumanitarianSchedule lag={paymentLag/30}/>}
+          {tab===3 && <section className="impact-finance"><h3>Presupuesto de obra consolidado</h3><strong className="exec-total">{usd(contract)}</strong><div className="exec-budget">{reference.budget.map((b,i)=><div key={b.label}><div><strong>{b.label}</strong><span>{usd(b.value)} · {(b.value/contract*100).toFixed(1)}%</span></div><div className="exec-track"><i style={{width:b.value/contract*100+"%",background:["#94a3b8","#d5a52c","#245895","#217c57","#9a83bc","#64748b"][i]}}/></div></div>)}</div><h3>Origen de los recursos</h3><div className="exec-grid"><article><strong>{usd(coalition)}</strong><small>Coalición Humanitaria</small></article><article><strong>{usd(renace)}</strong><small>Venezuela Renace proyectado</small></article></div><div className="exec-source"><i style={{width:coalition/resources*100+"%"}}/><i style={{width:renace/resources*100+"%"}}/></div><h3>Resumen financiero</h3><table className="exec-table"><tbody>{[["Recursos totales",resources],["Presupuesto habitacional",-contract],["Saldo teórico",resources-contract],["Reserva prevista",-reserve],["Fondo social potencial bruto",social]].map(([l,v])=><tr key={l}><th scope="row">{l}</th><td>{usd(Number(v))}</td></tr>)}</tbody></table><p className="impact-note">Escenario de referencia, no fondos comprometidos. No incluye costos adicionales de prolongación aún por validar. El detalle mensual y los análisis de sensibilidad se conservan en documentación de revisión independiente.</p></section>}
+          {tab===4 && <HumanitarianSchedule/>}
+          {tab===5 && <section className="impact-finance"><h3>Participar de distintas maneras</h3><div className="exec-grid">{[["Aportes monetarios","Contribuciones económicas a necesidades aprobadas."],["Materiales y equipos","Bienes y suministros aplicables a la ejecución."],["Pagos directos","Partidas y proveedores autorizados."],["Cooperación técnica","Servicios especializados y apoyo institucional."]].map(([t,d])=><article key={t}><strong style={{fontSize:22}}>{t}</strong><p>{d}</p></article>)}</div><p>Objetivo general de captación: <b>{mill(coalition)}</b>. Las modalidades podrán acordarse con las instituciones participantes, sin doble contabilización.</p></section>}
+          {tab===7 && <section className="impact-finance"><div className="exec-social">100% COALICIÓN HUMANITARIA</div><div className="exec-grid">{[["Educación","Escuela básica, preescolar y guardería · 6.000 m² previstos."],["Deporte","Deporte y usos múltiples · 2.500 m² previstos."],["Capacitación","Formación profesional y oportunidades productivas."],["Integración comunitaria","Centro Cívico, Faro-Museo y Plaza de las Voluntades."]].map(([t,d])=><article key={t}><strong style={{fontSize:22}}>{t}</strong><p>{d}</p></article>)}</div><h3>Fondo social potencial bruto</h3><strong className="exec-total">{mill(social)}</strong><p className="impact-note">Condicionado a recursos efectivos, obligaciones, reservas, presupuestos propios y acuerdos institucionales.</p></section>}
           {tab===6 && (<div id="impact-passport" className="impact-passport-detail">
         <div className="digital-passport-copy">
           <p className="section-index">EVOLUCIÓN DEL SISTEMA</p>
@@ -292,13 +268,15 @@ export function FeasibilitySection() {
           </p>
         </div>
       </div>)}
-          <p style={{fontSize:12,marginTop:20,color:"#52677a"}}>Propuesta en revisión · contenidos introductorios e indicadores de planificación, no resultados ejecutados.</p>
+          <p style={{fontSize:12,marginTop:20,color:"#52677a"}}>El propósito permanece. Los mecanismos pueden evolucionar. Escenario de referencia sujeto a evaluación conjunta; no resultados ejecutados.</p>
         </div>
       </div>
 
 
       </DetailModal>
       <style>{`
+.exec-reference{background:#edf3f7;color:#082b4c;border-left:3px solid #23865b;padding:12px;margin:12px 0;font-size:13px;line-height:1.5}.exec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:16px 0}.exec-grid article{background:#f0f5f9;padding:20px;border-radius:6px}.exec-grid strong,.exec-total{display:block;font-size:clamp(24px,3vw,38px);font-weight:850;line-height:1.2}.exec-grid small{display:block;color:#52677a;margin-top:8px}.exec-social{background:#23865b;color:white;padding:18px;font-size:clamp(18px,3vw,30px);font-weight:850;text-align:center;border-radius:6px;margin:12px 0}.exec-budget{display:grid;gap:14px;margin:20px 0}.exec-budget>div>div:first-child{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.exec-track{height:14px;background:#e5eaf0;border-radius:4px;overflow:hidden;margin-top:5px}.exec-track i{display:block;height:100%}.exec-source{display:flex;height:24px;border-radius:4px;overflow:hidden}.exec-source i:first-child{background:#23865b}.exec-source i:last-child{background:#245895}.exec-table{width:100%;border-collapse:collapse;margin:12px 0}.exec-table th,.exec-table td{padding:12px;border-bottom:1px solid #dbe4ec;text-align:left}.exec-table td{text-align:right;white-space:nowrap}.exec-table tr:last-child{background:#edf3f7;font-weight:800}
+
         #feasibility{background:#f7f5f0;color:#082b4c}
         .impact-compact{width:min(1180px,calc(100% - 64px));margin:0 auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,34px);padding:clamp(84px,12vh,130px) 0 clamp(24px,5vh,60px);box-sizing:border-box}
         .impact-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
