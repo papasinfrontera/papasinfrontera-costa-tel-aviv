@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { DetailModal } from "@/components/DetailModal";
+import { TechnologyLab } from "./TechnologyLab";
 
 type ParticipationMode =
   | "resources"
@@ -112,47 +113,17 @@ export function InvitationSection() {
           empresas e instituciones que quieran convertir una causa humana en acción verificable.
         </p>
 
-        <div className="invitation-actions">
-          <a href="#participate" className="invitation-primary">
+        <div id="participate" className="invitation-actions">
+          <button type="button" onClick={() => setContactOpen(true)} className="invitation-primary">
             CONSTRUYAMOS ESTA VISIÓN JUNTOS <span aria-hidden="true">→</span>
-          </a>
+          </button>
           <button className="invitation-secondary" onClick={() => setContactOpen(true)}>
             APOYAR ESTA VISIÓN <span aria-hidden="true">+</span>
           </button>
         </div>
       </div>
 
-      <div id="participate" className="participation-panel">
-        <div className="participation-heading">
-          <div>
-            <p className="section-index section-index--dark">PARTICIPACIÓN</p>
-            <h3>¿CÓMO QUIERES PARTICIPAR?</h3>
-          </div>
-          <p>
-            Participar es más amplio que donar. Elige la forma en que tu capacidad puede sumar valor
-            al proyecto.
-          </p>
-        </div>
-
-        <div className="participation-grid">
-          {participationModes.map((item) => (
-            <button key={item.id} className="participation-card" onClick={() => setMode(item.id)}>
-              <span>{item.number}</span>
-              <strong>{item.title}</strong>
-              <p>{item.summary}</p>
-              <i aria-hidden="true">+</i>
-            </button>
-          ))}
-        </div>
-
-        <div className="participation-status">
-          <span>ESTADO ACTUAL</span>
-          <p>
-            La experiencia de participación está activa. Los pagos reales permanecerán desactivados
-            hasta definir receptor jurídico, cumplimiento, proveedor financiero y políticas aplicables.
-          </p>
-        </div>
-      </div>
+      <TechnologyLab onParticipate={() => setContactOpen(true)} />
 
       <div className="invitation-final">
         <div className="invitation-final-copy">
@@ -167,19 +138,8 @@ export function InvitationSection() {
         </div>
       </div>
 
-      {selected && (
-        <DetailModal section="08 · INVITACIÓN" open title={selected.title} onClose={() => setMode(null)}>
-          <div className="community-detail">
-            <span className="detail-kicker">PARTICIPAR</span>
-            <h3>{selected.title}</h3>
-            <p>{selected.body}</p>
-            <div className="participation-detail-note">{selected.note}</div>
-          </div>
-        </DetailModal>
-      )}
-
-      <DetailModal section="08 · INVITACIÓN" open={contactOpen} title="Apoyar esta visión" onClose={() => setContactOpen(false)}>
-        <div className="detail-stack">
+      <DetailModal section="08 · INVITACIÓN" open={contactOpen} title={selected ? selected.title : "Apoyar esta visión"} onClose={() => {setMode(null);setContactOpen(false);}}>
+        {selected ? <div className="community-detail"><span className="detail-kicker">PARTICIPAR</span><h3>{selected.title}</h3><p>{selected.body}</p><div className="participation-detail-note">{selected.note}</div><button type="button" className="story-link story-link--dark" onClick={()=>setMode(null)}>← Volver a las opciones</button></div> : <div className="detail-stack">
           <article>
             <span className="detail-kicker">AHORA</span>
             <h3>Primero queremos conocer cómo deseas participar.</h3>
@@ -189,6 +149,18 @@ export function InvitationSection() {
             </p>
           </article>
 
+          <div id="participate-options">        <div className="participation-grid">
+          {participationModes.map((item) => (
+            <button key={item.id} className="participation-card" onClick={() => setMode(item.id)}>
+              <span>{item.number}</span>
+              <strong>{item.title}</strong>
+              <p>{item.summary}</p>
+              <i aria-hidden="true">+</i>
+            </button>
+          ))}
+        </div>
+
+</div>
           <article>
             <span className="detail-kicker">PAGOS</span>
             <h3>Los pagos todavía no están habilitados.</h3>
@@ -206,7 +178,7 @@ export function InvitationSection() {
               diferenciadas según el tipo de participante.
             </p>
           </article>
-        </div>
+        </div>}
       </DetailModal>
     </section>
   );
