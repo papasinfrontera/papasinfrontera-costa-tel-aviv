@@ -82,6 +82,7 @@ export function FeasibilitySection() {
   const [playing, setPlaying] = useState(false);
   const [view, setView] = useState<"homes" | "buildings">("homes");
   const [expanded, setExpanded] = useState(false);
+  const [explorerOpen, setExplorerOpen] = useState(false);
   const dates = [7,8,9,9,10,12,17,18,19,20,22,27,28,29,30,37,38];
   const groups = dates.filter(d => d <= month).length;
   const homes = groups * 60;
@@ -94,7 +95,6 @@ export function FeasibilitySection() {
     const timer = window.setTimeout(() => setMonth(m => Math.min(38,m+1)), 650);
     return () => window.clearTimeout(timer);
   }, [playing, month]);
-  useEffect(() => { if(!expanded) return; const close = (e: KeyboardEvent) => {if(e.key==="Escape")setExpanded(false);}; window.addEventListener("keydown",close); return ()=>window.removeEventListener("keydown",close); },[expanded]);
   const [tab, setTab] = useState(0);
   const selected = impactTabs[tab];
   const [activeStep, setActiveStep] = useState<(typeof traceSteps)[number] | null>(null);
@@ -102,16 +102,33 @@ export function FeasibilitySection() {
 
   return (
     <section id="feasibility" className="feasibility-section">
-      <div style={{background:"#fff",color:"#0b2d4e",padding:"clamp(32px,6vw,88px) clamp(16px,5vw,72px)"}}>
-        <div style={{maxWidth:1440,margin:"0 auto"}}>
-          <p className="section-index">06 / IMPACTO SOCIAL &amp; FACTIBILIDAD</p>
-          <h2 style={{fontFamily:"var(--font-montserrat),sans-serif",fontSize:"clamp(38px,7vw,108px)",lineHeight:.96,fontWeight:900,letterSpacing:"-.065em",margin:"24px 0"}}><span style={{display:"block"}}>1.020 HOGARES.</span><span style={{display:"block"}}>5.100 VIDAS.</span><span style={{display:"block",color:"#23865b"}}>UN NUEVO FUTURO.</span></h2>
-          <p style={{maxWidth:800,fontSize:"clamp(17px,2vw,24px)",lineHeight:1.5,marginBottom:36}}>Descubre cómo la solidaridad puede transformar el futuro de una comunidad, mes a mes.</p>
-          <div style={expanded?{position:"fixed",inset:0,zIndex:10000,overflowY:"auto",background:"#fff",padding:"clamp(16px,4vw,64px)",color:"#0b2d4e"}:{border:"1px solid #dbe3ec",borderRadius:16,padding:"clamp(16px,4vw,48px)",background:"#fff"}}>
-            <div style={{maxWidth:1200,margin:"0 auto"}}>
+      <div className="impact-compact">
+        <div className="impact-main">
+          <div className="impact-copy">
+            <p className="section-index section-index--dark">06 / IMPACTO SOCIAL &amp; FACTIBILIDAD</p>
+            <h2 className="impact-title"><span>1.020 HOGARES.</span><span>5.100 VIDAS.</span><span>UN NUEVO FUTURO.</span></h2>
+            <p className="impact-lead">Descubre cómo la solidaridad puede transformar el futuro de una comunidad, mes a mes.</p>
+            <button type="button" className="impact-link" onClick={()=>{setTab(1);setExplorerOpen(true);}}>EXPLORAR LA FACTIBILIDAD →</button>
+          </div>
+          <article className="impact-mini" aria-label="Simulador de impacto humanitario">
+            <div className="impact-mini-top"><p>SIMULADOR DE IMPACTO HUMANITARIO</p><button type="button" className="impact-open" onClick={()=>setExpanded(true)}>Ampliar ↗</button></div>
+            <div className="impact-month"><strong>MES {String(month).padStart(2,"0")}</strong><div className="impact-controls"><button type="button" disabled={month===0} onClick={()=>selectMonth(month-1)} aria-label="Mes anterior">←</button><button type="button" className="impact-play" onClick={()=>{if(playing)setPlaying(false);else{if(month===38)setMonth(0);setPlaying(true);}}}>{playing?"Ⅱ Pausar":"▶ Reproducir"}</button><button type="button" disabled={month===38} onClick={()=>selectMonth(month+1)} aria-label="Mes siguiente">→</button></div></div>
+            <input type="range" min={0} max={38} value={month} onChange={e=>selectMonth(Number(e.target.value))} aria-label="Mes proyectado" />
+            <div className="impact-ticks"><span>Inicio</span><span>M10</span><span>M20</span><span>M30</span><span>M38</span></div>
+            <div className="impact-metrics"><div><small>Familias con vivienda</small><strong>{fmt(homes)}</strong></div><div><small>Vidas beneficiadas</small><strong>{fmt(homes*5)}</strong></div></div>
+            <svg viewBox="0 0 340 66" role="img" aria-label={fmt(homes)+" hogares proyectados"}>{Array.from({length:102},(_,i)=><g key={i} transform={"translate("+(5+(i%34)*9.75)+","+(2+Math.floor(i/34)*21)+")"} fill={i<homes/10?"#23865b":"#cbd5e1"}><path d="M0 7 L4 1 L8 7 V18 H0Z"/><rect x="3" y="11" width="2" height="7" fill="white"/></g>)}</svg>
+            <div role="progressbar" aria-label="Impacto proyectado" aria-valuenow={Number(percent.toFixed(1))} aria-valuemin={0} aria-valuemax={100} className="impact-progress"><div style={{width:percent+"%"}}/></div>
+            <div className="impact-progress-label"><span>Impacto acumulado proyectado</span><b>{percent.toFixed(1)}%</b></div>
+            <p className="impact-note">Cada símbolo: 10 hogares · 50 personas estimadas. Escenario proyectado, no entregas realizadas.</p>
+          </article>
+        </div>
+        <div className="impact-discover" id="traceability"><p>DESCUBRIR EL PROYECTO HUMANITARIO</p><div className="impact-links">{impactTabs.map((item,i)=><button type="button" key={item.label} onClick={()=>{setTab(i);setActiveStep(null);setOverviewOpen(false);setExplorerOpen(true);}}><span>{String(i+1).padStart(2,"0")}</span><strong>{item.label}</strong><span aria-hidden="true">↗</span></button>)}</div></div>
+      </div>
+      <DetailModal section="06 · IMPACTO SOCIAL & FACTIBILIDAD" open={expanded} title="Simulador de impacto humanitario" onClose={()=>setExpanded(false)}>
+                    <div style={{maxWidth:1200,margin:"0 auto"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
-                <p className="section-index">SIMULADOR DE IMPACTO HUMANITARIO</p>
-                <button type="button" onClick={()=>setExpanded(v=>!v)} aria-expanded={expanded} style={{border:"1px solid #cbd5e1",padding:"10px 14px",borderRadius:6,minHeight:44,fontWeight:700}}>{expanded?"Cerrar presentación ×":"Modo presentación ↗"}</button>
+                <p className="section-index">PROYECCIÓN HUMANITARIA</p>
+                
               </div>
               <h3 style={{fontSize:"clamp(24px,3.5vw,48px)",fontWeight:800,lineHeight:1.1,margin:"16px 0 24px"}}>El futuro se construye mes a mes.</h3>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}>
@@ -139,17 +156,15 @@ export function FeasibilitySection() {
               <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>{[[0,"Reiniciar"],[7,"Primera entrega"],[38,"Impacto total"]].map(([m,l])=><button key={m} type="button" onClick={()=>selectMonth(Number(m))} style={{border:"1px solid #cbd5e1",padding:"10px 14px",minHeight:44,borderRadius:6,fontWeight:700}}>{l}</button>)}</div>
               <p style={{fontSize:12,color:"#52677a",marginTop:22}}>Proyección basada en el escenario humanitario V2.1. Cinco personas por hogar. No representa entregas realizadas; fechas sujetas a validación técnica y disponibilidad de recursos.</p>
             </div>
-          </div>
-          <a href="#impact-explorer" onClick={()=>setTab(1)} style={{display:"inline-block",fontWeight:800,marginTop:24,textDecoration:"underline"}}>EXPLORAR LA FACTIBILIDAD DEL PROYECTO →</a>
-        </div>
-      </div>
 
-      <div id="impact-explorer" className="impact-explorer" style={{maxWidth: 1280, margin: "0 auto", padding: "clamp(24px, 5vw, 64px) clamp(16px, 4vw, 48px)", color: "#0b2d4e", background: "#fff"}}>
-        <p className="section-index">EXPLORAR EL IMPACTO</p>
-        <h3 style={{fontSize: "clamp(28px, 4vw, 56px)", fontWeight: 800, lineHeight: 1.1, marginBottom: 24}}>Construir hogares. Transformar vidas.</h3>
+      </DetailModal>
+      <DetailModal section="06 · IMPACTO SOCIAL & FACTIBILIDAD" open={explorerOpen} title={impactTabs[tab].label} onClose={()=>{setExplorerOpen(false);setActiveStep(null);setOverviewOpen(false);}}>
+              <div  className="impact-explorer" style={{maxWidth: 1280, margin: "0 auto", padding: 0, color: "#0b2d4e", background: "#fff"}}>
+        
+        
         <div role="tablist" aria-label="Impacto social y factibilidad" style={{display:"flex", gap:8, overflowX:"auto", padding:"4px 4px 12px"}}
           onKeyDown={e=>{let next=tab; if(e.key==="ArrowRight") next=(tab+1)%impactTabs.length; else if(e.key==="ArrowLeft") next=(tab+impactTabs.length-1)%impactTabs.length; else if(e.key==="Home") next=0; else if(e.key==="End") next=impactTabs.length-1; else return; e.preventDefault();setTab(next);document.getElementById("impact-tab-"+next)?.focus();}}>
-          {impactTabs.map((item,index)=><button key={item.label} id={"impact-tab-"+index} type="button" role="tab" aria-selected={tab===index} aria-controls={"impact-panel-"+index} tabIndex={tab===index?0:-1} onClick={()=>setTab(index)} style={{flex:"0 0 auto",minHeight:44,padding:"12px 18px",fontWeight:700,border:"1px solid #cbd5e1",background:tab===index?"#0b2d4e":"#fff",color:tab===index?"#fff":"#0b2d4e",cursor:"pointer"}}>{item.label}</button>)}
+          {impactTabs.map((item,index)=><button key={item.label} id={"impact-tab-"+index} type="button" role="tab" aria-selected={tab===index} aria-controls={"impact-panel-"+index} tabIndex={tab===index?0:-1} onClick={()=>{setTab(index);setActiveStep(null);setOverviewOpen(false);}} style={{flex:"0 0 auto",minHeight:44,padding:"12px 18px",fontWeight:700,border:"1px solid #cbd5e1",background:tab===index?"#0b2d4e":"#fff",color:tab===index?"#fff":"#0b2d4e",cursor:"pointer"}}>{item.label}</button>)}
         </div>
         <div id={"impact-panel-"+tab} role="tabpanel" aria-labelledby={"impact-tab-"+tab} tabIndex={0} style={{borderTop:"1px solid #dbe3ec",padding:"28px 0"}}>
           <p style={{fontSize:12,fontWeight:700,letterSpacing:".12em",marginBottom:12}}>0{tab+1} / {selected.label.toUpperCase()}</p>
@@ -159,56 +174,34 @@ export function FeasibilitySection() {
             {selected.metrics.map(([value,label])=><article key={label} style={{background:"#f0f5f9",padding:20,borderRadius:6}}><strong style={{display:"block",fontSize:"clamp(26px,4vw,48px)",fontWeight:800,lineHeight:1.1}}>{value}</strong><p style={{marginTop:8}}>{label}</p></article>)}
           </div>
           {tab===1 && <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,210px),1fr))",gap:12,margin:"24px 0"}}>{pillars.map(p=><article key={p.label} style={{border:"1px solid #dbe3ec",padding:18}}><strong>{p.label}.</strong><p>{p.text}</p></article>)}</div>}
-          {tab===1 && <button className="story-link" type="button" onClick={()=>setOverviewOpen(true)}>CONOCER LA TRAZABILIDAD +</button>}
-          {tab===3 && <a href="#impact-passport" style={{display:"inline-block",marginTop:20,textDecoration:"underline"}}>Explorar el Pasaporte Digital ↓</a>}
-          {tab===4 && <a href="#traceability" style={{display:"inline-block",marginTop:20,textDecoration:"underline"}}>Explorar la Ruta de la Luz ↓</a>}
-          <p style={{fontSize:12,marginTop:20,color:"#52677a"}}>Propuesta en revisión · indicadores de planificación, no resultados ejecutados.</p>
-        </div>
-      </div>
-
-      <div id="traceability" className="traceability-section">
-        <div className="traceability-heading">
-          <div>
-            <p className="section-index section-index--gold">TRANSPARENCIA DIGITAL</p>
-            <h3>LA RUTA DE LA LUZ.</h3>
-          </div>
-          <p>
-            Un recorrido visual para entender cómo un recurso puede convertirse en un resultado
-            documentado y verificable.
-          </p>
-        </div>
-
-        <div className="traceability-rail" role="list" aria-label="Ruta de la Luz">
-          {traceSteps.map((step, index) => (
-            <button
-              key={step.id}
-              role="listitem"
-              className="traceability-step"
-              onClick={() => setActiveStep(step)}
-              aria-label={`${step.number} ${step.label}: abrir detalle`}
-            >
-              <span className="traceability-node">
-                <small>{step.number}</small>
-                <i aria-hidden="true" />
-              </span>
-              <strong>{step.label}</strong>
-              {index < traceSteps.length - 1 && <span className="traceability-line" aria-hidden="true" />}
-            </button>
-          ))}
-        </div>
-
-        <div className="traceability-callout">
-          <div>
-            <span>PRINCIPIO</span>
-            <h4>LA TRANSPARENCIA TAMBIÉN ES LUZ.</h4>
-          </div>
-          <p>
-            Público: impacto agregado. Privado: detalle del aporte. Interno: control, documentación y auditoría.
-          </p>
-        </div>
-      </div>
-
-      <div id="impact-passport" className="digital-passport">
+          {tab===1 && <button className="story-link" type="button" onClick={()=>setOverviewOpen(v=>!v)}>CONOCER LA TRAZABILIDAD {overviewOpen?"−":"+"}</button>}
+          {tab===1 && overviewOpen && (<div className="detail-stack">
+          <article>
+            <span className="detail-kicker">TRAZABILIDAD</span>
+            <h3>La transparencia se diseña desde la arquitectura tecnológica.</h3>
+            <p>
+              Supabase, documentos, evidencias y una futura capa de identidad digital permitirán conectar
+              información operativa con una experiencia pública y privada de seguimiento.
+            </p>
+          </article>
+          <article>
+            <span className="detail-kicker">FACTIBILIDAD</span>
+            <h3>El proyecto se estructura para ejecutarse progresivamente.</h3>
+            <p>
+              La combinación de plataforma existente, desarrollo por etapas y articulación de capacidades
+              reduce la dependencia de una sola fuente o de una sola decisión.
+            </p>
+          </article>
+          <article>
+            <span className="detail-kicker">FINANCIAMIENTO</span>
+            <h3>El modelo económico definitivo permanece sujeto a validación.</h3>
+            <p>
+              Esta versión no publica costos de obra, márgenes ni compromisos financieros no aprobados.
+              La web quedará preparada para incorporar la información cuando sea oficialmente validada.
+            </p>
+          </article>
+        </div>)}
+          {tab===3 && (<div id="impact-passport" className="impact-passport-detail">
         <div className="digital-passport-copy">
           <p className="section-index">EVOLUCIÓN DEL SISTEMA</p>
           <h3>PASAPORTE DIGITAL DEL EDIFICIO.</h3>
@@ -235,46 +228,67 @@ export function FeasibilitySection() {
             Los datos reales se conectarán únicamente cuando exista una fuente oficial aprobada.
           </small>
         </div>
+      </div>)}
+          {tab===4 && (<div id="impact-trace-detail" className="impact-trace-detail">
+        <div className="traceability-heading">
+          <div>
+            <p className="section-index section-index--gold">TRANSPARENCIA DIGITAL</p>
+            <h3>LA RUTA DE LA LUZ.</h3>
+          </div>
+          <p>
+            Un recorrido visual para entender cómo un recurso puede convertirse en un resultado
+            documentado y verificable.
+          </p>
+        </div>
+
+        <div className="traceability-rail" role="list" aria-label="Ruta de la Luz">
+          {traceSteps.map((step, index) => (
+            <button
+              key={step.id}
+              role="listitem"
+              className="traceability-step"
+              onClick={() => setActiveStep(activeStep?.id===step.id ? null : step)}
+              aria-label={`${step.number} ${step.label}: abrir detalle`}
+            >
+              <span className="traceability-node">
+                <small>{step.number}</small>
+                <i aria-hidden="true" />
+              </span>
+              <strong>{step.label}</strong>
+              {index < traceSteps.length - 1 && <span className="traceability-line" aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+
+        {activeStep && <article className="impact-trace-description"><h4>{activeStep.title}</h4><p>{activeStep.text}</p></article>}
+        <div className="traceability-callout">
+          <div>
+            <span>PRINCIPIO</span>
+            <h4>LA TRANSPARENCIA TAMBIÉN ES LUZ.</h4>
+          </div>
+          <p>
+            Público: impacto agregado. Privado: detalle del aporte. Interno: control, documentación y auditoría.
+          </p>
+        </div>
+      </div>)}
+          <p style={{fontSize:12,marginTop:20,color:"#52677a"}}>Propuesta en revisión · indicadores de planificación, no resultados ejecutados.</p>
+        </div>
       </div>
 
-      <DetailModal section="06 · TRAZABILIDAD" open={overviewOpen} title="Modelo de trazabilidad" onClose={() => setOverviewOpen(false)}>
-        <div className="detail-stack">
-          <article>
-            <span className="detail-kicker">TRAZABILIDAD</span>
-            <h3>La transparencia se diseña desde la arquitectura tecnológica.</h3>
-            <p>
-              Supabase, documentos, evidencias y una futura capa de identidad digital permitirán conectar
-              información operativa con una experiencia pública y privada de seguimiento.
-            </p>
-          </article>
-          <article>
-            <span className="detail-kicker">FACTIBILIDAD</span>
-            <h3>El proyecto se estructura para ejecutarse progresivamente.</h3>
-            <p>
-              La combinación de plataforma existente, desarrollo por etapas y articulación de capacidades
-              reduce la dependencia de una sola fuente o de una sola decisión.
-            </p>
-          </article>
-          <article>
-            <span className="detail-kicker">FINANCIAMIENTO</span>
-            <h3>El modelo económico definitivo permanece sujeto a validación.</h3>
-            <p>
-              Esta versión no publica costos de obra, márgenes ni compromisos financieros no aprobados.
-              La web quedará preparada para incorporar la información cuando sea oficialmente validada.
-            </p>
-          </article>
-        </div>
-      </DetailModal>
 
-      {activeStep && (
-        <DetailModal section="06 · TRAZABILIDAD" open title={`${activeStep.number} · ${activeStep.label}`} onClose={() => setActiveStep(null)}>
-          <div className="community-detail">
-            <span className="detail-kicker">RUTA DE LA LUZ</span>
-            <h3>{activeStep.title}</h3>
-            <p>{activeStep.text}</p>
-          </div>
-        </DetailModal>
-      )}
+      </DetailModal>
+      <style>{`
+        #feasibility{background:#f7f5f0;color:#082b4c}
+        .impact-compact{width:min(1180px,calc(100% - 64px));margin:0 auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,34px);padding:clamp(84px,12vh,130px) 0 clamp(24px,5vh,60px);box-sizing:border-box}
+        .impact-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+        .impact-copy{min-width:0;container-type:inline-size}.impact-title{font-family:var(--font-display);font-weight:900;font-size:clamp(26px,9.2cqw,59px);line-height:1.02;letter-spacing:-.055em;margin:18px 0}.impact-title span{display:block}.impact-title span:last-child{color:#23865b}.impact-lead{font-size:clamp(15px,1.4vw,20px);line-height:1.45;max-width:490px;margin:0 0 18px}.impact-link{font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+        .impact-mini{min-width:0;background:#fff;border:1px solid #d5dbe1;border-radius:10px;padding:clamp(14px,2vw,24px);display:grid;gap:9px}.impact-mini-top,.impact-month,.impact-progress-label{display:flex;align-items:center;justify-content:space-between;gap:8px}.impact-mini-top p{font-size:11px;font-weight:800;letter-spacing:.04em}.impact-open{border:1px solid #d5dbe1;padding:7px 10px;font-size:12px;font-weight:700;white-space:nowrap;min-height:36px}.impact-month>strong{font-size:clamp(22px,2.6vw,34px);font-weight:850;white-space:nowrap}.impact-controls{display:flex;gap:4px;align-items:center}.impact-controls button{min-height:36px;min-width:30px;padding:5px 7px;border:1px solid #d5dbe1;font-size:12px;font-weight:700}.impact-controls button:disabled{opacity:.4}.impact-controls .impact-play{background:#082b4c;color:white}.impact-mini input{width:100%;accent-color:#23865b;margin:0;height:28px}.impact-ticks{display:flex;justify-content:space-between;font-size:10px;color:#49647d}.impact-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.impact-metrics small{font-size:12px;color:#49647d;display:block}.impact-metrics strong{font-size:clamp(30px,4vw,48px);font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}.impact-metrics>div+div strong{color:#23865b}.impact-mini svg{display:block;width:100%;max-height:104px}.impact-progress{height:10px;background:#e5eaf0;border-radius:3px;overflow:hidden}.impact-progress>div{height:100%;background:#23865b}.impact-progress-label{font-size:12px;font-weight:700}.impact-note{font-size:10px;color:#49647d;line-height:1.3;margin:0}
+        .impact-discover{border-top:1px solid #d5dbe1;padding-top:14px;scroll-margin-top:90px}.impact-discover>p{font-size:11px;font-weight:800;letter-spacing:.06em;margin-bottom:9px}.impact-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.impact-links button{display:flex;align-items:center;gap:9px;text-align:left;background:#fff;border:1px solid #d5dbe1;padding:9px 12px;min-height:44px;font-size:13px;color:#082b4c}.impact-links button span:first-child{color:#1659a7;font-size:11px}.impact-links button span:last-child{margin-left:auto;color:#1659a7}.impact-links button:hover{border-color:#1659a7}.impact-compact button:focus-visible{outline:2px solid #1659a7;outline-offset:2px}
+        .impact-trace-detail,.impact-passport-detail{margin:24px 0;padding:18px;background:#f2f6fa;color:#082b4c}.impact-trace-detail .traceability-heading{display:block}.impact-trace-detail .traceability-heading h3,.impact-passport-detail h3{font-size:clamp(22px,4vw,36px);color:#082b4c}.impact-trace-detail .traceability-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}.impact-trace-detail .traceability-step{display:flex;align-items:center;justify-content:flex-start;gap:8px;border:1px solid #d5dbe1;background:white;color:#082b4c;padding:9px;min-height:44px}.impact-trace-detail .traceability-node{display:inline-flex;min-width:24px;width:auto;height:auto;background:none;border:0;color:#082b4c}.impact-trace-detail .traceability-node i,.impact-trace-detail .traceability-line{display:none}.impact-trace-detail .traceability-callout{display:block;background:#fff;color:#082b4c;padding:16px}.impact-trace-description{padding:14px;background:white;margin:12px 0}.impact-passport-detail .passport-card{margin-top:18px}
+        @media(max-height:760px) and (min-width:901px){.impact-compact{padding-top:76px;padding-bottom:18px;gap:14px}.impact-mini{gap:6px;padding:12px 18px}.impact-mini svg{max-height:72px}.impact-title{margin:12px 0}.impact-discover{padding-top:9px}}
+        @media(max-width:900px){.impact-compact{width:calc(100% - 36px);padding-top:100px;gap:20px}.impact-main{grid-template-columns:1fr;gap:18px}.impact-title{font-size:clamp(28px,7.2cqw,52px);margin:12px 0}.impact-lead{margin-bottom:6px}.impact-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:420px){.impact-compact{width:calc(100% - 28px);padding-top:84px}.impact-mini{padding:12px;gap:6px}.impact-mini-top p{font-size:10px}.impact-controls button{font-size:11px;padding:5px}.impact-links button{font-size:12px;padding:8px;gap:5px}.impact-title{font-size:clamp(26px,8.6cqw,36px)}.impact-trace-detail .traceability-rail{grid-template-columns:1fr}}
+      `}</style>
     </section>
   );
 }
