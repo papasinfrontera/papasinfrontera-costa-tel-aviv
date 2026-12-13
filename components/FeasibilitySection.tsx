@@ -68,7 +68,18 @@ const pillars = [
   { label: "TRANSPARENTE", text: "Cada recurso puede vincularse con destino, evidencia, avance e impacto." },
 ] as const;
 
+const impactTabs = [
+  { label: "Impacto humano", title: "1.020 hogares. 5.100 vidas.", text: "Una comunidad proyectada para familias que necesitan recuperar su vivienda. Cinco personas por hogar como premisa de planificación.", metrics: [["1.020","Viviendas objetivo"],["5.100","Personas estimadas"],["34","Edificios proyectados"]] },
+  { label: "Factibilidad", title: "Una ejecución progresiva.", text: "Sistema túnel, organización por etapas y capacidad de producción sujeta a validación técnica.", metrics: [["9","Viviendas por semana · un equipo"],["18","Viviendas por semana · dos equipos"],["5","Etapas previstas"]] },
+  { label: "Plan humanitario", title: "De la solidaridad a la realidad.", text: "Modelo de aportes y posible adquisición mediante Venezuela Renace, sujeto a elegibilidad y aprobación. El objetivo es evitar deuda de adquisición para las familias. Los montos detallados permanecen en revisión privada.", metrics: [] },
+  { label: "Cronograma", title: "El nacimiento de una comunidad.", text: "La programación proyectada contempla entregas progresivas. El Pasaporte Digital conservará la historia de cada edificio cuando exista información oficial.", metrics: [["60","Viviendas por grupo previsto"],["17","Grupos de entrega"]] },
+  { label: "Aportes", title: "Sumar capacidades. Multiplicar solidaridad.", text: "Donaciones monetarias, materiales, servicios y pagos directos podrán vincularse con necesidades verificadas. La Ruta de la Luz explica la trazabilidad.", metrics: [] },
+  { label: "Legado social", title: "Mucho más que viviendas.", text: "Educación, deporte y espacios de convivencia forman parte de la visión comunitaria. Las áreas y presupuestos definitivos requieren validación.", metrics: [["6.000 m²","Equipamiento educativo previsto"],["2.500 m²","Deporte y usos múltiples previstos"]] },
+] as const;
+
 export function FeasibilitySection() {
+  const [tab, setTab] = useState(0);
+  const selected = impactTabs[tab];
   const [activeStep, setActiveStep] = useState<(typeof traceSteps)[number] | null>(null);
   const [overviewOpen, setOverviewOpen] = useState(false);
 
@@ -76,7 +87,7 @@ export function FeasibilitySection() {
     <section id="feasibility" className="feasibility-section">
       <div className="feasibility-hero">
         <div className="feasibility-copy">
-          <p className="section-index section-index--dark">06 / TRAZABILIDAD</p>
+          <p className="section-index section-index--dark">06 / IMPACTO SOCIAL &amp; FACTIBILIDAD</p>
           <h2 className="feasibility-title">
             <span>FACTIBLE.</span>
             <span>ESCALABLE.</span>
@@ -98,6 +109,27 @@ export function FeasibilitySection() {
               <p>{pillar.text}</p>
             </article>
           ))}
+        </div>
+      </div>
+
+      <div className="impact-explorer" style={{maxWidth: 1280, margin: "0 auto", padding: "clamp(24px, 5vw, 64px) clamp(16px, 4vw, 48px)", color: "#0b2d4e", background: "#fff"}}>
+        <p className="section-index">EXPLORAR EL IMPACTO</p>
+        <h3 style={{fontSize: "clamp(28px, 4vw, 56px)", fontWeight: 800, lineHeight: 1.1, marginBottom: 24}}>Construir hogares. Transformar vidas.</h3>
+        <div role="tablist" aria-label="Impacto social y factibilidad" style={{display:"flex", gap:8, overflowX:"auto", padding:"4px 4px 12px"}}
+          onKeyDown={e=>{let next=tab; if(e.key==="ArrowRight") next=(tab+1)%impactTabs.length; else if(e.key==="ArrowLeft") next=(tab+impactTabs.length-1)%impactTabs.length; else if(e.key==="Home") next=0; else if(e.key==="End") next=impactTabs.length-1; else return; e.preventDefault();setTab(next);document.getElementById("impact-tab-"+next)?.focus();}}>
+          {impactTabs.map((item,index)=><button key={item.label} id={"impact-tab-"+index} type="button" role="tab" aria-selected={tab===index} aria-controls={"impact-panel-"+index} tabIndex={tab===index?0:-1} onClick={()=>setTab(index)} style={{flex:"0 0 auto",minHeight:44,padding:"12px 18px",fontWeight:700,border:"1px solid #cbd5e1",background:tab===index?"#0b2d4e":"#fff",color:tab===index?"#fff":"#0b2d4e",cursor:"pointer"}}>{item.label}</button>)}
+        </div>
+        <div id={"impact-panel-"+tab} role="tabpanel" aria-labelledby={"impact-tab-"+tab} tabIndex={0} style={{borderTop:"1px solid #dbe3ec",padding:"28px 0"}}>
+          <p style={{fontSize:12,fontWeight:700,letterSpacing:".12em",marginBottom:12}}>0{tab+1} / {selected.label.toUpperCase()}</p>
+          <h4 style={{fontSize:"clamp(24px,3vw,40px)",fontWeight:800,lineHeight:1.15,marginBottom:12}}>{selected.title}</h4>
+          <p style={{maxWidth:850,lineHeight:1.6,marginBottom:24}}>{selected.text}</p>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,190px),1fr))",gap:12}}>
+            {selected.metrics.map(([value,label])=><article key={label} style={{background:"#f0f5f9",padding:20,borderRadius:6}}><strong style={{display:"block",fontSize:"clamp(26px,4vw,48px)",fontWeight:800,lineHeight:1.1}}>{value}</strong><p style={{marginTop:8}}>{label}</p></article>)}
+          </div>
+          {tab===1 && <button className="story-link" type="button" onClick={()=>setOverviewOpen(true)}>CONOCER LA TRAZABILIDAD +</button>}
+          {tab===3 && <a href="#impact-passport" style={{display:"inline-block",marginTop:20,textDecoration:"underline"}}>Explorar el Pasaporte Digital ↓</a>}
+          {tab===4 && <a href="#traceability" style={{display:"inline-block",marginTop:20,textDecoration:"underline"}}>Explorar la Ruta de la Luz ↓</a>}
+          <p style={{fontSize:12,marginTop:20,color:"#52677a"}}>Propuesta en revisión · indicadores de planificación, no resultados ejecutados.</p>
         </div>
       </div>
 
@@ -143,7 +175,7 @@ export function FeasibilitySection() {
         </div>
       </div>
 
-      <div className="digital-passport">
+      <div id="impact-passport" className="digital-passport">
         <div className="digital-passport-copy">
           <p className="section-index">EVOLUCIÓN DEL SISTEMA</p>
           <h3>PASAPORTE DIGITAL DEL EDIFICIO.</h3>
