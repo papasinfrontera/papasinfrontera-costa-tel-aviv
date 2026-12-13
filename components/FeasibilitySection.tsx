@@ -62,15 +62,9 @@ const traceSteps = [
   },
 ] as const;
 
-const pillars = [
-  { label: "FACTIBLE", text: "Una plataforma real, ejecución progresiva y capacidad de organizar el proyecto por etapas." },
-  { label: "ESCALABLE", text: "El modelo permite incorporar nuevos actores y capacidades sin depender de una sola fuente." },
-  { label: "TRANSPARENTE", text: "Cada recurso puede vincularse con destino, evidencia, avance e impacto." },
-] as const;
-
 const impactTabs = [
   { label: "Impacto humano", title: "1.020 hogares. 5.100 vidas.", text: "Una comunidad proyectada para familias que necesitan recuperar su vivienda. Cinco personas por hogar como premisa de planificación.", metrics: [["1.020","Viviendas objetivo"],["5.100","Personas estimadas"],["34","Edificios proyectados"]] },
-  { label: "Factibilidad técnica", title: "Una ejecución progresiva.", text: "Sistema túnel, organización por etapas y capacidad de producción sujeta a validación técnica.", metrics: [["9","Viviendas por semana · un equipo"],["18","Viviendas por semana · dos equipos"],["5","Etapas previstas"]] },
+  { label: "Factibilidad técnica", title: "Capacidad de ejecución. Impacto a escala.", text: "La producción seriada permite planificar una ampliación progresiva de la capacidad constructiva. Los rendimientos son premisas del escenario, no avances realizados.", metrics: [] },
   { label: "Modelo humanitario", title: "De la solidaridad a la realidad.", text: "Modelo de aportes y posible adquisición mediante Venezuela Renace, sujeto a elegibilidad y aprobación. El objetivo es evitar deuda de adquisición para las familias. Los montos detallados permanecen en revisión privada.", metrics: [] },
   { label: "Factibilidad financiera", title: "Recursos con propósito.", text: "Este módulo organizará el presupuesto, la captación y la sostenibilidad financiera. Los indicadores detallados se incorporarán tras su conciliación y autorización de publicación.", metrics: [] },
   { label: "Cronograma y entregas", title: "El nacimiento de una comunidad.", text: "La programación proyectada contempla entregas progresivas. El Pasaporte Digital conservará la historia de cada edificio cuando exista información oficial.", metrics: [["60","Viviendas por grupo previsto"],["17","Grupos de entrega"]] },
@@ -99,9 +93,9 @@ export function FeasibilitySection() {
   }, [playing, month]);
   const [tab, setTab] = useState(0);
   const selected = impactTabs[tab];
-  const goTo = (index: number) => {setTab(Math.max(0, Math.min(impactTabs.length-1,index)));setActiveStep(null);setOverviewOpen(false);};
+  const goTo = (index: number) => {setTab(Math.max(0, Math.min(impactTabs.length-1,index)));setActiveStep(null);};
   const [activeStep, setActiveStep] = useState<(typeof traceSteps)[number] | null>(null);
-  const [overviewOpen, setOverviewOpen] = useState(false);
+  
 
   return (
     <section id="feasibility" className="feasibility-section">
@@ -126,7 +120,7 @@ export function FeasibilitySection() {
             <p className="impact-note">Cada símbolo: 10 hogares · 50 personas estimadas. Escenario proyectado, no entregas realizadas.</p>
           </article>
         </div>
-        <div className="impact-discover" id="traceability"><p>DESCUBRIR EL PROYECTO HUMANITARIO</p><div className="impact-links">{impactTabs.map((item,i)=><button type="button" key={item.label} onClick={()=>{setTab(i);setActiveStep(null);setOverviewOpen(false);setExplorerOpen(true);}}><span>{String(i+1).padStart(2,"0")}</span><strong>{item.label}</strong><span aria-hidden="true">↗</span></button>)}</div></div>
+        <div className="impact-discover" id="traceability"><p>DESCUBRIR EL PROYECTO HUMANITARIO</p><div className="impact-links">{impactTabs.map((item,i)=><button type="button" key={item.label} onClick={()=>{setTab(i);setActiveStep(null);setExplorerOpen(true);}}><span>{String(i+1).padStart(2,"0")}</span><strong>{item.label}</strong><span aria-hidden="true">↗</span></button>)}</div></div>
       </div>
       <DetailModal section="06 · IMPACTO SOCIAL / FACTIBILIDAD / TRAZABILIDAD" open={expanded} title="Simulador de impacto humanitario" onClose={()=>setExpanded(false)}>
                     <div style={{maxWidth:1200,margin:"0 auto"}}>
@@ -162,7 +156,7 @@ export function FeasibilitySection() {
             </div>
 
       </DetailModal>
-      <DetailModal section="06 · IMPACTO SOCIAL · FACTIBILIDAD · TRAZABILIDAD" open={explorerOpen} title={selected.label} onClose={()=>{setExplorerOpen(false);setActiveStep(null);setOverviewOpen(false);}} headerActions={<div className="impact-nav-head"><button type="button" disabled={tab===0} onClick={()=>goTo(tab-1)} aria-label="Módulo anterior">←</button><button type="button" disabled={tab===7} onClick={()=>goTo(tab+1)} aria-label="Módulo siguiente">→</button></div>} footer={<div className="impact-nav-footer"><button type="button" disabled={tab===0} onClick={()=>goTo(tab-1)}>← Anterior</button><div className="impact-nav-progress"><strong aria-live="polite">{tab+1} / 8</strong><div>{impactTabs.map((item,i)=><button type="button" key={item.label} aria-current={tab===i?"step":undefined} aria-label={"Ir a "+item.label} onClick={()=>goTo(i)}><span/></button>)}</div></div><button type="button" disabled={tab===7} onClick={()=>goTo(tab+1)}>Siguiente →</button></div>}>
+      <DetailModal section="06 · IMPACTO SOCIAL · FACTIBILIDAD · TRAZABILIDAD" open={explorerOpen} title={selected.label} onClose={()=>{setExplorerOpen(false);setActiveStep(null);}} headerActions={<div className="impact-nav-head"><button type="button" disabled={tab===0} onClick={()=>goTo(tab-1)} aria-label="Módulo anterior">←</button><button type="button" disabled={tab===7} onClick={()=>goTo(tab+1)} aria-label="Módulo siguiente">→</button></div>} footer={<div className="impact-nav-footer"><button type="button" disabled={tab===0} onClick={()=>goTo(tab-1)}>← Anterior</button><div className="impact-nav-progress"><strong aria-live="polite">{tab+1} / 8</strong><div>{impactTabs.map((item,i)=><button type="button" key={item.label} aria-current={tab===i?"step":undefined} aria-label={"Ir a "+item.label} onClick={()=>goTo(i)}><span/></button>)}</div></div><button type="button" disabled={tab===7} onClick={()=>goTo(tab+1)}>Siguiente →</button></div>}>
               <div  className="impact-explorer" style={{maxWidth: 1280, margin: "0 auto", padding: 0, color: "#0b2d4e", background: "#fff"}}>
         
         
@@ -187,34 +181,17 @@ export function FeasibilitySection() {
             <p className="impact-note">Proyección del escenario humanitario vigente en la calculadora. Las entregas requieren condiciones de habitabilidad, recursos y validación. La selección de beneficiarios queda pendiente de criterios formalmente aprobados.</p>
             <button type="button" className="impact-link" onClick={()=>{setExplorerOpen(false);setExpanded(true);}}>EXPLORAR EL SIMULADOR →</button>
           </section>}
-          {tab===1 && <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,210px),1fr))",gap:12,margin:"24px 0"}}>{pillars.map(p=><article key={p.label} style={{border:"1px solid #dbe3ec",padding:18}}><strong>{p.label}.</strong><p>{p.text}</p></article>)}</div>}
-          {tab===1 && <button className="story-link" type="button" onClick={()=>setOverviewOpen(v=>!v)}>CONOCER LA TRAZABILIDAD {overviewOpen?"−":"+"}</button>}
-          {tab===1 && overviewOpen && (<div className="detail-stack">
-          <article>
-            <span className="detail-kicker">TRAZABILIDAD</span>
-            <h3>La transparencia se diseña desde la arquitectura tecnológica.</h3>
-            <p>
-              Supabase, documentos, evidencias y una futura capa de identidad digital permitirán conectar
-              información operativa con una experiencia pública y privada de seguimiento.
-            </p>
-          </article>
-          <article>
-            <span className="detail-kicker">FACTIBILIDAD</span>
-            <h3>El proyecto se estructura para ejecutarse progresivamente.</h3>
-            <p>
-              La combinación de plataforma existente, desarrollo por etapas y articulación de capacidades
-              reduce la dependencia de una sola fuente o de una sola decisión.
-            </p>
-          </article>
-          <article>
-            <span className="detail-kicker">FINANCIAMIENTO</span>
-            <h3>El modelo económico definitivo permanece sujeto a validación.</h3>
-            <p>
-              Esta versión no publica costos de obra, márgenes ni compromisos financieros no aprobados.
-              La web quedará preparada para incorporar la información cuando sea oficialmente validada.
-            </p>
-          </article>
-        </div>)}
+          {tab===1 && <section className="impact-tech">
+            <div className="impact-tech-grid">{[{phase:"ETAPA 1",teams:1,pours:3,rate:9},{phase:"ETAPAS 2–5",teams:2,pours:6,rate:18}].map(v=><article key={v.phase}><p className="impact-tech-kicker">{v.phase}</p><strong className="impact-tech-rate">{v.rate}</strong><p>Viviendas por semana · meta de producción estructural</p><div className="impact-tech-bar"><div style={{width:v.rate/18*100+"%"}}/></div><dl><dt>Equipos de túneles</dt><dd>{v.teams}</dd><dt>Vaciados por semana</dt><dd>{v.pours}</dd><dt>Viviendas por vaciado</dt><dd>3</dd></dl></article>)}</div>
+            <div className="impact-tech-equation"><strong>2×</strong><div><h3>Capacidad semanal proyectada</h3><p>La incorporación de un segundo equipo duplica el rendimiento estructural previsto, sujeto a disponibilidad de equipos, personal, materiales y logística.</p></div></div>
+            <h3>De la estructura a una vivienda habitable</h3>
+            <ol className="impact-tech-process">{["Producción estructural","Instalaciones y acabados","Urbanismo y servicios","Verificación de habitabilidad","Entrega documentada"].map((v,i)=><li key={v}><span>{String(i+1).padStart(2,"0")}</span><strong>{v}</strong></li>)}</ol>
+            <p className="impact-note">Los ritmos semanales corresponden al sistema túnel; no equivalen a viviendas terminadas ni entregadas. El cronograma completo contempla otras actividades y dependencias. La capacidad operativa del segundo equipo requiere validación.</p>
+            <h3>Consultar la fuente técnica</h3><p>Los planos, geología, sistema constructivo, edificios y urbanismo se mantienen en el Project Explorer del bloque 03.</p>
+            <button type="button" className="impact-link" onClick={()=>{setExplorerOpen(false);window.requestAnimationFrame(()=>document.getElementById("reality")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));}}>IR AL PROJECT EXPLORER · BLOQUE 03 →</button>
+            <button type="button" className="impact-link" style={{display:"block"}} onClick={()=>goTo(6)}>CONSULTAR TRAZABILIDAD →</button>
+            <p className="impact-note">Fuente de rendimientos: escenario humanitario V2.1, cronograma maestro. La documentación técnica de referencia se conserva en el bloque 03.</p>
+          </section>}
           {tab===4 && (<div id="impact-passport" className="impact-passport-detail">
         <div className="digital-passport-copy">
           <p className="section-index">EVOLUCIÓN DEL SISTEMA</p>
@@ -319,6 +296,7 @@ export function FeasibilitySection() {
         dialog:has(.impact-explorer){height:min(86dvh,880px)}
         @media(max-width:767px){dialog:has(.impact-explorer){height:100dvh}.impact-nav-tabs button{font-size:13px;padding:7px 9px}}
         .impact-human-detail h3{font-size:clamp(22px,3vw,32px);font-weight:800;margin:24px 0 12px;color:#082b4c}.impact-human-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.impact-human-grid article{background:#f2f6fa;padding:14px;border:1px solid #e4ebf2;border-radius:6px;display:flex;flex-direction:column;gap:6px}.impact-human-grid strong{font-size:clamp(26px,4vw,42px);line-height:1;color:#23865b;font-weight:850}.impact-human-grid span{font-size:13px;color:#49647d}@media(max-width:480px){.impact-human-grid{grid-template-columns:1fr}}
+        .impact-tech-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.impact-tech-grid article{padding:22px;background:#f2f6fa;border:1px solid #dbe4ec;border-radius:8px}.impact-tech-kicker{font-size:13px;font-weight:800;color:#1659a7}.impact-tech-rate{display:block;font-size:clamp(48px,7vw,78px);font-weight:900;line-height:1;color:#082b4c}.impact-tech-grid article+article .impact-tech-rate{color:#23865b}.impact-tech-grid article>p{font-size:15px}.impact-tech-bar{height:12px;background:#dbe4ec;margin:14px 0;border-radius:4px;overflow:hidden}.impact-tech-bar div{height:100%;background:#23865b}.impact-tech-grid dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}.impact-tech-grid dd{font-weight:800}.impact-tech-equation{display:flex;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid #dbe4ec}.impact-tech-equation>strong{font-size:54px;color:#23865b;line-height:1}.impact-tech h3{font-size:clamp(21px,3vw,32px);font-weight:800;margin:18px 0 8px}.impact-tech-equation h3{margin:0}.impact-tech-process{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0}.impact-tech-process li{display:flex;flex-direction:column;gap:6px;background:#f2f6fa;border-top:3px solid #1659a7;padding:10px;font-size:13px}.impact-tech-process span{color:#1659a7;font-weight:800}.impact-tech .impact-note{font-size:13px;margin:12px 0}.impact-tech>p{font-size:16px}@media(max-width:600px){.impact-tech-grid{grid-template-columns:1fr}.impact-tech-process{grid-template-columns:1fr}.impact-tech-process li{flex-direction:row;align-items:center}}
       `}</style>
     </section>
   );
