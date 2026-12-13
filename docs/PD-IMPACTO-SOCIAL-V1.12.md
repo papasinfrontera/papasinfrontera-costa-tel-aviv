@@ -13,9 +13,16 @@ La rama anterior se conserva sin cambios. No publicar en producción.
 - PD-08: Diferenciar proyecciones, compromisos y resultados reales.
 - PD-09: Conservar un checkpoint por cada aprobación.
 - PD-10: No modificar producción sin autorización.
-- PD-11: No exponer información financiera confidencial, ni siquiera en código público o Preview.
+- PD-11 actualizado: autorización expresa de publicación de indicadores, presupuestos, fórmulas y resultados del proyecto; excluir credenciales, datos personales y accesos privados.
 - PD-12: Cada avance dispone de Preview en Vercel Cuenta #2; verificar compilación y revisión visual antes de aprobación.
 - PD-13: Al terminar cada mejora, Sprint o corrección, entregar enlace directo al Preview de Vercel Cuenta #2, versión, commit y estado comprobado. No presentar BUILDING como entrega visual disponible. Confirmar READY y verificar acceso cuando sea posible; si la autenticación impide comprobarlo, declarar el bloqueo, proporcionar enlace alternativo y no desactivar protección ni tocar producción.
+- PD-14: Una fuente maestra de datos y fórmulas, Dashboard Humanitario V2.1.
+- PD-15: Conservar gráficos y cálculos previamente aprobados.
+- PD-16: No sustituir gráficos técnicos por imágenes estáticas.
+- PD-17: Vivienda 80/20 proyectado; educación, deporte, capacitación y equipamiento social 100% Coalición como objetivo condicionado.
+- PD-18: Mantener navegación y diseño del Project Explorer.
+## Master V1.13.0 — autorización 13 diciembre 2026
+Checkpoint base 13c2693325a698ad8e4b8ce8cca7ce83630d0c3f. C00 protocolos; C01 motor original; C02 Gantt y panel de etapas. Detener antes de C03. Fuente V2.1 blob 2fcb469736120138b043e3efe509fc860be2431d. No modificar producción. PD-13 exige verificar READY, HTTP 200 y contenido; declarar limitaciones de acceso visual.
 ## Roadmap y puertas de aprobación
 00 Seguridad y protocolos; 01 Hero y ocho accesos; 02 Master Explorer y matriz de datos; 03 Impacto humano; 04 Factibilidad técnica; 05 Modelo humanitario; 06 Factibilidad financiera; 07 Cronograma y Digital Twin; 08 Aportes; 09 Trazabilidad y Pasaporte Digital; 10 Legado social; 11 Integración de datos; 12 QA integral.
 Detener tras 01. El Sprint 02 y siguientes requieren aprobación independiente. 
