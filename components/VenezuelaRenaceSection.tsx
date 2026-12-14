@@ -48,7 +48,7 @@ export function VenezuelaRenaceSection(){
  const openMap=(i:number)=>{setActor(i);setTab(0)};
  return <section id="venezuela-renace" className={s.section}>
   <div className={s.wrap}>
-   <p className="section-index section-index--dark">07 / ARTICULACIÓN INSTITUCIONAL</p>
+   <p className="section-index section-index--dark">06 / ARTICULACIÓN INSTITUCIONAL</p>
    <h2 className={s.heroTitle}>UN PROPÓSITO COMÚN.<span>UN ESFUERZO COMPARTIDO.</span></h2>
    <p className={s.lead}>Estado, sector privado, organizaciones no gubernamentales y cooperación internacional pueden converger alrededor de una misma visión: impulsar una respuesta habitacional y comunitaria de alto impacto para La Guaira.</p>
    <p className={s.lead}>El Estado tiene una función vital en este modelo: <strong>articular, habilitar y conectar.</strong></p>
@@ -61,7 +61,7 @@ export function VenezuelaRenaceSection(){
    <div className={s.moduleGrid}>{modules.map((m,i)=><button key={m} type="button" onClick={()=>setTab(i)}><small>0{i+1}</small><strong>{m}</strong><span>{descriptions[i]}</span><b aria-hidden="true">↗</b></button>)}</div>
    <p className={s.note}>Escenario de cooperación propuesto, abierto a evaluación y validación institucional. No implica acuerdos formalizados.</p>
   </div>
-  <DetailModal section="07 · ARTICULACIÓN INSTITUCIONAL" open={tab!==null} title={modules[tab??0]} onClose={()=>setTab(null)} footer={<div className={s.footerNav}><button disabled={tab===0} onClick={()=>setTab(t=>Math.max(0,(t??0)-1))}>← Anterior</button><span>{(tab??0)+1} / 3</span><button disabled={tab===2} onClick={()=>setTab(t=>Math.min(2,(t??0)+1))}>Siguiente →</button></div>}>
+  <DetailModal section="06 · ARTICULACIÓN INSTITUCIONAL" open={tab!==null} title={modules[tab??0]} onClose={()=>setTab(null)} footer={<div className={s.footerNav}><button disabled={tab===0} onClick={()=>setTab(t=>Math.max(0,(t??0)-1))}>← Anterior</button><span>{(tab??0)+1} / 3</span><button disabled={tab===2} onClick={()=>setTab(t=>Math.min(2,(t??0)+1))}>Siguiente →</button></div>}>
     <div className={s.explorer}>
      <nav className={s.tabs} aria-label="Módulos institucionales">{modules.map((m,i)=><button type="button" aria-pressed={tab===i} key={m} onClick={()=>setTab(i)}>0{i+1} · {m}</button>)}</nav>
      {tab===0&&<div className={s.map}>
