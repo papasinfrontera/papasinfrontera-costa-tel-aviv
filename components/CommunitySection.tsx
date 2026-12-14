@@ -28,7 +28,7 @@ const detail = {
       "El núcleo comunitario incorpora espacios educativos, culturales y de formación para que vivienda, aprendizaje y oportunidades formen parte de una misma experiencia de permanencia.",
   },
   community: {
-    title: "Vida comunitaria",
+    title: "Centro Cívico y áreas deportivas",
     kicker: "CONVIVIR · ACOMPAÑAR",
     headline: "Espacios pensados para permanecer, relacionarse y construir comunidad.",
     body:
@@ -96,7 +96,7 @@ export function CommunitySection() {
             <span className="hotspot-dot" />
             <span className="hotspot-label">
               <small>04</small>
-              <strong>VIDA COMUNITARIA</strong>
+              <strong>CENTRO CÍVICO Y DEPORTE</strong>
             </span>
           </button>
         </div>
@@ -113,7 +113,7 @@ export function CommunitySection() {
             ["lighthouse", "01", "Faro-Museo"],
             ["plaza", "02", "Plaza de las Naciones"],
             ["education", "03", "Educación"],
-            ["community", "04", "Vida comunitaria"],
+            ["community", "04", "Centro Cívico y deporte"],
           ] as const).map(([id, number, label]) => (
             <button type="button" key={id} onClick={() => setFocus(id)}>
               <small>{number}</small><strong>{label}</strong><span aria-hidden="true">+</span>
@@ -127,7 +127,7 @@ export function CommunitySection() {
           <div className="community-detail">
             <span className="detail-kicker">{selected.kicker}</span>
             <h3>{selected.headline}</h3>
-            <p>{selected.body}</p>{focus==="lighthouse"&&<section aria-labelledby="library-heading" style={{marginTop:24,borderTop:"1px solid #d5dbe1",paddingTop:20}}><span className="detail-kicker">PROPUESTA PRELIMINAR · ANTEPROYECTO</span><h3 id="library-heading">Faro-Museo y Biblioteca Comunitaria</h3><p style={{fontSize:32,fontWeight:800,lineHeight:1.2,margin:"12px 0"}}>600 m² <span style={{fontSize:16,fontWeight:500}}>estimados para el Faro</span></p><p>Se propone integrar el Museo de la Vida, la memoria humanitaria y una biblioteca comunitaria con espacios de lectura, estudio, actividades culturales, educativas y exposiciones.</p><p>La biblioteca toma como referencia conceptual la tradición universitaria de la Universidad Central de Venezuela (UCV), sin implicar vinculación institucional.</p><p style={{fontSize:14,opacity:.85}}>Programa funcional y distribución interna sujetos a desarrollo arquitectónico y validación técnica. No incluido en el presupuesto habitacional actual; su eventual ejecución dependerá del fondo remanente final disponible.</p></section>}{focus==="community"&&<section aria-labelledby="civic-heading" style={{marginTop:24,borderTop:"1px solid #d5dbe1",paddingTop:20}}><span className="detail-kicker">PROPUESTA PRELIMINAR · ANTEPROYECTO</span><h3 id="civic-heading">Centro Cívico</h3><p style={{fontSize:32,fontWeight:800,lineHeight:1.2,margin:"12px 0"}}>2.500 m² <span style={{fontSize:16,fontWeight:500}}>estimados</span></p><p>Se propone como el núcleo de encuentro y articulación de la comunidad: un espacio flexible para actividades culturales, formación, reuniones vecinales, programas de acompañamiento y coordinación de iniciativas humanitarias.</p><p>Su conexión con la Plaza del Centro Cívico (450 m² estimados), los recorridos peatonales y el Faro-Museo busca integrar los espacios de convivencia del conjunto.</p><p style={{fontSize:14,opacity:.85}}>Programa funcional y superficies sujetos a validación técnica. No incluido en el presupuesto habitacional actual; su eventual ejecución dependerá del fondo remanente final disponible.</p></section>}
+            <p>{selected.body}</p>{focus==="lighthouse"&&<section aria-labelledby="library-heading" style={{marginTop:24,borderTop:"1px solid #d5dbe1",paddingTop:20}}><span className="detail-kicker">PROPUESTA PRELIMINAR · ANTEPROYECTO</span><h3 id="library-heading">Faro-Museo y Biblioteca Comunitaria</h3><p style={{fontSize:32,fontWeight:800,lineHeight:1.2,margin:"12px 0"}}>600 m² <span style={{fontSize:16,fontWeight:500}}>estimados para el Faro</span></p><p>Se propone integrar el Museo de la Vida, la memoria humanitaria y una biblioteca comunitaria con espacios de lectura, estudio, actividades culturales, educativas y exposiciones.</p><p>La biblioteca toma como referencia conceptual la tradición universitaria de la Universidad Central de Venezuela (UCV), sin implicar vinculación institucional.</p><p style={{fontSize:14,opacity:.85}}>Programa funcional y distribución interna sujetos a desarrollo arquitectónico y validación técnica. No incluido en el presupuesto habitacional actual; su eventual ejecución dependerá del fondo remanente final disponible.</p></section>}{focus==="community"&&<section aria-labelledby="civic-heading" style={{marginTop:24,borderTop:"1px solid #d5dbe1",paddingTop:20}}><span className="detail-kicker">PROPUESTA PRELIMINAR · ANTEPROYECTO</span><h3 id="civic-heading">Centro Cívico</h3><p style={{fontSize:32,fontWeight:800,lineHeight:1.2,margin:"12px 0"}}>2.500 m² <span style={{fontSize:16,fontWeight:500}}>estimados</span></p><p>Se propone como el núcleo de encuentro y articulación de la comunidad: un espacio flexible para actividades culturales, formación, reuniones vecinales, programas de acompañamiento y coordinación de iniciativas humanitarias.</p><p>Su conexión con la Plaza del Centro Cívico (450 m² estimados), los recorridos peatonales y el Faro-Museo busca integrar los espacios de convivencia del conjunto.</p><h3>Áreas deportivas y recreativas</h3><p>El anteproyecto propone espacios para la actividad física, el deporte, la recreación familiar y la convivencia intergeneracional, integrados con el Centro Cívico mediante recorridos peatonales.</p><dl style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto",gap:"10px 16px",margin:"16px 0",fontSize:16}}>{[["Canchas deportivas","2.448 m²"],["Áreas de recreación","1.650 m²"],["Caminerías recreativas","650 m²"]].map(([label,value])=><div key={label} style={{display:"contents"}}><dt>{label}</dt><dd style={{margin:0,fontWeight:800}}>{value}</dd></div>)}</dl><p style={{fontSize:14}}>Superficies estimadas del cuadro de equipamiento urbano, sin duplicarlas ni añadirlas al total general de 10.746 m².</p><p style={{fontSize:14,opacity:.85}}>Programa funcional y superficies sujetos a validación técnica. No incluido en el presupuesto habitacional actual; su eventual ejecución dependerá del fondo remanente final disponible.</p></section>}
           </div>
         </DetailModal>
       )}
