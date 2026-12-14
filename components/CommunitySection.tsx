@@ -127,7 +127,7 @@ export function CommunitySection() {
           <div className="community-detail">
             <span className="detail-kicker">{selected.kicker}</span>
             <h3>{selected.headline}</h3>
-            <p>{selected.body}</p>
+            <p>{selected.body}</p>{focus==="community"&&<section aria-labelledby="civic-heading" style={{marginTop:24,borderTop:"1px solid #d5dbe1",paddingTop:20}}><span className="detail-kicker">PROPUESTA PRELIMINAR · ANTEPROYECTO</span><h3 id="civic-heading">Centro Cívico</h3><p style={{fontSize:32,fontWeight:800,lineHeight:1.2,margin:"12px 0"}}>2.500 m² <span style={{fontSize:16,fontWeight:500}}>estimados</span></p><p>Se propone como el núcleo de encuentro y articulación de la comunidad: un espacio flexible para actividades culturales, formación, reuniones vecinales, programas de acompañamiento y coordinación de iniciativas humanitarias.</p><p>Su conexión con la Plaza del Centro Cívico (450 m² estimados), los recorridos peatonales y el Faro-Museo busca integrar los espacios de convivencia del conjunto.</p><p style={{fontSize:14,opacity:.85}}>Programa funcional y superficies sujetos a validación técnica. No incluido en el presupuesto habitacional actual; su eventual ejecución dependerá del fondo remanente final disponible.</p></section>}
           </div>
         </DetailModal>
       )}
