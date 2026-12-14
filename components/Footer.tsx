@@ -42,7 +42,7 @@ export function Footer() {
         <div>
           <h3>EXPLORAR</h3>
           <a href="#community">Faro-Museo</a>
-          <button type="button" disabled title="Pendiente de publicación">Plan Maestro · Próximamente</button>
+          <a href="#reality">Master Plan · Explorer</a>
           <a href="#traceability">Transparencia</a>
           <button type="button" disabled title="Pendiente de publicación">Documentos · Próximamente</button>
         </div>
