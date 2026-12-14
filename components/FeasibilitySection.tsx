@@ -108,28 +108,28 @@ export function FeasibilitySection() {
       <div className="impact-compact">
         <div className="impact-main">
           <div className="impact-copy">
-            <p className="section-index section-index--dark">06 / IMPACTO SOCIAL · FACTIBILIDAD · TRAZABILIDAD</p>
-            <h2 className="impact-title"><span>1.000 VIVIENDAS FAMILIARES.</span><span>5.000 VIDAS.</span><span>20 RESIDENCIAS HUMANITARIAS.</span></h2>
-            <p className="impact-lead impact-residence-copy">Una propuesta humanitaria con 1.000 viviendas familiares para La Guaira y 20 residencias humanitarias destinadas a capacitación, cooperación internacional y apoyo operativo.</p><p className="impact-reference-label">ESCENARIO DE REFERENCIA</p><p className="impact-lead">Una propuesta respaldada por estudios técnicos, planificación constructiva y análisis financiero, abierta a la evaluación y adaptación conjunta con las instituciones participantes.</p>
+            <p className="section-index section-index--dark">07 / IMPACTO SOCIAL · FACTIBILIDAD · TRAZABILIDAD</p>
+            <h2 className="impact-title"><span>1.000 VIVIENDAS FAMILIARES.</span><span>5.000 VIDAS.</span><span>20 RESIDENCIAS PARA ACTIVISTAS HUMANITARIOS.</span></h2>
+            <p className="impact-lead impact-residence-copy">Una propuesta humanitaria con 1.000 viviendas familiares para La Guaira y 20 residencias para activistas humanitarios destinadas a capacitación, cooperación internacional y apoyo operativo.</p><p className="impact-reference-label">ESCENARIO DE REFERENCIA</p><p className="impact-lead">Una propuesta respaldada por estudios técnicos, planificación constructiva y análisis financiero, abierta a la evaluación y adaptación conjunta con las instituciones participantes.</p>
             <div className="impact-principles"><span>FACTIBLE.</span><span>ADAPTABLE.</span><span>TRANSPARENTE.</span></div>
             <button type="button" className="impact-link" onClick={()=>{setTab(0);setExplorerOpen(true);}}>EXPLORAR ESCENARIO DE REFERENCIA →</button>
           </div>
           <article className="impact-mini" aria-label="Proyección de impacto humanitario">
             <div className="impact-mini-top"><p>PROYECCIÓN DE IMPACTO HUMANITARIO</p><button type="button" className="impact-open" onClick={()=>setExpanded(true)}>Ampliar ↗</button></div>
-            <div className="impact-month"><strong>MES {String(month).padStart(2,"0")}</strong><div className="impact-controls"><button type="button" disabled={month===0} onClick={()=>selectMonth(month-1)} aria-label="Mes anterior">←</button><button type="button" className="impact-play" onClick={()=>{if(playing)setPlaying(false);else{if(month===horizon)setMonth(0);setPlaying(true);}}}>{playing?"Ⅱ Pausar":"▶ Reproducir"}</button><button type="button" disabled={month===horizon} onClick={()=>selectMonth(month+1)} aria-label="Mes siguiente">→</button></div></div>
+            <div className="impact-month"><strong>{month===0?"Inicio":"Mes "+month}</strong><div className="impact-controls"><button type="button" disabled={month===0} onClick={()=>selectMonth(month-1)} aria-label="Mes anterior">←</button><button type="button" className="impact-play" onClick={()=>{if(playing)setPlaying(false);else{if(month===horizon)setMonth(0);setPlaying(true);}}}>{playing?"Ⅱ Pausar":"▶ Reproducir"}</button><button type="button" disabled={month===horizon} onClick={()=>selectMonth(month+1)} aria-label="Mes siguiente">→</button></div></div>
             <input type="range" min={0} max={horizon} value={month} onChange={e=>selectMonth(Number(e.target.value))} aria-label="Mes proyectado" />
-            <div className="impact-ticks"><span>Inicio</span><span>M10</span><span>M20</span><span>M30</span><span>M40</span><span>M46</span></div>
+            <div className="impact-ticks"><span>Inicio</span><span>Mes 10</span><span>Mes 20</span><span>Mes 30</span><span>Mes 40</span><span>Mes 46</span></div>
             <div className="impact-metrics"><div><small>Familias con vivienda (proyección)</small><strong>{fmt(families)}</strong></div><div><small>Vidas beneficiadas (estimadas)</small><strong>{fmt(families*5)}</strong></div><div><small>Residencias humanitarias</small><strong>{fmt(residences)}</strong></div></div>
             <svg viewBox="0 0 340 66" role="img" aria-label={fmt(homes)+" unidades proyectadas"}>{Array.from({length:102},(_,i)=><g key={i} transform={"translate("+(5+(i%34)*9.75)+","+(2+Math.floor(i/34)*21)+")"} fill={symbolColor(i)}><path d="M0 7 L4 1 L8 7 V18 H0Z"/><rect x="3" y="11" width="2" height="7" fill="white"/></g>)}</svg>
             <div className="impact-house-legend"><span><i style={{background:"#23865b"}}/>Viviendas familiares</span><span><i style={{background:"#d5a52c"}}/>Residencias humanitarias</span><span><i style={{background:"#cbd5e1"}}/>Pendientes</span></div>
             <div role="progressbar" aria-label="Impacto proyectado" aria-valuenow={Number(percent.toFixed(1))} aria-valuemin={0} aria-valuemax={100} className="impact-progress"><div style={{width:percent+"%"}}/></div>
             <div className="impact-progress-label"><span>Impacto acumulado proyectado</span><b>{percent.toFixed(1)}%</b></div>
-            <p className="impact-note">Cada símbolo: 10 unidades. Las 20 residencias no se contabilizan como familias. Para esta proyección ilustrativa se muestran al final (M46); su ubicación por etapa queda por definir. No son entregas realizadas.</p>
+            <p className="impact-note">Cada símbolo: 10 unidades. Las 20 residencias no se contabilizan como familias. Para esta proyección ilustrativa se muestran al final (Mes 46); su ubicación por etapa queda por definir. No son entregas realizadas.</p>
           </article>
         </div>
         <div className="impact-discover" id="traceability"><p>EXPLORAR LA PROPUESTA HUMANITARIA</p><div className="impact-links">{impactTabs.map((item,i)=><button type="button" key={item.label} onClick={()=>{setTab(i);setActiveStep(null);setExplorerOpen(true);}}><span>{String(i+1).padStart(2,"0")}</span><strong>{item.label}</strong><span aria-hidden="true">↗</span></button>)}</div></div>
       </div>
-      <DetailModal section="06 · IMPACTO SOCIAL / FACTIBILIDAD / TRAZABILIDAD" open={expanded} title="Proyección de impacto humanitario" onClose={()=>setExpanded(false)}>
+      <DetailModal section="07 · IMPACTO SOCIAL / FACTIBILIDAD / TRAZABILIDAD" open={expanded} title="Proyección de impacto humanitario" onClose={()=>setExpanded(false)}>
                     <div style={{maxWidth:1200,margin:"0 auto"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
                 <p className="section-index">PROYECCIÓN HUMANITARIA</p>
@@ -137,7 +137,7 @@ export function FeasibilitySection() {
               </div>
               <h3 style={{fontSize:"clamp(24px,3.5vw,48px)",fontWeight:800,lineHeight:1.1,margin:"16px 0 24px"}}>El futuro se construye mes a mes.</h3>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}>
-                <strong style={{fontSize:"clamp(30px,4vw,54px)",fontWeight:800}}>MES {String(month).padStart(2,"0")}</strong>
+                <strong style={{fontSize:"clamp(30px,4vw,54px)",fontWeight:800}}>{month===0?"Inicio":"Mes "+month}</strong>
                 <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
                   <button type="button" onClick={()=>selectMonth(month-1)} disabled={month===0} aria-label="Mes anterior" style={{border:"1px solid #cbd5e1",minWidth:44,minHeight:44,borderRadius:6}}>←</button>
                   <button type="button" onClick={()=>{if(playing)setPlaying(false);else{if(month===horizon)setMonth(0);setPlaying(true);}}} style={{background:"#0b2d4e",color:"#fff",padding:"10px 18px",minHeight:44,borderRadius:6,fontWeight:700}}>{playing?"Ⅱ Pausar":"▶ Reproducir"}</button>
@@ -145,7 +145,7 @@ export function FeasibilitySection() {
                 </div>
               </div>
               <input type="range" min={0} max={horizon} value={month} onChange={e=>selectMonth(Number(e.target.value))} aria-label="Mes de ejecución proyectado" style={{width:"100%",accentColor:"#23865b",height:44,marginTop:12}}/>
-              <div style={{display:"flex",justifyContent:"space-between",fontSize:12,color:"#52677a"}}>{["Inicio","M10","M20","M30","M40","M46"].map(v=><span key={v}>{v}</span>)}</div>
+              <div style={{display:"flex",justifyContent:"space-between",fontSize:12,color:"#52677a"}}>{["Inicio","Mes 10","Mes 20","Mes 30","Mes 40","Mes 46"].map(v=><span key={v}>{v}</span>)}</div>
               <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:16,margin:"28px 0"}}>
                 {[["Familias proyectadas",fmt(families),"De 1.000 familias"],["Personas estimadas",fmt(families*5),"De 5.000 personas"],["Residencias humanitarias",fmt(residences),"De 20 residencias"]].map(([label,value,note],i)=><div key={label}><p style={{fontSize:"clamp(12px,1.5vw,18px)",color:"#52677a"}}>{label}</p><strong style={{display:"block",fontSize:"clamp(30px,6vw,84px)",lineHeight:1.15,fontWeight:850,color:i===2?"#b58412":i===1?"#23865b":"#0b2d4e",fontVariantNumeric:"tabular-nums"}}>{value}</strong><small>{note}</small></div>)}
               </div>
@@ -164,7 +164,7 @@ export function FeasibilitySection() {
             </div>
 
       </DetailModal>
-      <DetailModal section="06 · IMPACTO SOCIAL · FACTIBILIDAD · TRAZABILIDAD" open={explorerOpen} title={selected.label} onClose={()=>{setExplorerOpen(false);setActiveStep(null);}} headerActions={<div className="impact-nav-head"><button type="button" disabled={tab===0} onClick={()=>goTo(tab-1)} aria-label="Módulo anterior">←</button><button type="button" disabled={tab===7} onClick={()=>goTo(tab+1)} aria-label="Módulo siguiente">→</button></div>} footer={<div className="impact-nav-footer"><button type="button" disabled={tab===0} onClick={()=>goTo(tab-1)}>← Anterior</button><div className="impact-nav-progress"><strong aria-live="polite">{tab+1} / 8</strong><div>{impactTabs.map((item,i)=><button type="button" key={item.label} aria-current={tab===i?"step":undefined} aria-label={"Ir a "+item.label} onClick={()=>goTo(i)}><span/></button>)}</div></div><button type="button" disabled={tab===7} onClick={()=>goTo(tab+1)}>Siguiente →</button></div>}>
+      <DetailModal section="07 · IMPACTO SOCIAL · FACTIBILIDAD · TRAZABILIDAD" open={explorerOpen} title={selected.label} onClose={()=>{setExplorerOpen(false);setActiveStep(null);}} headerActions={<div className="impact-nav-head"><button type="button" disabled={tab===0} onClick={()=>goTo(tab-1)} aria-label="Módulo anterior">←</button><button type="button" disabled={tab===7} onClick={()=>goTo(tab+1)} aria-label="Módulo siguiente">→</button></div>} footer={<div className="impact-nav-footer"><button type="button" disabled={tab===0} onClick={()=>goTo(tab-1)}>← Anterior</button><div className="impact-nav-progress"><strong aria-live="polite">{tab+1} / 8</strong><div>{impactTabs.map((item,i)=><button type="button" key={item.label} aria-current={tab===i?"step":undefined} aria-label={"Ir a "+item.label} onClick={()=>goTo(i)}><span/></button>)}</div></div><button type="button" disabled={tab===7} onClick={()=>goTo(tab+1)}>Siguiente →</button></div>}>
               <div  className="impact-explorer" style={{maxWidth: 1280, margin: "0 auto", padding: 0, color: "#0b2d4e", background: "#fff"}}>
         
         
