@@ -63,7 +63,9 @@ function ProjectIcon({name}:{name:string}) {
 export function RealitySection() {
   const [active, setActive] = useState<number | null>(null);
   const [masterIndex,setMasterIndex]=useState(0);
-  const masterView=masterViews[masterIndex];
+  const [remoteMaster,setRemoteMaster]=useState("");
+  useEffect(()=>{if(active!==1)return;const controller=new AbortController();const base="https://grigaesqbqibmzovabcw.supabase.co";const key="sb_publishable_jgQIs7SnWzvB81-x_TPRXw_TbetQd4e";fetch(base+"/rest/v1/media_assets?slot=eq.master-plan-general&published=eq.true&select=object_path",{headers:{apikey:key},signal:controller.signal,cache:"no-store"}).then(r=>r.ok?r.json():[]).then(rows=>{const path=rows[0]?.object_path;if(typeof path==="string"&&/^master-plan\/[a-f0-9-]+\.(jpg|png|webp)$/.test(path)){const url=base+"/storage/v1/object/public/costa-media/"+path;const img=new Image();img.onload=()=>{if(!controller.signal.aborted)setRemoteMaster(url)};img.src=url}else if(!controller.signal.aborted)setRemoteMaster("")}).catch(()=>{});return()=>controller.abort()},[active]);
+  const masterView=masterIndex===1&&remoteMaster?{...masterViews[1],src:remoteMaster,caption:"Lámina de implantación territorial suministrada por la promotora."}:masterViews[masterIndex];
   useEffect(()=>{if(active!==1)return;const next=masterViews.slice(masterIndex+1).find(v=>v.src);const timer=window.setTimeout(()=>warmProjectImage(next?.src),800);return ()=>window.clearTimeout(timer)},[active,masterIndex]);
   const item = active !== null && active >= 0 ? modules[active] : null;
   function select(index:number) { setMasterIndex(0); setActive(index); }
