@@ -20,8 +20,8 @@ export default function Home() {
       <RealitySection />
       <CommunitySection />
       <CoalitionSection />
-      <FeasibilitySection />
       <VenezuelaRenaceSection />
+      <FeasibilitySection />
       <InvitationSection />
       <Footer />
     </main>
