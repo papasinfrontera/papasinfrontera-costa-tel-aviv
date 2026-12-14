@@ -57,7 +57,7 @@ export const menuItems = [
   ["03", "PROYECTO", "reality"],
   ["04", "COMUNIDAD", "community"],
   ["05", "COALICIÓN", "coalition"],
-  ["06", "TRAZABILIDAD", "feasibility"],
-  ["07", "ARTICULACIÓN INSTITUCIONAL", "venezuela-renace"],
+  ["06", "ARTICULACIÓN INSTITUCIONAL", "venezuela-renace"],
+  ["07", "TRAZABILIDAD", "feasibility"],
   ["08", "INVITACIÓN", "invitation"],
 ] as const;
