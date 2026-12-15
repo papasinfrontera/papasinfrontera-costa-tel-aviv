@@ -140,7 +140,7 @@ export function InvitationSection() {
       </div>
 
       <DetailModal section="08 · INVITACIÓN" open={contactOpen} title={selected ? selected.title : "Apoyar esta visión"} onClose={() => {setMode(null);setContactOpen(false);}}>
-        {selected ? <div className="community-detail"><span className="detail-kicker">PARTICIPAR</span><h3>{selected.title}</h3><p>{selected.body}</p><div className="participation-detail-note">{selected.note}</div><button type="button" className="story-link story-link--dark" onClick={()=>setMode(null)}>← Volver a las opciones</button></div> : <div className="detail-stack">
+        {selected ? <div className="community-detail"><span className="detail-kicker">PARTICIPAR</span><h3>{selected.title}</h3><p>{selected.body}</p><div className="participation-detail-note">{selected.note}</div><button type="button" className="story-link story-link--dark" onClick={()=>setMode(null)}>← Volver a las opciones</button></div> : <div className="detail-stack invitation-modal-options">
           <article>
             <span className="detail-kicker">AHORA</span>
             <h3>Primero queremos conocer cómo deseas participar.</h3>
@@ -181,6 +181,7 @@ export function InvitationSection() {
           </article>
         </div>}
       </DetailModal>
+      <style>{` .detail-stack.invitation-modal-options{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}.invitation-modal-options>article,.invitation-modal-options>#participate-options{grid-column:1/-1;min-width:0;max-width:100%;height:auto;align-self:start}.invitation-modal-options>article h3{font-size:clamp(19px,2.1vw,26px);line-height:1.25;overflow-wrap:normal;word-break:normal}.invitation-modal-options>#participate-options .participation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;background:transparent;border:0}.invitation-modal-options .participation-grid .participation-card{min-width:0;min-height:180px;height:auto;padding:16px 16px 48px;justify-content:flex-start;gap:10px;border:1px solid #dbe4ec;border-radius:8px;background:#f4f7fa;overflow-wrap:normal;word-break:normal}.invitation-modal-options .participation-card>span{position:static;display:block}.invitation-modal-options .participation-card strong{display:block;font-size:clamp(17px,1.6vw,22px);line-height:1.2;letter-spacing:-.02em;overflow-wrap:normal;word-break:normal;white-space:normal}.invitation-modal-options .participation-card p{font-size:14px;line-height:1.5;margin:0;overflow-wrap:normal;word-break:normal;white-space:normal}.invitation-modal-options .participation-card i{right:14px;bottom:12px}.invitation-modal-options .participation-card:focus-visible{outline:2px solid #1659a7;outline-offset:2px}@media(max-width:1000px){.invitation-modal-options>#participate-options .participation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.invitation-modal-options>#participate-options .participation-grid{grid-template-columns:minmax(0,1fr)}.invitation-modal-options .participation-grid .participation-card{min-height:145px}} `}</style>
     </section>
   );
 }
