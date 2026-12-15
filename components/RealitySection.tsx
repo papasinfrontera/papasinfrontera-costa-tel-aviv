@@ -78,6 +78,7 @@ export function RealitySection() {
   useEffect(()=>{if(active!==1)return;const next=masterViews.slice(masterIndex+1).find(v=>v.src);const timer=window.setTimeout(()=>warmProjectImage(next?.src),800);return ()=>window.clearTimeout(timer)},[active,masterIndex]);
   const item = active !== null && active >= 0 ? modules[active] : null;
   function select(index:number) { setMasterIndex(0); setGalleryGroup("vialidad"); setActive(index); }
+  useEffect(()=>{const handler=(e:Event)=>{const d=(e as CustomEvent).detail;if(d?.target!=="project"||!explorerOrder.some(i=>i===d.index))return;setMasterIndex(d.index===1&&Number.isInteger(d.view)&&d.view>=0&&d.view<masterViews.length?d.view:0);setGalleryGroup("vialidad");setActive(d.index);};window.addEventListener("cta-footer-navigation",handler);return()=>window.removeEventListener("cta-footer-navigation",handler);},[]);
   const position = explorerOrder.findIndex(index=>index===(active??-1));
   const previous = () => select(explorerOrder[Math.max(0,position-1)]);
   const next = () => select(explorerOrder[Math.min(explorerOrder.length-1,position+1)]);

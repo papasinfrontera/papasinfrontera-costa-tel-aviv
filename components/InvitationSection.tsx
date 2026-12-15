@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { DetailModal } from "@/components/DetailModal";
 import { TechnologyLab } from "./TechnologyLab";
 
@@ -94,6 +94,7 @@ const modeContent: Record<Exclude<ParticipationMode, null>, { title: string; bod
 export function InvitationSection() {
   const [mode, setMode] = useState<ParticipationMode>(null);
   const [contactOpen, setContactOpen] = useState(false);
+  useEffect(()=>{const handler=(e:Event)=>{if((e as CustomEvent).detail?.target==="participation"){setMode(null);setContactOpen(true);}};window.addEventListener("cta-footer-navigation",handler);return()=>window.removeEventListener("cta-footer-navigation",handler);},[]);
 
   const selected = useMemo(() => (mode ? modeContent[mode] : null), [mode]);
 

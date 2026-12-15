@@ -97,6 +97,7 @@ export function FeasibilitySection() {
     return () => window.clearTimeout(timer);
   }, [playing, month]);
   const [tab, setTab] = useState(0);
+  useEffect(()=>{const handler=(e:Event)=>{const d=(e as CustomEvent).detail;if(d?.target!=="finance"||!Number.isInteger(d.index)||d.index<0||d.index>=impactTabs.length)return;setTab(d.index);setActiveStep(null);setExplorerOpen(true);};window.addEventListener("cta-footer-navigation",handler);return()=>window.removeEventListener("cta-footer-navigation",handler);},[]);
   const [modelStep,setModelStep]=useState(0);
   const selected = impactTabs[tab];
   const goTo = (index: number) => {setTab(Math.max(0, Math.min(impactTabs.length-1,index)));setActiveStep(null);};
