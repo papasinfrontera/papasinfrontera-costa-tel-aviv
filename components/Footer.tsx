@@ -9,10 +9,13 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-hero">
         <p className="section-index">CIERRE</p>
-        <h2>
-          <span>MUCHAS VOLUNTADES.</span>
-          <span>UN MISMO PROPÓSITO.</span>
-        </h2>
+        <div className="footer-closing-lockup">
+          <img className="footer-community-logo" src="/hero/costa-tel-aviv-community-logo.webp" alt="Costa Tel Aviv — Comunidad de Luz, Fe y Esperanza, La Guaira, Venezuela" width={1254} height={1254} loading="lazy" decoding="async" />
+          <h2>
+            <span>MUCHAS VOLUNTADES.</span>
+            <span>UN MISMO PROPÓSITO.</span>
+          </h2>
+        </div>
 
         <div className="footer-brand">
           <strong>COSTA TEL AVIV</strong>

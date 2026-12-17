@@ -9,6 +9,7 @@ const AUTOPLAY_MS = 7000;
 
 export function Hero() {
   const [active, setActive] = useState(0);
+  const [autoplay, setAutoplay] = useState(true);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [firstLoaded,setFirstLoaded]=useState(false);
   const [visualActive,setVisualActive]=useState(0);
@@ -25,10 +26,17 @@ export function Hero() {
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!firstLoaded || media.matches || drawerOpen) return;
+    const respectMotion = () => { if (media.matches) setAutoplay(false); };
+    respectMotion();
+    media.addEventListener("change", respectMotion);
+    return () => media.removeEventListener("change", respectMotion);
+  }, []);
+
+  useEffect(() => {
+    if (!firstLoaded || !autoplay || drawerOpen) return;
     const timer = window.setInterval(() => goTo(active + 1), AUTOPLAY_MS);
     return () => window.clearInterval(timer);
-  }, [active, goTo, drawerOpen, firstLoaded]);
+  }, [active, goTo, drawerOpen, firstLoaded, autoplay]);
 
   useEffect(()=>{if(!firstLoaded)return;const next=(active+1)%heroSlides.length;const timer=window.setTimeout(()=>setVisited(old=>old.includes(next)?old:[...old,next]),180);return ()=>window.clearTimeout(timer);},[firstLoaded,active]);
 
@@ -73,7 +81,7 @@ export function Hero() {
       <div className="hero-content">
         <p className="hero-eyebrow">{slide.eyebrow}</p>
 
-        <div className="hero-title-wrap" aria-live="polite">
+        <div className="hero-title-wrap" aria-live={autoplay ? "off" : "polite"}>
           {slide.title.map((line) => (
             <h1 className="hero-title" key={line}>
               {line}
@@ -107,6 +115,9 @@ export function Hero() {
           ))}
         </div>
         <span>{String(heroSlides.length).padStart(2, "0")}</span>
+        <button type="button" className="hero-autoplay-toggle" aria-label={autoplay ? "Pausar carrusel automático" : "Activar carrusel automático"} title={autoplay ? "Pausar carrusel" : "Activar carrusel"} onClick={() => setAutoplay(value => !value)}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">{autoplay ? <><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></> : <path d="M8 5v14l12-7z"/>}</svg>
+        </button>
       </div>
 
       <DetailModal section="01 · VISIÓN"
