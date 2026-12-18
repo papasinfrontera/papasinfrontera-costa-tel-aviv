@@ -3,7 +3,7 @@ export type HeroSlide = {
   title: string[];
   body?: string[];
   cta: string;
-  tone: "vision" | "purpose" | "philosophy" | "coalition";
+  tone: "vision" | "purpose" | "philosophy" | "coalition" | "model" | "lab";
   image: string;
   position: string;
 };
@@ -49,6 +49,8 @@ export const heroSlides: HeroSlide[] = [
     image: "/hero/hero-04-voluntades.webp",
     position: "50% 50%",
   },
+  { eyebrow: "05 / MODELO OPERATIVO", title: ["MODELO OPERATIVO HUMANITARIO"], cta: "Explorar el Lab", tone: "model", image: "/hero/hero-05-modelo.webp", position: "center" },
+  { eyebrow: "06 / INNOVACIÓN", title: ["HUMANITARIAN TECHNOLOGY LAB"], cta: "Explorar capacidades", tone: "lab", image: "/hero/hero-06-lab.webp", position: "center" },
 ];
 
 export const menuItems = [
