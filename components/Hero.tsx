@@ -16,7 +16,8 @@ const labModules = [
   { title: "Humanitarian AI", description: "Consultas autorizadas, análisis y alertas con supervisión humana." },
   { title: "Proof of Impact", description: "Medición del impacto social. Alcance previsto: 1.000 viviendas familiares y 5.000 personas estimadas; no son entregas realizadas." },
 ];
-const labAsset = (i: number) => "/hero/lab-explorer-0"+(i+1)+".webp";
+const explorerModules = [...labModules, { title: "Coalición Humanitaria — Ecosistema 360°" }];
+const labAsset = (i: number) => i === labModules.length ? "/hero/lab-explorer-coalition.webp" : "/hero/lab-explorer-0"+(i+1)+".webp";
 
 
 export function Hero() {
@@ -124,12 +125,12 @@ export function Hero() {
           <img src={slide.image} alt={active===4 ? "Modelo operativo humanitario: Coalición, recursos, Lab, ejecución, acceso familiar e impacto." : "Humanitarian Technology Lab: seis capacidades integradas y visión global."} decoding="async" />
           {active===4 ? <button type="button" className="hero-graphic-link hero-graphic-lab-link" onClick={()=>selectScene(5)} aria-label="Explorar el Lab: ir a lámina 6" title="Explorar el Lab"/> :
           <>
-            <button type="button" className="hero-graphic-link hero-graphic-coalition-link" onClick={()=>{selectScene(3);setDrawerOpen(true)}} aria-label="Coalición Humanitaria" title="Coalición Humanitaria"/>
+            <button type="button" className="hero-graphic-link hero-graphic-coalition-link" onClick={()=>openLab(labModules.length)} aria-label="Coalición Humanitaria" title="Coalición Humanitaria"/>
             {labModules.map((m,i)=><button type="button" key={m.title} className="hero-graphic-link hero-graphic-module" style={{left:[16.7,26.9,37,46.4,55.4,65][i]+"%",width:[9.5,9.3,8.7,8.7,8.9,9.1][i]+"%"}} onClick={()=>openLab(i)} aria-label={"Explorar "+m.title} title={"Explorar "+m.title}/>)}
           </>}
         </div>
         <div className="hero-graphic-mobile-links">
-          {active===4 ? <button onClick={()=>selectScene(5)}>Explorar el Lab →</button> : labModules.map((m,i)=><button key={m.title} onClick={()=>openLab(i)}>{m.title} →</button>)}
+          {active===4 ? <button onClick={()=>selectScene(5)}>Explorar el Lab →</button> : <><button onClick={()=>openLab(labModules.length)}>Coalición Humanitaria →</button>{labModules.map((m,i)=><button key={m.title} onClick={()=>openLab(i)}>{m.title} →</button>)}</>}
         </div>
       </div>}
 
@@ -160,14 +161,14 @@ export function Hero() {
           onClose={()=>setLabIndex(null)} resetKey={labIndex}
           bodyClassName="hero-lab-modal-body"
           footer={labIndex >= 0 ? <div className="hero-explorer-nav">
-            <button onClick={()=>setLabIndex((labIndex+5)%6)} aria-label="Módulo anterior">‹ Anterior</button>
-            <button onClick={()=>setLabIndex(-1)}>Índice · {labIndex+1}/6</button>
-            <button onClick={()=>setLabIndex((labIndex+1)%6)} aria-label="Módulo siguiente">Siguiente ›</button>
+            <button onClick={()=>setLabIndex((labIndex+explorerModules.length-1)%explorerModules.length)} aria-label="Módulo anterior">‹ Anterior</button>
+            <button onClick={()=>setLabIndex(-1)}>Índice · {labIndex+1}/{explorerModules.length}</button>
+            <button onClick={()=>setLabIndex((labIndex+1)%explorerModules.length)} aria-label="Módulo siguiente">Siguiente ›</button>
           </div> : undefined}
         >
-          {labIndex === -1 ? <div className="hero-explorer-index">{labModules.map((m,i)=><button key={m.title} onClick={()=>setLabIndex(i)}>{String(i+1).padStart(2,"0")} · {m.title}</button>)}</div> :
+          {labIndex === -1 ? <div className="hero-explorer-index">{explorerModules.map((m,i)=><button key={m.title} onClick={()=>setLabIndex(i)}>{String(i+1).padStart(2,"0")} · {m.title}</button>)}</div> :
             <div className="hero-lab-art">
-              <img key={labIndex} src={labAsset(labIndex)} alt={"Maqueta conceptual de "+labModules[labIndex].title} decoding="async"/>
+              <img key={labIndex} src={labAsset(labIndex)} alt={"Maqueta conceptual de "+explorerModules[labIndex].title} decoding="async"/>
               <p className="hero-lab-disclaimer">Propuesta conceptual de Humanitarian Lab, de carácter ilustrativo, sin resultados ni operaciones reales. Su desarrollo requiere evaluación, aprobación y coordinación con la Coalición Humanitaria.</p>
             </div>}
         </MasterModal>, document.body)}
