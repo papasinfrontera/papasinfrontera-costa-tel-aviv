@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { mediaPreview, mediaSrcSet } from "@/data/media";
 import { heroSlides } from "@/data/site";
 import { DetailModal } from "@/components/DetailModal";
+import { MasterModal } from "@/components/MasterModal";
+import { createPortal } from "react-dom";
 
 const AUTOPLAY_MS = 4000;
 const labModules = [
@@ -152,23 +154,23 @@ export function Hero() {
         </button>
       </div>
 
-      <DetailModal section="HUMANITARIAN TECHNOLOGY LAB"
-        open={labIndex !== null}
-        title={labIndex === -1 ? "Explorar las seis capacidades" : labModules[labIndex ?? 0].title}
-        onClose={()=>setLabIndex(null)}
-        footer={labIndex !== null && labIndex >= 0 ? <div className="hero-explorer-nav">
-          <button onClick={()=>setLabIndex((labIndex+5)%6)} aria-label="Módulo anterior">‹ Anterior</button>
-          <button onClick={()=>setLabIndex(-1)}>Índice · {labIndex+1}/6</button>
-          <button onClick={()=>setLabIndex((labIndex+1)%6)} aria-label="Módulo siguiente">Siguiente ›</button>
-        </div> : undefined}
-      >
-        {labIndex === -1 ? <div className="hero-explorer-index">{labModules.map((m,i)=><button key={m.title} onClick={()=>setLabIndex(i)}>{String(i+1).padStart(2,"0")} · {m.title}</button>)}</div> :
-          labIndex !== null && <div className="hero-explorer-content">
-            <p>{labModules[labIndex].description}</p>
-            <p className="hero-explorer-note">Propuesta conceptual · Imagen demostrativa. Las funciones y cifras ilustradas no son resultados reales ni operaciones activas.{labIndex===5 ? " El alcance previsto es de 1.000 viviendas y 5.000 personas, no 5.000 familias; capacitación y porcentajes pendientes de validación." : ""}</p>
-            <img src={labAsset(labIndex)} alt={"Maqueta conceptual de "+labModules[labIndex].title} loading="lazy" decoding="async"/>
-          </div>}
-      </DetailModal>
+      {labIndex !== null && typeof document !== "undefined" && createPortal(
+        <MasterModal id="hero-lab-explorer" open={true} labelledBy="hero-lab-label"
+          headerLabel={<span id="hero-lab-label">COSTA TEL AVIV / HUMANITARIAN TECHNOLOGY LAB</span>}
+          onClose={()=>setLabIndex(null)} resetKey={labIndex}
+          bodyClassName="hero-lab-modal-body"
+          footer={labIndex >= 0 ? <div className="hero-explorer-nav">
+            <button onClick={()=>setLabIndex((labIndex+5)%6)} aria-label="Módulo anterior">‹ Anterior</button>
+            <button onClick={()=>setLabIndex(-1)}>Índice · {labIndex+1}/6</button>
+            <button onClick={()=>setLabIndex((labIndex+1)%6)} aria-label="Módulo siguiente">Siguiente ›</button>
+          </div> : undefined}
+        >
+          {labIndex === -1 ? <div className="hero-explorer-index">{labModules.map((m,i)=><button key={m.title} onClick={()=>setLabIndex(i)}>{String(i+1).padStart(2,"0")} · {m.title}</button>)}</div> :
+            <div className="hero-lab-art">
+              <img key={labIndex} src={labAsset(labIndex)} alt={"Maqueta conceptual de "+labModules[labIndex].title} decoding="async"/>
+              <p className="hero-lab-disclaimer">Propuesta conceptual de Humanitarian Lab, de carácter ilustrativo, sin resultados ni operaciones reales. Su desarrollo requiere evaluación, aprobación y coordinación con la Coalición Humanitaria.</p>
+            </div>}
+        </MasterModal>, document.body)}
       <DetailModal section="01 · VISIÓN"
         open={drawerOpen}
         title={active === 1 ? "Nuestra razón de ser" : active === 3 ? "Coalición Humanitaria" : "Propósito"}

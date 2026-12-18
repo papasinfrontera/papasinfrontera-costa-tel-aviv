@@ -3086,3 +3086,12 @@ dialog.smart-menu::backdrop { background:transparent; }
 .hero-explorer-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:760px){.hero-graphic-stage{padding:76px 8px 78px;gap:12px}.hero-graphic-frame{width:100%}.hero-graphic-mobile-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,520px);gap:6px;padding:0 8px}.hero-graphic-mobile-links button{color:#fff;background:#17486b;border:1px solid #83a5bf;border-radius:8px;min-height:44px;padding:7px;font-size:12px;font-weight:700}.hero--model .hero-graphic-mobile-links{grid-template-columns:1fr}.hero-progress{left:50%;right:auto;transform:translateX(-50%);gap:3px;padding:4px 5px;bottom:12px}.hero-progress-line{gap:1px}.hero-progress-line button,.hero-progress-line button.is-active{width:30px;height:34px;font-size:10px}.hero-nav-arrow{width:32px;height:36px}.hero-scene-count{display:none}.hero-progress .hero-autoplay-toggle{width:34px;height:36px;flex-basis:34px}.hero-explorer-nav button{padding:8px;font-size:12px}}
 @media(max-height:560px) and (orientation:landscape){.hero-graphic-stage{min-height:560px}.hero-graphic-frame{width:min(100%,690px)}}
+
+/* V1.19.1 — Explorer only: full approved artwork, no duplicated titles */
+#hero-lab-explorer{width:min(1360px,calc(100% - 48px));height:90dvh;max-height:90dvh}
+#hero-lab-explorer .hero-lab-modal-body{padding:8px 16px;display:flex;flex-direction:column;min-height:0}
+#hero-lab-explorer .hero-lab-art{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px}
+#hero-lab-explorer .hero-lab-art img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center}
+#hero-lab-explorer .hero-lab-disclaimer{margin:0;padding:4px 8px;font-size:12px;line-height:1.4;font-style:italic;color:#435466;text-align:center}
+#hero-lab-explorer .hero-explorer-nav{flex:0 0 auto}
+@media(max-width:767px){#hero-lab-explorer{width:100%;height:100dvh;max-height:none}#hero-lab-explorer .hero-lab-modal-body{padding:6px}#hero-lab-explorer .hero-lab-disclaimer{font-size:11px}}
