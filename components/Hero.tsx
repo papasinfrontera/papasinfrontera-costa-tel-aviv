@@ -40,6 +40,17 @@ export function Hero() {
 
   const selectScene = useCallback((index:number) => { setAutoplay(false); goTo(index); }, [goTo]);
   const openLab = (index:number) => { setAutoplay(false); setLabIndex(index); };
+  // Block 09 uses this same Explorer; no duplicate modal or artwork.
+  useEffect(() => {
+    const handleLabRequest = (event: Event) => {
+      const index = (event as CustomEvent<number>).detail;
+      if (!Number.isInteger(index) || index < 0 || index >= explorerModules.length) return;
+      setAutoplay(false);
+      setLabIndex(index);
+    };
+    window.addEventListener("cta-lab-explorer", handleLabRequest);
+    return () => window.removeEventListener("cta-lab-explorer", handleLabRequest);
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
