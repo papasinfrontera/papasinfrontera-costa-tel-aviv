@@ -1,6 +1,4 @@
 
-:global(#volunteer-dialog){width:min(1140px,calc(100% - 40px));max-height:94dvh;border-radius:15px}
-:global(#volunteer-dialog)>header{padding:6px 24px}
 .body{padding:12px 24px!important;overflow-y:auto;min-height:0}
 .shell{color:#082b4c;display:flex;flex-direction:column;gap:13px;min-width:0}
 .brand{display:flex;align-items:center;gap:22px;padding:0 0 10px;border-bottom:1px solid #e2e9ef}
@@ -56,13 +54,7 @@
 .whatsapp svg{width:23px;height:23px;flex:none}
 .footer button:disabled{opacity:.45;cursor:default}
 .count{font-size:13px;color:#526a80;white-space:nowrap}
-:global(#volunteer-dialog) button:focus-visible,:global(#volunteer-dialog) input:focus-visible,:global(#volunteer-dialog) textarea:focus-visible{outline:2px solid #b48b32;outline-offset:2px}
-:global(.volunteer-inline-cta){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 15px;margin:8px 6px 8px 0;border:1px solid #16598d;border-radius:6px;background:#16598d;color:#fff;font:inherit;font-size:12px;font-weight:750;line-height:1.3;cursor:pointer;text-align:center}
-:global(.volunteer-inline-cta:hover){background:#082b4c}
-:global(.volunteer-inline-cta:focus-visible){outline:3px solid #d5af55;outline-offset:2px}
 @media(max-width:760px){
-:global(#volunteer-dialog){width:100%;height:100dvh;max-height:100dvh;border-radius:0}
-:global(#volunteer-dialog)>header{padding:4px 12px}
 .body{padding:10px 12px!important}
 .shell{gap:10px}
 .brand{gap:9px;padding-bottom:8px;align-items:center}
