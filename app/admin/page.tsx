@@ -1,13 +1,13 @@
-import {adminIdentity,rpc} from "@/lib/smart-access";
+import {ADMIN,adminIdentity,rpc} from "@/lib/smart-access";
 import styles from "./admin.module.css";
 export const dynamic="force-dynamic";
 export const metadata={title:"Control Center | Costa Tel Aviv",robots:{index:false,follow:false}};
 type Report={registered:number;sessions:number;today_utc:number;organizations:number;active_seconds:number;blocks:{block_id:string;visits:number;seconds:number}[];visitors:{id:string;full_name:string;email:string;organization:string|null;created_at:string}[];publications:{version:string;commit_sha:string;status:string;published_at:string|null;description:string}[]};
 const blocks=[["vision","Visión"],["purpose","Propósito"],["technology-lab","Tecnología e IA"],["reality","Proyecto y experiencia"],["community","Comunidad"],["coalition","Coalición Humanitaria"],["venezuela-renace","Articulación institucional"],["feasibility","Impacto y factibilidad"],["invitation","Invitación"],["closing","Cierre"]];
 const duration=(n:number)=>Math.floor(n/60)+"m "+Math.floor(n%60)+"s";
-export default async function Admin(){
+export default async function Admin({searchParams}:{searchParams:Promise<{error?:string}>}){
  let user=null;try{user=await adminIdentity()}catch{}
- if(!user)return <main className={styles.login}><img src="/hero/costa-tel-aviv-community-logo.webp" alt="Costa Tel Aviv"/><h1>Super Admin</h1><p>Acceso exclusivo a la cuenta autorizada.</p><a className={styles.button} href="/api/admin/login">Continuar con Google</a></main>;
+ if(!user){const {error}=await searchParams;return <main className={styles.login}><img src="/hero/costa-tel-aviv-community-logo.webp" alt="Costa Tel Aviv"/><h1>Super Admin</h1><p>Acceso exclusivo a la cuenta autorizada.</p><form className={styles.loginForm} action="/api/admin/login" method="post"><label htmlFor="admin-email">Correo electrónico</label><input id="admin-email" name="email" type="email" autoComplete="username" defaultValue={ADMIN} required maxLength={254}/><label htmlFor="admin-password">Contraseña</label><input id="admin-password" name="password" type="password" autoComplete="current-password" required maxLength={512}/>{error==="1"&&<p className={styles.loginError} role="alert">No se pudo iniciar sesión. Verifica tus credenciales e inténtalo de nuevo.</p>}<button className={styles.button} type="submit">Acceder al panel</button></form></main>}
  let r:Report;try{r=await rpc<Report>("cta_admin_report",{p_admin:user.id})}catch{return <main className={styles.login}><h1>Control Center</h1><p>Acceso restringido o servicio no disponible.</p></main>}
  const max=Math.max(1,...r.blocks.map(b=>b.seconds));
  return <main className={styles.shell}><header className={styles.header}><img src="/hero/costa-tel-aviv-community-logo.webp" alt="Costa Tel Aviv"/><div><h1>Control Center</h1><p>Visitor Intelligence · Super Admin</p></div><form action="/api/admin/logout" method="post"><button className={styles.button}>Salir</button></form></header>

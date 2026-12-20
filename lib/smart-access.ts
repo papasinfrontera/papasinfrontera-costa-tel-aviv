@@ -1,7 +1,7 @@
 import "server-only";
 import {cookies} from "next/headers";
 import {createHash,randomBytes} from "node:crypto";
-import { ADMIN_EMAIL, authorizedGoogleAdmin, serviceHeaders } from "./smart-access-policy";
+import { ADMIN_EMAIL, authorizedNativeAdmin, serviceHeaders } from "./smart-access-policy";
 export const VERSION="V1.23.0";
 export const NOTICE="institutional-2026-12-v1";
 export const COOKIE="cta_access";
@@ -28,5 +28,7 @@ export async function adminIdentity(){
  const r=await fetch(url+"/auth/v1/user",{headers:{apikey:key,Authorization:"Bearer "+access},cache:"no-store",signal:AbortSignal.timeout(8000)});
  if(!r.ok)return null;
  const u=await r.json();
- return authorizedGoogleAdmin(u);
+ const identity=authorizedNativeAdmin(u);
+ if(!identity || await rpc<boolean>("cta_admin_bootstrap",{p_admin:identity.id})!==true)return null;
+ return identity;
 }
