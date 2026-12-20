@@ -21,7 +21,7 @@ export function CoalitionSection() {
     <section id="coalition" className="coalition-section">
       <div className="coalition-wrap">
         <div className="coalition-copy">
-          <p className="section-index section-index--gold">05 / COALICIÓN HUMANITARIA</p>
+          <p className="section-index section-index--gold">06 / COALICIÓN HUMANITARIA</p>
 
           <h2 className="coalition-title">
             <span>EL GRAN</span>
@@ -68,7 +68,7 @@ export function CoalitionSection() {
         </div>
       </div>
 
-      <DetailModal section="05 · COALICIÓN HUMANITARIA" open={open} title="Una coalición abierta de capacidades" onClose={() => setOpen(false)}>
+      <DetailModal section="06 · COALICIÓN HUMANITARIA" open={open} title="Una coalición abierta de capacidades" onClose={() => setOpen(false)}>
         <div className="detail-stack">
           <article>
             <span className="detail-kicker">FILOSOFÍA</span>
