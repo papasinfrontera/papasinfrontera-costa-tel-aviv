@@ -33,7 +33,7 @@ export function FeasibilitySection() {
       <div className="impact-compact">
         <div className="impact-main">
           <div className="impact-copy">
-            <p className="section-index section-index--dark">07 / IMPACTO SOCIAL · FACTIBILIDAD · TRAZABILIDAD</p>
+            <p className="section-index section-index--dark">08 / IMPACTO SOCIAL · FACTIBILIDAD · TRAZABILIDAD</p>
             <h2 className="impact-title"><span>1.000 VIVIENDAS FAMILIARES.</span><span>5.000 VIDAS.</span><span>20 RESIDENCIAS PARA ACTIVISTAS HUMANITARIOS.</span></h2>
             <p className="impact-lead impact-residence-copy">Una propuesta humanitaria con 1.000 viviendas familiares para La Guaira y 20 residencias para activistas humanitarios destinadas a capacitación, cooperación internacional y apoyo operativo.</p><p className="impact-reference-label">ESCENARIO DE REFERENCIA</p><p className="impact-lead">Una propuesta respaldada por estudios técnicos, planificación constructiva y análisis financiero, abierta a la evaluación y adaptación conjunta con las instituciones participantes.</p>
             <div className="impact-principles"><span>FACTIBLE.</span><span>ADAPTABLE.</span><span>TRANSPARENTE.</span></div>
@@ -54,7 +54,7 @@ export function FeasibilitySection() {
         </div>
         <div className="impact-discover" id="traceability"><p>EXPLORAR LA PROPUESTA HUMANITARIA</p><div className="impact-links">{hfiTabs.map((item,i)=><button type="button" key={item} onClick={()=>{setTab(i);setExplorerOpen(true);}}><span>{String(i+1).padStart(2,"0")}</span><strong>{item}</strong><span aria-hidden="true">↗</span></button>)}</div></div>
       </div>
-      <DetailModal section="07 · IMPACTO SOCIAL / FACTIBILIDAD / TRAZABILIDAD" open={expanded} title="Proyección de impacto humanitario" onClose={()=>setExpanded(false)}>
+      <DetailModal section="08 · IMPACTO SOCIAL / FACTIBILIDAD / TRAZABILIDAD" open={expanded} title="Proyección de impacto humanitario" onClose={()=>setExpanded(false)}>
                     <div style={{maxWidth:1200,margin:"0 auto"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
                 <p className="section-index">PROYECCIÓN HUMANITARIA</p>
