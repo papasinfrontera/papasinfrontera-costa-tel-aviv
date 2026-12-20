@@ -4,6 +4,7 @@ import { CommunitySection } from "@/components/CommunitySection";
 import { FeasibilitySection } from "@/components/FeasibilitySection";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { TechnologyLab } from "@/components/TechnologyLab";
 import { Hero } from "@/components/Hero";
 import { InvitationSection } from "@/components/InvitationSection";
 import { PurposeSection } from "@/components/PurposeSection";
@@ -17,6 +18,7 @@ export default function Home() {
       <Header />
       <Hero />
       <PurposeSection />
+      <TechnologyLab />
       <RealitySection />
       <CommunitySection />
       <CoalitionSection />
