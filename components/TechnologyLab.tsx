@@ -15,7 +15,7 @@ const paths:Record<string,string>={
 };
 function Icon({kind}:{kind:string}){return <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[kind]||paths.spark}/></svg>}
 type Turn={q:string;a:string;k:number};
-export function TechnologyLab({onParticipate}:{onParticipate:()=>void}){
+export function TechnologyLab(){
  const [active,setActive]=useState<number|null>(null);
  const [turns,setTurns]=useState<Turn[]>([]);
  const [visible,setVisible]=useState(0);
@@ -35,7 +35,7 @@ export function TechnologyLab({onParticipate}:{onParticipate:()=>void}){
  async function copy(){if(!latest||!done)return;try{await navigator.clipboard.writeText(latest.a);setCopied(true);}catch{setCopied(false);}}
  return <section className={s.lab} id="technology-lab" aria-labelledby="lab-title">
   <div className={s.wrap}>
-   <header className={s.intro}><p className={s.eyebrow}>{c.eyebrow}</p><h3 id="lab-title" className={s.headline}>{c.title} <span>{c.titleAccent}</span></h3><p className={s.lead}>{c.subtitle}</p></header>
+   <header className={s.intro}><p className={s.eyebrow}>03 / TECNOLOGÍA E INTELIGENCIA ARTIFICIAL</p><p className={s.eyebrow}>{c.eyebrow}</p><h3 id="lab-title" className={s.headline}>{c.title} <span>{c.titleAccent}</span></h3><p className={s.lead}>{c.subtitle}</p></header>
    <div className={s.workspace}>
     <nav className={s.navigation} aria-label="Capacidades del Technology Lab">
      <p className={s.eyebrow}>{c.navigation}</p>
@@ -60,7 +60,7 @@ export function TechnologyLab({onParticipate}:{onParticipate:()=>void}){
      <footer className={s.chatFooter}>{current&&<div className={s.actions}><button type="button" disabled={!done} onClick={copy}>{copied?"Copiado":"Copiar"}</button><button type="button" disabled={!done} onClick={()=>{setVisible(0);setRevision(r=>r+1);}}>Repetir</button></div>}<small>{c.guided}</small><span role="status" className={s.srOnly}>{done?"Respuesta completa":"Escribiendo respuesta"}</span></footer>
     </div>
    </div>
-   <footer className={s.closing}><div className={s.global}><Icon kind="globe"/><div><p className={s.eyebrow}>GLOBAL REPLICATION</p><h4>{c.global}</h4><p>{c.globalBody}</p></div><button type="button" onClick={onParticipate}>CONSTRUYAMOS EL FUTURO DIGITAL →</button></div><p className={s.values}>{c.principles}</p><p className={s.note}>{c.note}</p></footer>
+   <footer className={s.closing}><div className={s.global}><Icon kind="globe"/><div><p className={s.eyebrow}>GLOBAL REPLICATION</p><h4>{c.global}</h4><p>{c.globalBody}</p></div><button type="button" onClick={()=>window.dispatchEvent(new CustomEvent("cta-footer-navigation",{detail:{target:"participation",index:0,view:0}}))}>CONSTRUYAMOS EL FUTURO DIGITAL →</button></div><p className={s.values}>{c.principles}</p><p className={s.note}>{c.note}</p></footer>
   </div>
  </section>
 }
