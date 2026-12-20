@@ -5,6 +5,7 @@ import { FeasibilitySection } from "@/components/FeasibilitySection";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { TechnologyLab } from "@/components/TechnologyLab";
+import { VolunteerForm } from "@/components/VolunteerForm";
 import { Hero } from "@/components/Hero";
 import { InvitationSection } from "@/components/InvitationSection";
 import { PurposeSection } from "@/components/PurposeSection";
@@ -26,6 +27,7 @@ export default function Home() {
       <FeasibilitySection />
       <InvitationSection />
       <Footer />
+      <VolunteerForm />
     </main>
     </IdentityProvider>
   );
