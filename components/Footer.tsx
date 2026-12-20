@@ -24,7 +24,7 @@ export function Footer() {
           <small>La Guaira · Venezuela</small>
         </div>
 
-        <a href="#invitation" className="footer-primary-cta" onClick={e=>{e.preventDefault();open("participation",0);}}>
+        <a href="#invitation" className="footer-primary-cta" data-volunteer-cta="footer" aria-haspopup="dialog" aria-controls="volunteer-dialog">
           CONSTRUYAMOS ESTA VISIÓN JUNTOS →
         </a>
       </div>
@@ -53,7 +53,7 @@ export function Footer() {
           <p>Gran articulador de voluntades.</p>
           <IdentityLink variant="footer" />
           <button type="button" aria-haspopup="dialog" onClick={()=>open("finance",6)}>Transparencia y trazabilidad</button>
-          <button className="footer-emphasis" type="button" aria-haspopup="dialog" onClick={()=>open("participation",0)}>QUIERO SER PARTE →</button>
+          <button className="footer-emphasis" type="button" aria-haspopup="dialog" data-volunteer-cta="footer-join" aria-controls="volunteer-dialog">QUIERO SER PARTE →</button>
         </div>
       </div>
 
