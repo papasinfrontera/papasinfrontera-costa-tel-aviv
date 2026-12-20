@@ -87,7 +87,7 @@ export function RealitySection() {
     <section id="reality" className="reality-section pe-section">
       <div className="reality-grid pe-grid">
         <div className="reality-copy pe-copy">
-          <p className="section-index section-index--dark">03 / PROYECTO Y EXPERIENCIA</p>
+          <p className="section-index section-index--dark">04 / PROYECTO Y EXPERIENCIA</p>
           <h2 className="reality-title pe-title">
             <span>BASES SÓLIDAS.</span>
             <span>UNA GRAN VISIÓN.</span>
@@ -111,7 +111,7 @@ export function RealitySection() {
       <div className="reality-landscape" aria-hidden="true">
         <div className="reality-sun"/><div className="reality-ridge reality-ridge--back"/><div className="reality-ridge reality-ridge--front"/><div className="reality-water"/>
       </div>
-      <DetailModal section="03 · PROYECTO Y EXPERIENCIA" open={active!==null} title={item?.label ?? "El proyecto: una plataforma real"} onClose={()=>setActive(null)} headerActions={navButtons(true)} footer={navButtons(false)}>
+      <DetailModal section="04 · PROYECTO Y EXPERIENCIA" open={active!==null} title={item?.label ?? "El proyecto: una plataforma real"} onClose={()=>setActive(null)} headerActions={navButtons(true)} footer={navButtons(false)}>
         <div className="pe-modal">
           <nav className="pe-tabs" aria-label="Módulos del proyecto">
             <button type="button" aria-pressed={active===-1} onClick={()=>select(-1)}>Promotores y trayectoria</button>
