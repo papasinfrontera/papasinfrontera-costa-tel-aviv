@@ -10,7 +10,11 @@ const paragraphs = [
   "Las referencias a Coalición Humanitaria, Venezuela Renace y demás organizaciones e instituciones son meramente enunciativas y referenciales, incorporadas para facilitar la comprensión de un posible modelo de cooperación, respetando plenamente su autonomía, identidad y capacidad de decisión.",
   "Los escenarios presentados están abiertos a evaluación, adaptación y validación conjunta, en caso de existir interés y voluntad de avanzar."
 ];
-export function InstitutionalNoticeProvider({children}:{children:ReactNode}){const pathname=usePathname();return pathname.startsWith("/admin")?<>{children}</>:<VisitorNotice>{children}</>}
+export function InstitutionalNoticeProvider({children}:{children:ReactNode}){
+ const pathname=usePathname();
+ if(pathname==="/admin"||pathname.startsWith("/admin/"))return <>{children}</>;
+ return <VisitorNotice>{children}</VisitorNotice>;
+}
 function VisitorNotice({children}:{children:ReactNode}){
  const [status,setStatus]=useState<"loading"|"required"|"accepted">("loading");
  const [review,setReview]=useState(false),[full,setFull]=useState(false);
