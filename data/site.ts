@@ -56,10 +56,12 @@ export const heroSlides: HeroSlide[] = [
 export const menuItems = [
   ["01", "VISIÓN", "vision"],
   ["02", "PROPÓSITO", "purpose"],
-  ["03", "PROYECTO", "reality"],
-  ["04", "COMUNIDAD", "community"],
-  ["05", "COALICIÓN", "coalition"],
-  ["06", "ARTICULACIÓN INSTITUCIONAL", "venezuela-renace"],
-  ["07", "TRAZABILIDAD", "feasibility"],
-  ["08", "INVITACIÓN", "invitation"],
+  ["03", "TECNOLOGÍA E INTELIGENCIA ARTIFICIAL", "technology-lab"],
+  ["04", "PROYECTO", "reality"],
+  ["05", "COMUNIDAD", "community"],
+  ["06", "COALICIÓN", "coalition"],
+  ["07", "ARTICULACIÓN INSTITUCIONAL", "venezuela-renace"],
+  ["08", "TRAZABILIDAD", "feasibility"],
+  ["09", "INVITACIÓN", "invitation"],
+  ["10", "CIERRE", "closing"],
 ] as const;
