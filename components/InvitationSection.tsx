@@ -114,12 +114,13 @@ export function InvitationSection() {
         </p>
 
         <div id="participate" className="invitation-actions">
-          <button type="button" onClick={() => setContactOpen(true)} className="invitation-primary">
+          <button type="button" data-volunteer-cta="invite" aria-haspopup="dialog" aria-controls="volunteer-dialog" className="invitation-primary">
             CONSTRUYAMOS ESTA VISIÓN JUNTOS <span aria-hidden="true">→</span>
           </button>
-          <button className="invitation-secondary" onClick={() => setContactOpen(true)}>
+          <button type="button" className="invitation-secondary" data-volunteer-cta="support" aria-haspopup="dialog" aria-controls="volunteer-dialog">
             APOYAR ESTA VISIÓN <span aria-hidden="true">+</span>
           </button>
+          <button type="button" className="invitation-secondary" onClick={()=>setContactOpen(true)} aria-haspopup="dialog">CONOCER MODALIDADES Y CONDICIONES <span aria-hidden="true">+</span></button>
         </div>
       </div>
 
