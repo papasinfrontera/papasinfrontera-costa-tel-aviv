@@ -59,7 +59,7 @@ export function CommunitySection() {
         <div className="community-stage-overlay" />
 
         <div className="community-intro">
-          <p className="section-index">04 / COMUNIDAD</p>
+          <p className="section-index">05 / COMUNIDAD</p>
           <h2>
             <span>UNA COMUNIDAD</span>
             <span>CON UN CORAZÓN.</span>
@@ -145,7 +145,7 @@ export function CommunitySection() {
       </nav>
 
       {selected && (
-        <DetailModal section="04 · COMUNIDAD" open title={selected.title} onClose={() => setFocus(null)}>
+        <DetailModal section="05 · COMUNIDAD" open title={selected.title} onClose={() => setFocus(null)}>
           <div className="community-detail">
             <span className="detail-kicker">{selected.kicker}</span>
             <h3>{selected.headline}</h3>
