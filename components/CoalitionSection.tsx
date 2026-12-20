@@ -67,7 +67,6 @@ export function CoalitionSection() {
             </button>
           ))}
         </div>
-      </div>
 
       <div className="coalition-allies" aria-labelledby="allies-heading">
         <h3 id="allies-heading">ALIADOS</h3>
@@ -82,19 +81,49 @@ export function CoalitionSection() {
           </a>
         </div>
         <style>{`
-          .coalition-allies{width:min(1180px,100%);margin:28px auto 0;text-align:left;min-width:0}
-          .coalition-allies h3{display:flex;align-items:center;gap:16px;color:#efbb4b;font-size:15px;letter-spacing:.12em;font-weight:800;margin:0 0 16px}
-          .coalition-allies h3:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d9ad50,transparent)}
-          .coalition-allies-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:850px}
-          .coalition-ally{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid #426887;border-radius:12px;background:#0d2c43;text-decoration:none;color:#fff;min-width:0;transition:border-color .18s,background .18s}
-          .coalition-ally:hover,.coalition-ally:focus-visible{border-color:#efbb4b;background:#163b57;outline:none}
-          .coalition-ally-logo{flex:0 0 40%;min-width:0;display:flex;align-items:center;justify-content:center;min-height:94px}
-          .coalition-ally-logo img{max-width:100%;max-height:94px;object-fit:contain;width:auto;height:auto;border-radius:3px}
-          .coalition-ally-copy{border-left:1px solid #52718b;padding-left:15px;min-width:0;flex:1}
-          .coalition-ally-copy p{font-size:15px;color:#fff;line-height:1.4;margin:0 0 9px}
-          .coalition-ally-copy small{font-size:12px;color:#efbb4b;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
-          @media(max-width:640px){.coalition-allies{margin-top:20px}.coalition-allies-grid{grid-template-columns:1fr;gap:10px}.coalition-ally{padding:12px;gap:12px}.coalition-ally-logo{min-height:75px}.coalition-ally-logo img{max-height:75px}.coalition-ally-copy p{font-size:14px}}
+          #coalition .coalition-allies{grid-column:1/-1;width:100%;margin:0;text-align:left;min-width:0}
+          #coalition .coalition-allies h3{display:flex;align-items:center;gap:12px;color:#efbb4b;font-size:13px;letter-spacing:.12em;font-weight:800;margin:0 0 8px}
+          #coalition .coalition-allies h3:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d9ad50,transparent)}
+          #coalition .coalition-allies-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:850px}
+          #coalition .coalition-ally{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid #426887;border-radius:9px;background:#0d2c43;text-decoration:none;color:#fff;min-width:0;transition:border-color .18s,background .18s}
+          #coalition .coalition-ally:hover,#coalition .coalition-ally:focus-visible{border-color:#efbb4b;background:#163b57;outline:none}
+          #coalition .coalition-ally-logo{flex:0 0 34%;min-width:0;display:flex;align-items:center;justify-content:center;min-height:60px}
+          #coalition .coalition-ally-logo img{max-width:100%;max-height:60px;object-fit:contain;width:auto;height:auto;border-radius:3px}
+          #coalition .coalition-ally-copy{border-left:1px solid #52718b;padding-left:12px;min-width:0;flex:1}
+          #coalition .coalition-ally-copy p{font-size:13px;color:#fff;line-height:1.3;margin:0 0 5px}
+          #coalition .coalition-ally-copy small{font-size:11px;color:#efbb4b;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+          @media(min-width:1041px){
+            #coalition .coalition-wrap{min-height:100svh;padding:clamp(78px,10svh,112px) 0 24px;grid-template-rows:minmax(0,1fr) auto;row-gap:clamp(10px,2svh,20px);column-gap:clamp(32px,5vw,72px);align-content:center}
+            #coalition .coalition-copy{align-self:center}
+            #coalition .coalition-copy .section-index{font-size:clamp(15px,2svh,20px);margin-bottom:clamp(12px,2svh,22px)}
+            #coalition .coalition-title{font-size:clamp(28px,min(12cqw,7.2svh),92px)}
+            #coalition .coalition-lead{margin-top:clamp(12px,2.4svh,24px);font-size:clamp(15px,2.2svh,21px);line-height:1.4}
+            #coalition .coalition-primary{margin-top:clamp(8px,2svh,20px);padding:8px 0}
+            #coalition .coalition-network{width:min(100%,max(350px,calc(100svh - 238px)),620px);min-height:0;aspect-ratio:1;align-self:center}
+            #coalition .coalition-center{width:36%;padding:10px}
+            #coalition .coalition-center small{font-size:clamp(8px,1.25svh,11px);margin-bottom:6px}
+            #coalition .coalition-center strong{font-size:clamp(15px,2.7svh,26px)}
+            #coalition .coalition-center span{font-size:clamp(9px,1.35svh,12px);margin-top:6px}
+            #coalition .coalition-node{width:30%;padding:clamp(6px,1.1svh,12px);border-radius:10px}
+            #coalition .coalition-node span{font-size:10px;margin-bottom:3px}
+            #coalition .coalition-node strong{font-size:clamp(10px,1.45svh,13px);letter-spacing:.035em}
+            #coalition .coalition-node small{font-size:clamp(9px,1.25svh,11px);line-height:1.25;margin-top:3px}
+          }
+          @media(min-width:1041px) and (min-height:700px){
+            #coalition .coalition-wrap{height:100svh;min-height:100svh}
+          }
+          @media(max-width:1040px){
+            #coalition .coalition-wrap{padding-bottom:36px;row-gap:24px}
+            #coalition .coalition-allies{grid-row:2}
+            #coalition .coalition-network{grid-row:3}
+          }
+          @media(max-width:640px){
+            #coalition .coalition-allies-grid{grid-template-columns:1fr;gap:8px}
+            #coalition .coalition-ally-logo{min-height:50px}
+            #coalition .coalition-ally-logo img{max-height:50px}
+          }
         `}</style>
+      </div>
       </div>
 
       <DetailModal section="06 · COALICIÓN HUMANITARIA" open={open} title="Una coalición abierta de capacidades" onClose={() => setOpen(false)}>
