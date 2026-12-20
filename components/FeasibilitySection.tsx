@@ -38,6 +38,7 @@ export function FeasibilitySection() {
             <p className="impact-lead impact-residence-copy">Una propuesta humanitaria con 1.000 viviendas familiares para La Guaira y 20 residencias para activistas humanitarios destinadas a capacitación, cooperación internacional y apoyo operativo.</p><p className="impact-reference-label">ESCENARIO DE REFERENCIA</p><p className="impact-lead">Una propuesta respaldada por estudios técnicos, planificación constructiva y análisis financiero, abierta a la evaluación y adaptación conjunta con las instituciones participantes.</p>
             <div className="impact-principles"><span>FACTIBLE.</span><span>ADAPTABLE.</span><span>TRANSPARENTE.</span></div>
             <button type="button" className="impact-link" onClick={()=>{setTab(0);setExplorerOpen(true);}}>EXPLORAR ESCENARIO DE REFERENCIA →</button>
+            <button type="button" className="volunteer-inline-cta" data-volunteer-cta="impact" aria-haspopup="dialog" aria-controls="volunteer-dialog">CONTRIBUIR AL IMPACTO HUMANITARIO <span aria-hidden="true">→</span></button>
           </div>
           <article className="impact-mini" aria-label="Proyección de impacto humanitario">
             <div className="impact-mini-top"><p>PROYECCIÓN DE IMPACTO HUMANITARIO</p><button type="button" className="impact-open" onClick={()=>setExpanded(true)}>Ampliar ↗</button></div>
