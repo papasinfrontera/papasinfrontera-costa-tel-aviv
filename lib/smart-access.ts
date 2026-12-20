@@ -1,17 +1,18 @@
 import "server-only";
 import {cookies} from "next/headers";
 import {createHash,randomBytes} from "node:crypto";
+import { ADMIN_EMAIL, authorizedGoogleAdmin, serviceHeaders } from "./smart-access-policy";
 export const VERSION="V1.23.0";
 export const NOTICE="institutional-2026-12-v1";
 export const COOKIE="cta_access";
-export const ADMIN="aimindsetdaily@gmail.com";
+export const ADMIN=ADMIN_EMAIL;
 export const hash=(s:string)=>createHash("sha256").update(s).digest("hex");
 export const token=()=>randomBytes(32).toString("hex");
 export const validToken=(s:string|undefined):s is string=>typeof s==="string"&&/^[a-f0-9]{64}$/.test(s);
 export async function rpc<T>(name:string,args:Record<string,unknown>):Promise<T>{
  const url=process.env.SMART_ACCESS_SUPABASE_URL,key=process.env.SMART_ACCESS_SERVICE_KEY;
  if(!url||!key)throw Error("Backend unavailable");
- const res=await fetch(url+"/rest/v1/rpc/"+name,{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify(args),cache:"no-store",signal:AbortSignal.timeout(8000)});
+ const res=await fetch(url+"/rest/v1/rpc/"+name,{method:"POST",headers:serviceHeaders(key),body:JSON.stringify(args),cache:"no-store",signal:AbortSignal.timeout(8000)});
  if(!res.ok)throw Error("Backend unavailable");
  return await res.json() as T;
 }
@@ -27,6 +28,5 @@ export async function adminIdentity(){
  const r=await fetch(url+"/auth/v1/user",{headers:{apikey:key,Authorization:"Bearer "+access},cache:"no-store",signal:AbortSignal.timeout(8000)});
  if(!r.ok)return null;
  const u=await r.json();
- if(u.email?.toLowerCase()!==ADMIN||!u.email_confirmed_at||!u.identities?.some((i:{provider:string})=>i.provider==="google"))return null;
- return {id:u.id,email:ADMIN};
+ return authorizedGoogleAdmin(u);
 }
