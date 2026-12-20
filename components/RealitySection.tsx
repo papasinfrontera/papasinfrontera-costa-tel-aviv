@@ -95,6 +95,7 @@ export function RealitySection() {
           </h2>
           <p className="reality-lead">Trayectoria empresarial, experiencia constructiva, infraestructura existente y planificación técnica al servicio de una nueva comunidad en La Guaira.</p>
           <button type="button" className="story-link story-link--dark" onClick={() => select(-1)} aria-haspopup="dialog">EXPLORAR EL PROYECTO <span aria-hidden="true">+</span></button>
+          <button type="button" className="volunteer-inline-cta" data-volunteer-cta="project" aria-haspopup="dialog" aria-controls="volunteer-dialog">APORTAR CAPACIDADES AL PROYECTO <span aria-hidden="true">→</span></button>
           <button type="button" className="pe-promoter-link" onClick={()=>select(-1)} aria-haspopup="dialog"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18M10 13v3h4v-3"/></svg><span><strong>PROMOTORES Y TRAYECTORIA</strong><small>Más de seis décadas. Dos generaciones.</small></span><span aria-hidden="true">↗</span></button>
         </div>
         <div className="pe-stats" aria-label="Indicadores del proyecto">
