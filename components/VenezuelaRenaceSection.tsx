@@ -53,6 +53,7 @@ export function VenezuelaRenaceSection(){
    <p className={s.lead}>Estado, sector privado, organizaciones no gubernamentales y cooperación internacional pueden converger alrededor de una misma visión: impulsar una respuesta habitacional y comunitaria de alto impacto para La Guaira.</p>
    <p className={s.lead}>El Estado tiene una función vital en este modelo: <strong>articular, habilitar y conectar.</strong></p>
    <button className={s.link} type="button" onClick={()=>openMap(0)}>CONOCER CÓMO SE ARTICULA +</button>
+   <button type="button" className="volunteer-inline-cta" data-volunteer-cta="institution" aria-haspopup="dialog" aria-controls="volunteer-dialog">EXPLORAR OPORTUNIDADES DE COOPERACIÓN <span aria-hidden="true">→</span></button>
    <div className={s.heroCards}>
     <button type="button" className={s.stateCard} onClick={()=>openMap(0)}><span>01 / ARTICULACIÓN ESTATAL</span><strong>EL ESTADO VENEZOLANO</strong><p>Articulador institucional vital.</p><b>EXPLORAR SU ROL ↗</b></button>
     <button type="button" className={s.renaceCard} onClick={()=>setTab(1)}><span>02 / COOPERACIÓN HABITACIONAL</span><strong>VENEZUELA RENACE</strong><p>Potencial mecanismo de acceso a una vivienda digna.</p><b>CONOCER EL PROGRAMA ↗</b></button>
