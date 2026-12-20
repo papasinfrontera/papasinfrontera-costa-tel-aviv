@@ -1,3 +1,6 @@
+import { session } from "@/lib/smart-access";
+
+export const dynamic = "force-dynamic";
 import { IdentityProvider } from "@/components/InstitutionalIdentity";
 import { CoalitionSection } from "@/components/CoalitionSection";
 import { CommunitySection } from "@/components/CommunitySection";
@@ -12,7 +15,10 @@ import { PurposeSection } from "@/components/PurposeSection";
 import { RealitySection } from "@/components/RealitySection";
 import { VenezuelaRenaceSection } from "@/components/VenezuelaRenaceSection";
 
-export default function Home() {
+export default async function Home() {
+  const access = await session().catch(() => null);
+  if (access?.accepted !== true) return null;
+
   return (
     <IdentityProvider>
     <main>
