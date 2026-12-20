@@ -1,0 +1,47 @@
+"use client";
+import {useEffect,useRef,useState} from "react";
+import {MasterModal} from "./MasterModal";
+import s from "./VolunteerForm.module.css";
+
+const categories=["Filantropía","Voluntariado","Empresas","Tecnología e IA","ONG y fundaciones","Universidades","Profesionales","Instituciones","Medios y comunicación"];
+const areas=["Vivienda","Comunidad","Educación","Faro-Museo","Salud y bienestar","Tecnología e IA","Infraestructura","Trazabilidad","Deporte","Financiación humanitaria","Proyecto integral"];
+const steps=["Colaboración","Áreas de interés","Tu perfil","Resumen y envío"];
+const hints=["Selecciona cómo deseas sumar.","Indica los componentes que te interesan.","Comparte únicamente los datos que desees.","Revisa el mensaje y continúa por WhatsApp."];
+const sources:Record<string,{block:string;cta:string;categories?:string[];areas?:string[]}>={
+ "tech":{block:"03 · Tecnología e Inteligencia Artificial",cta:"Construyamos el futuro digital",categories:["Tecnología e IA"],areas:["Tecnología e IA"]},
+ "project":{block:"04 · Proyecto y Experiencia",cta:"Aportar capacidades al proyecto",categories:["Profesionales","Empresas"],areas:["Infraestructura"]},
+ "community":{block:"05 · Comunidad",cta:"Quiero ser parte",categories:["Voluntariado"],areas:["Comunidad"]},
+ "coalition":{block:"06 · Coalición Humanitaria",cta:"Sumar mi organización",categories:["ONG y fundaciones"]},
+ "institution":{block:"07 · Articulación Institucional",cta:"Explorar oportunidades de cooperación",categories:["Instituciones"]},
+ "impact":{block:"08 · Impacto Social y Factibilidad",cta:"Contribuir al impacto humanitario",categories:["Filantropía"],areas:["Financiación humanitaria"]},
+ "invite":{block:"09 · Invitación",cta:"Construyamos esta visión juntos"},
+ "support":{block:"09 · Invitación",cta:"Apoyar esta visión",categories:["Filantropía"]},
+ "footer":{block:"10 · Cierre",cta:"Construyamos esta visión juntos"},
+ "footer-join":{block:"10 · Cierre",cta:"Quiero ser parte"}
+};
+const shapes=["M12 21V3M3 9h18M5 15h14","M12 21S3 15 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 7-9 13-9 13z","M4 21V5h16v16M8 9h2M14 9h2M8 13h2M14 13h2M10 21v-4h4v4","M7 7h10v10H7zM10 2v5M14 2v5M10 17v5M14 17v5M2 10h5M17 10h5M2 14h5M17 14h5","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18","M2 9l10-5 10 5-10 5zM6 11v6l6 3 6-3v-6","M4 20h16M5 17a7 7 0 0 1 14 0M12 5v7","M3 9l9-6 9 6M5 10v9M10 10v9M14 10v9M19 10v9M2 21h20","M3 10h5l12-5v14l-12-5H3zM8 14l2 7"];
+function Icon({n}:{n:number}){return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={shapes[n%shapes.length]}/></svg>}
+function toggle(list:string[],value:string){return list.includes(value)?list.filter(x=>x!==value):[...list,value]}
+export function VolunteerForm(){
+ const [source,setSource]=useState<string|null>(null),[step,setStep]=useState(0),[furthest,setFurthest]=useState(0),[selected,setSelected]=useState<string[]>([]),[interest,setInterest]=useState<string[]>([]),[name,setName]=useState(""),[country,setCountry]=useState(""),[org,setOrg]=useState(""),[note,setNote]=useState(""),[consent,setConsent]=useState(false);
+ const trigger=useRef<HTMLElement|null>(null);
+ const origin=source?sources[source]:null;
+ const close=()=>{setSource(null);setName("");setCountry("");setOrg("");setNote("");setConsent(false);setSelected([]);setInterest([]);setStep(0);setFurthest(0)};
+ useEffect(()=>{const handler=(e:MouseEvent)=>{const el=(e.target as Element)?.closest<HTMLElement>("[data-volunteer-cta]");const key=el?.dataset.volunteerCta;if(!el||!key||!sources[key])return;e.preventDefault();trigger.current=el;const d=sources[key];setSource(key);setStep(0);setFurthest(0);setSelected(d.categories??[]);setInterest(d.areas??[]);setName("");setCountry("");setOrg("");setNote("");setConsent(false)};document.addEventListener("click",handler);return()=>document.removeEventListener("click",handler)},[]);
+ const valid=step===0?selected.length>0:step===2?name.trim().length>0:true;
+ const go=(n:number)=>{if(n<0||n>3)return;if(n>step&&(!valid||n>furthest+1))return;if(n>0&&!selected.length)return;if(n===3&&!name.trim())return;setStep(n);setFurthest(f=>Math.max(f,n));setConsent(false)};
+ useEffect(()=>{if(!source)return;const handler=(e:KeyboardEvent)=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!["ArrowLeft","ArrowRight"].includes(e.key))return;const el=e.target as HTMLElement;if(el?.closest("input,textarea,select,[contenteditable]"))return;e.preventDefault();go(step+(e.key==="ArrowRight"?1:-1))};document.addEventListener("keydown",handler);return()=>document.removeEventListener("keydown",handler)},[source,step,selected,name,furthest]);
+ const message=["COSTA TEL AVIV | COALICIÓN HUMANITARIA","Manifestación de interés · DEMO","Nombre: "+name.trim(),"País: "+(country.trim()||"No indicado"),"Organización: "+(org.trim()||"No indicada"),"Colaboración: "+selected.join(", "),"Áreas de interés: "+(interest.join(", ")||"Por definir"),"Propuesta: "+(note.trim()||"Me gustaría conocer las oportunidades de colaboración."),"Origen: "+(origin?.block||"")+" | "+(origin?.cta||""),"Fecha: "+new Date().toLocaleDateString("es-ES"),"Entiendo que el proyecto está sujeto a evaluación y aprobación. No constituye un compromiso ni una solicitud de pago."].join("\n");
+ const send=()=>{if(!consent||!name.trim()||!selected.length)return;window.open("https://wa.me/17866562101?text="+encodeURIComponent(message),"_blank","noopener,noreferrer")};
+ return <MasterModal id="volunteer-dialog" open={source!==null} onClose={close} labelledBy="volunteer-title" headerLabel="COSTA TEL AVIV · PARTICIPACIÓN" returnFocusRef={trigger} bodyClassName={s.body} resetKey={step} footer={<div className={s.footer}><button type="button" className={s.back} disabled={step===0} onClick={()=>go(step-1)}>← Anterior</button><span className={s.count} aria-live="polite">{step+1} / 4</span>{step<3?<button type="button" className={s.next} disabled={!valid} onClick={()=>go(step+1)}>Siguiente <span>→</span></button>:<button type="button" className={s.whatsapp} disabled={!consent||!name.trim()||!selected.length} onClick={send}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M20 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.1-4.3A8.5 8.5 0 1 1 20 11.5z"/><path d="M8 7c-3 3 5 11 8 8l1-2-3-1-1 1-3-3 1-1-1-3z"/></svg>Continuar a WhatsApp</button>}</div>}>
+ <div className={s.shell} data-volunteer-form="1.0">
+  <div className={s.brand}><img src="/hero/costa-tel-aviv-community-logo.webp" alt="Costa Tel Aviv, Comunidad de Luz, Fe y Esperanza" width={1254} height={1254}/><div><h2 id="volunteer-title">COALICIÓN HUMANITARIA</h2><h3>Canalizador de Voluntades</h3><p>Muchas voluntades. Un mismo propósito.</p><small>Menos de 2 minutos · Sin registro previo</small></div></div>
+  <nav className={s.progress} aria-label="Progreso del formulario">{steps.map((t,i)=><button type="button" key={t} aria-current={step===i?"step":undefined} disabled={i>furthest} onClick={()=>go(i)}><span>{i<step?"✓":i+1}</span><b>{t}</b></button>)}</nav>
+  <div className={s.layout}><aside className={s.aside}><h4>Cómo funciona</h4>{steps.map((t,i)=><div key={t}><span>{i+1}</span><section><b>{t}</b><p>{hints[i]}</p></section></div>)}</aside><section className={s.panel}>
+   <div className={s.heading}><small>PASO {step+1} DE 4</small><h4>{["¿Cómo deseas colaborar?","¿Qué áreas te interesan?","Queremos conocerte","Conectemos nuestras voluntades"][step]}</h4><p>{["Selecciona una o más modalidades. Puedes cambiar las sugerencias.","Selecciona tus áreas de interés o continúa sin elegir.","Solo tu nombre es obligatorio.","Revisa tu mensaje. Tú decides si lo envías."][step]}</p></div>
+   {step<2?<div className={s.options}>{(step===0?categories:areas).map((t,i)=>{const checked=(step===0?selected:interest).includes(t);return <button type="button" key={t} aria-pressed={checked} onClick={()=>step===0?setSelected(old=>toggle(old,t)):setInterest(old=>toggle(old,t))}><Icon n={i}/><b>{t}</b><span aria-hidden="true">{checked?"✓":"○"}</span></button>})}</div>:step===2?<div className={s.fields}><label>Nombre y apellido *<input value={name} onChange={e=>setName(e.target.value)} maxLength={100} autoComplete="name" required placeholder="Tu nombre completo"/></label><label>País (opcional)<input value={country} onChange={e=>setCountry(e.target.value)} maxLength={80} autoComplete="country-name"/></label><label>Empresa u organización (opcional)<input value={org} onChange={e=>setOrg(e.target.value)} maxLength={120} autoComplete="organization"/></label><label>Propuesta breve (opcional)<textarea value={note} onChange={e=>setNote(e.target.value)} maxLength={500} rows={3} placeholder="¿Cómo te gustaría colaborar?"/></label></div>:<><pre className={s.preview}>{message}</pre><label className={s.consent}><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>Acepto compartir estos datos voluntariamente por WhatsApp para conversar sobre esta propuesta.</span></label><p className={s.contact}>Contacto exclusivo por WhatsApp: +1 786 656 2101</p></>}
+   <p className={s.privacy}>No almacenamos tus respuestas de forma permanente en la web. WhatsApp se abre únicamente cuando tú lo decides.</p>
+  </section></div>
+  <p className={s.demo}>DEMO · Propuesta visual de la Coalición Humanitaria. Proyecto sujeto a evaluación y aprobación. No implica compromisos ni recepción de pagos.</p>
+ </div></MasterModal>
+}
