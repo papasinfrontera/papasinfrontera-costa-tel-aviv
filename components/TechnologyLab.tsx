@@ -60,7 +60,7 @@ export function TechnologyLab(){
      <footer className={s.chatFooter}>{current&&<div className={s.actions}><button type="button" disabled={!done} onClick={copy}>{copied?"Copiado":"Copiar"}</button><button type="button" disabled={!done} onClick={()=>{setVisible(0);setRevision(r=>r+1);}}>Repetir</button></div>}<small>{c.guided}</small><span role="status" className={s.srOnly}>{done?"Respuesta completa":"Escribiendo respuesta"}</span></footer>
     </div>
    </div>
-   <footer className={s.closing}><div className={s.global}><Icon kind="globe"/><div><p className={s.eyebrow}>GLOBAL REPLICATION</p><h4>{c.global}</h4><p>{c.globalBody}</p></div><button type="button" onClick={()=>window.dispatchEvent(new CustomEvent("cta-footer-navigation",{detail:{target:"participation",index:0,view:0}}))}>CONSTRUYAMOS EL FUTURO DIGITAL →</button></div><p className={s.values}>{c.principles}</p><p className={s.note}>{c.note}</p></footer>
+   <footer className={s.closing}><div className={s.global}><Icon kind="globe"/><div><p className={s.eyebrow}>GLOBAL REPLICATION</p><h4>{c.global}</h4><p>{c.globalBody}</p></div><button type="button" data-volunteer-cta="tech" aria-haspopup="dialog" aria-controls="volunteer-dialog">CONSTRUYAMOS EL FUTURO DIGITAL →</button></div><p className={s.values}>{c.principles}</p><p className={s.note}>{c.note}</p></footer>
   </div>
  </section>
 }
