@@ -1,5 +1,6 @@
 "use client";
 import {createContext,useContext,useEffect,useRef,useState,type ReactNode,type FormEvent} from "react";
+import {usePathname} from "next/navigation";
 import styles from "./InstitutionalNotice.module.css";
 import {VisitorTracker} from "./VisitorTracker";
 const NoticeContext=createContext<()=>void>(()=>{});
@@ -9,7 +10,8 @@ const paragraphs = [
   "Las referencias a Coalición Humanitaria, Venezuela Renace y demás organizaciones e instituciones son meramente enunciativas y referenciales, incorporadas para facilitar la comprensión de un posible modelo de cooperación, respetando plenamente su autonomía, identidad y capacidad de decisión.",
   "Los escenarios presentados están abiertos a evaluación, adaptación y validación conjunta, en caso de existir interés y voluntad de avanzar."
 ];
-export function InstitutionalNoticeProvider({children}:{children:ReactNode}){
+export function InstitutionalNoticeProvider({children}:{children:ReactNode}){const pathname=usePathname();return pathname.startsWith("/admin")?<>{children}</>:<VisitorNotice>{children}</>}
+function VisitorNotice({children}:{children:ReactNode}){
  const [status,setStatus]=useState<"loading"|"required"|"accepted">("loading");
  const [review,setReview]=useState(false),[full,setFull]=useState(false);
  const [name,setName]=useState(""),[email,setEmail]=useState(""),[organization,setOrganization]=useState("");
