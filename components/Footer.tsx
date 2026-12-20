@@ -1,14 +1,15 @@
 "use client";
 
 import { InstitutionalNoticeFooter } from "@/components/InstitutionalNotice";
+import { menuItems } from "@/data/site";
 import { IdentityLink } from "@/components/InstitutionalIdentity";
 
 export function Footer() {
   const open = (target: string, index: number, view = 0) => window.dispatchEvent(new CustomEvent("cta-footer-navigation", {detail:{target,index,view}}));
   return (
-    <footer className="site-footer">
+    <footer id="closing" className="site-footer">
       <div className="footer-hero">
-        <p className="section-index">CIERRE</p>
+        <p className="section-index">10 / CIERRE</p>
         <div className="footer-closing-lockup">
           <img className="footer-community-logo" src="/hero/costa-tel-aviv-community-logo.webp" alt="Costa Tel Aviv — Comunidad de Luz, Fe y Esperanza, La Guaira, Venezuela" width={1254} height={1254} loading="lazy" decoding="async" />
           <h2>
@@ -31,9 +32,7 @@ export function Footer() {
       <div className="footer-columns footer-navigation" aria-label="Navegación de cierre">
         <div>
           <h3>01 / NAVEGACIÓN</h3>
-          {[
-            ["vision","01 · Visión"],["purpose","02 · Propósito"],["reality","03 · Proyecto"],["community","04 · Comunidad"],["coalition","05 · Coalición Humanitaria"],["venezuela-renace","06 · Articulación Institucional"],["feasibility","07 · Impacto Social y Factibilidad"],["invitation","08 · Invitación"]
-          ].map(([id,label])=><a key={id} href={"#"+id}>{label}</a>)}
+          {menuItems.map(([number,label,id])=><a key={id} href={"#"+id}>{number} · {label}</a>)}
         </div>
         <div>
           <h3>02 / EXPLORAR EL PROYECTO</h3>
