@@ -3095,3 +3095,15 @@ dialog.smart-menu::backdrop { background:transparent; }
 #hero-lab-explorer .hero-lab-disclaimer{margin:0;padding:4px 8px;font-size:12px;line-height:1.4;font-style:italic;color:#435466;text-align:center}
 #hero-lab-explorer .hero-explorer-nav{flex:0 0 auto}
 @media(max-width:767px){#hero-lab-explorer{width:100%;height:100dvh;max-height:none}#hero-lab-explorer .hero-lab-modal-body{padding:6px}#hero-lab-explorer .hero-lab-disclaimer{font-size:11px}}
+
+/* Canalizador de Voluntades V1.0: isolated dialog and CTA styles */
+#volunteer-dialog{width:min(1140px,calc(100% - 40px));max-height:94dvh;border-radius:15px}
+#volunteer-dialog>header{padding:6px 24px}
+#volunteer-dialog button:focus-visible,#volunteer-dialog input:focus-visible,#volunteer-dialog textarea:focus-visible{outline:2px solid #b48b32;outline-offset:2px}
+.volunteer-inline-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 15px;margin:8px 6px 8px 0;border:1px solid #16598d;border-radius:6px;background:#16598d;color:#fff;font:inherit;font-size:12px;font-weight:750;line-height:1.3;cursor:pointer;text-align:center}
+.volunteer-inline-cta:hover{background:#082b4c}
+.volunteer-inline-cta:focus-visible{outline:3px solid #d5af55;outline-offset:2px}
+@media(max-width:760px){
+#volunteer-dialog{width:100%;height:100dvh;max-height:100dvh;border-radius:0}
+#volunteer-dialog>header{padding:4px 12px}
+}
