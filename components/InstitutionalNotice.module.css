@@ -18,3 +18,24 @@
 .footerNotice p{max-width:850px;margin:0 0 6px}
 .footerNotice button{font:inherit;background:transparent;color:#fff;padding:0;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .dialog button:focus-visible,.dialog input:focus-visible,.footerNotice button:focus-visible{outline:3px solid #d5a52c;outline-offset:3px}
+
+/* SMART ACCESS: compact one-screen registration, original brand and flat colors. */
+.accessBrand{position:relative;display:flex;justify-content:center;align-items:center;margin:0 auto 6px}
+.accessBrand img{display:block;width:auto;height:clamp(72px,12dvh,110px);max-width:100%;object-fit:contain}
+.accessBrand .close{position:absolute;right:0;top:0}
+.accessTitle{text-align:center;font-size:clamp(22px,3vw,29px);line-height:1.1;margin:8px 0 14px;font-weight:800}
+.accessNotice{background:#eef5fa;border:1px solid #d5e4ef;border-radius:8px;padding:12px;color:#24445c;font-size:13px;line-height:1.45}
+.accessNotice strong{font-size:12px;letter-spacing:.06em;color:#075287}
+.accessNotice p{margin:6px 0}
+.noticeToggle{border:0;background:transparent;color:#075287;text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:700;padding:3px 0;cursor:pointer}
+.accessForm{display:grid;gap:9px;margin-top:14px}
+.accessForm>label:not(.confirm){display:grid;gap:4px;font-size:13px;font-weight:650}
+.accessForm>label:not(.confirm) input{width:100%;min-height:40px;border:1px solid #b8cbd8;border-radius:5px;padding:8px 10px;background:#fff;color:#082b4c;font:inherit;font-size:16px}
+.accessForm small{font-size:11px;font-weight:400;color:#52677a}
+.accessForm .confirm{font-size:12px;line-height:1.4;margin:0;gap:8px;font-weight:500}
+.accessForm .confirm input{width:18px;height:18px}
+.privacyNote{font-size:11px;line-height:1.4;color:#405d73;margin:0}
+.accessError{color:#a12424;background:#fff3f3;padding:8px;font-size:13px;margin:0}
+.dialog:has(.accessForm){width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px)}
+.dialog:has(.accessForm) .inner{padding:clamp(16px,3vw,26px)}
+@media(max-width:600px){.dialog:has(.accessForm){width:calc(100% - 16px);max-height:calc(100dvh - 16px)}.accessForm{gap:8px}.accessTitle{font-size:23px}}
