@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { DetailModal } from "@/components/DetailModal";
-import { TechnologyLab } from "./TechnologyLab";
 
 type ParticipationMode =
   | "resources"
@@ -101,7 +100,7 @@ export function InvitationSection() {
   return (
     <section id="invitation" className="invitation-section">
       <div className="invitation-hero">
-        <p className="section-index section-index--gold">08 / INVITACIÓN</p>
+        <p className="section-index section-index--gold">09 / INVITACIÓN</p>
 
         <h2 className="invitation-title">
           <span>UNA LUZ PUEDE GUIAR.</span>
@@ -124,7 +123,6 @@ export function InvitationSection() {
         </div>
       </div>
 
-      <TechnologyLab onParticipate={() => setContactOpen(true)} />
 
       <div className="invitation-final">
         <div className="invitation-final-copy">
@@ -139,7 +137,7 @@ export function InvitationSection() {
         </div>
       </div>
 
-      <DetailModal section="08 · INVITACIÓN" open={contactOpen} title={selected ? selected.title : "Apoyar esta visión"} onClose={() => {setMode(null);setContactOpen(false);}}>
+      <DetailModal section="09 · INVITACIÓN" open={contactOpen} title={selected ? selected.title : "Apoyar esta visión"} onClose={() => {setMode(null);setContactOpen(false);}}>
         {selected ? <div className="community-detail"><span className="detail-kicker">PARTICIPAR</span><h3>{selected.title}</h3><p>{selected.body}</p><div className="participation-detail-note">{selected.note}</div><button type="button" className="story-link story-link--dark" onClick={()=>setMode(null)}>← Volver a las opciones</button></div> : <div className="detail-stack invitation-modal-options">
           <article>
             <span className="detail-kicker">AHORA</span>
