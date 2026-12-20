@@ -121,7 +121,7 @@ export function CommunitySection() {
           </button>
         </div>
 
-        <a className="community-participate" href="#participate">
+        <a className="community-participate" href="#participate" data-volunteer-cta="community" aria-haspopup="dialog" aria-controls="volunteer-dialog">
           QUIERO SER PARTE <span aria-hidden="true">+</span>
         </a>
       </div>
