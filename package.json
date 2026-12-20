@@ -10,11 +10,11 @@
     "predev": "node scripts/prepare-media.mjs && node scripts/optimize-media.mjs"
   },
   "dependencies": {
+    "@vercel/blob": "^2.3.0",
     "next": "^16.0.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "@vercel/blob": "^2.3.0",
-    "sharp": "^0.34.5"
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.0",
