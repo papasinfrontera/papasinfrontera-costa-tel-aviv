@@ -38,6 +38,7 @@ export function CoalitionSection() {
             CONOCER LA FILOSOFÍA <span aria-hidden="true">+</span>
           </button>
           <IdentityLink variant="coalition" />
+          <button type="button" className="volunteer-inline-cta" data-volunteer-cta="coalition" aria-haspopup="dialog" aria-controls="volunteer-dialog">SUMAR MI ORGANIZACIÓN <span aria-hidden="true">→</span></button>
         </div>
 
         <div className="coalition-network" aria-label="Red de voluntades">
