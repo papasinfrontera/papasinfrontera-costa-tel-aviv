@@ -7,7 +7,8 @@ export async function POST(req:Request){
  const d=JSON.parse(raw);const name=typeof d.name==="string"?d.name.trim():"",email=typeof d.email==="string"?d.email.trim().toLowerCase():"",organization=typeof d.organization==="string"?d.organization.trim():"";
  if(name.length<2||name.length>150||email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||organization.length>200||d.accepted!==true)return NextResponse.json({error:"Invalid"},{status:400});
  const t=token(),analytics=d.analytics===true;
- await rpc("cta_access_register",{p_name:name,p_email:email,p_org:organization,p_hash:hash(t),p_notice:NOTICE,p_publication:VERSION,p_analytics:analytics});
+ const saved=await rpc<boolean>("cta_access_register",{p_name:name,p_email:email,p_org:organization,p_hash:hash(t),p_notice:NOTICE,p_publication:VERSION,p_analytics:analytics});
+ if(saved!==true)throw Error("Registration not persisted");
  const r=NextResponse.json({accepted:true,analytics},{headers:{"Cache-Control":"no-store"}});r.cookies.set(COOKIE,t,{httpOnly:true,secure:true,sameSite:"lax",path:"/",maxAge:2592000});return r;
  }catch{return NextResponse.json({error:"Registration unavailable"},{status:503})}
 }
