@@ -3,6 +3,7 @@ import {cookies} from "next/headers";
 import {createHash,randomBytes} from "node:crypto";
 import { ADMIN_EMAIL, authorizedNativeAdmin, serviceHeaders } from "./smart-access-policy";
 import type {VisitorSession} from "./visitor-session-policy";
+import {parseAccessMode,resolveVisitorAccess} from "./access-mode-policy";
 export const VERSION="V1.23.0";
 export const NOTICE="institutional-2026-12-v1";
 export const COOKIE="cta_access";
@@ -32,4 +33,16 @@ export async function adminIdentity(){
  const identity=authorizedNativeAdmin(u);
  if(!identity || await rpc<boolean>("cta_admin_bootstrap",{p_admin:identity.id})!==true)return null;
  return identity;
+}
+
+// Read the shared setting every time; no client-writable flag or cached authorization.
+export async function siteAccessMode(){
+ return parseAccessMode(await rpc<unknown>("cta_site_access_mode",{}));
+}
+export async function visitorAccess(){
+ const mode=await siteAccessMode();
+ return resolveVisitorAccess(mode,mode.demo?null:await session());
+}
+export async function setDemoMode(adminId:string,demo:boolean){
+ return parseAccessMode(await rpc<unknown>("cta_admin_set_demo_mode",{p_admin:adminId,p_demo:demo}));
 }

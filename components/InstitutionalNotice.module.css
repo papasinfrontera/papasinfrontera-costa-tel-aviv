@@ -39,3 +39,14 @@
 .dialog:has(.accessForm){width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px)}
 .dialog:has(.accessForm) .inner{padding:clamp(16px,3vw,26px)}
 @media(max-width:600px){.dialog:has(.accessForm){width:calc(100% - 16px);max-height:calc(100dvh - 16px)}.accessForm{gap:8px}.accessTitle{font-size:23px}}
+
+/* The DEMO notice is intentionally independent of the original registration. */
+.dialog:has(.demoPanel){width:min(580px,calc(100% - 24px));border-color:#244562;background:#0c2b49;color:#fff}
+.demoPanel{padding:clamp(20px,5vw,38px);text-align:center}
+.demoBrand{font-family:var(--font-montserrat),Arial,sans-serif;font-weight:850;font-size:clamp(25px,5vw,36px);letter-spacing:-.035em;line-height:1.1}
+.demoTitle{font-size:clamp(14px,3vw,17px);letter-spacing:.12em;color:#e8b747;font-weight:750;margin:12px 0 18px}
+.demoCopy{border-top:1px solid #47627b;padding-top:12px;font-size:clamp(14px,2.8vw,16px);line-height:1.55;color:#fff;text-align:left}
+.demoCopy p{margin:10px 0 16px}
+.demoCopy p+p{font-size:clamp(13px,2.6vw,14px);color:#c5d6e4}
+.demoButton{width:100%;background:#195b93;color:white;border:0;border-radius:6px;padding:13px 14px;min-height:48px;font-size:13px;font-weight:750;cursor:pointer;margin-top:8px}
+.demoButton:hover{background:#236fa9}

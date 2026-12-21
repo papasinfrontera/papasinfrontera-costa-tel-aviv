@@ -1,4 +1,5 @@
-import { session } from "@/lib/smart-access";
+import { visitorAccess } from "@/lib/smart-access";
+import { InstitutionalNoticeProvider } from "@/components/InstitutionalNotice";
 
 export const dynamic = "force-dynamic";
 import { IdentityProvider } from "@/components/InstitutionalIdentity";
@@ -16,11 +17,11 @@ import { RealitySection } from "@/components/RealitySection";
 import { VenezuelaRenaceSection } from "@/components/VenezuelaRenaceSection";
 
 export default async function Home() {
-  const access = await session().catch(() => null);
-  if (access?.accepted !== true) return null;
+  const access = await visitorAccess().catch(() => null);
 
   return (
-    <IdentityProvider>
+    <InstitutionalNoticeProvider initialAccess={access}>
+    {access?.accepted === true && <IdentityProvider>
     <main>
       <Header />
       <Hero />
@@ -35,6 +36,7 @@ export default async function Home() {
       <Footer />
       <VolunteerForm />
     </main>
-    </IdentityProvider>
+    </IdentityProvider>}
+    </InstitutionalNoticeProvider>
   );
 }
