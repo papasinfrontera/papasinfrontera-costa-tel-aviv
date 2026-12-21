@@ -381,6 +381,12 @@ export function RealitySection() {
           .pe-progress{font-size:12px;line-height:1.15;white-space:nowrap}
           .pe-progress>div{display:none}
         }
+        @media(min-width:768px) and (max-width:1000px){
+          .pe-content-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+          .pe-data-slot table{font-size:15px}
+          .pe-data-slot th{width:45%}
+          .pe-data-slot th,.pe-data-slot td{padding:10px 8px}
+        }
         @media(max-width:350px){.pe-nav-bottom>button{font-size:12px;padding:6px}.pe-progress{font-size:11px}}
         .pe-promoter-link{display:flex;align-items:center;gap:12px;width:min(100%,430px);margin-top:18px;padding:12px 14px;min-height:64px;background:#fff;color:#082b4c;border:1px solid #b4c5d5;text-align:left;cursor:pointer}
         .pe-promoter-link>svg{flex-shrink:0;color:#1659a7}.pe-promoter-link>span:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}.pe-promoter-link strong{font-size:13px;font-weight:800;letter-spacing:.025em}.pe-promoter-link small{font-size:12px;color:#49647d;font-weight:500;line-height:1.4}.pe-promoter-link>span:last-child{color:#1659a7;font-weight:800}.pe-promoter-link:hover,.pe-promoter-link:focus-visible{outline:2px solid #1659a7;outline-offset:-2px}
