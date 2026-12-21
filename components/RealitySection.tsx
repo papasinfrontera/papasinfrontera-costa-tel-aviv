@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ProjectMediaViewer, warmProjectImage, type ProjectMedia } from "@/components/ProjectMediaViewer";
+import { buildingPhotos } from "@/data/project-buildings";
 import { DetailModal } from "@/components/DetailModal";
 
 const stats = [
@@ -53,6 +54,17 @@ const entornoMedia: ProjectMedia[] = ["03","11","16","23","24","28","29","39","4
 const topografiaMedia: ProjectMedia[] = ["09","30"].map(n=>({src:`/hero/galeria/05-topografia/topografia_y_terrenos_foto_${n}.webp`,label:`Topografía y terrenos · ${n}`,caption:"Fotografía real aportada por el promotor."}));
 const instalacionesMedia: ProjectMedia[] = ["41","45"].map(n=>({src:`/hero/galeria/06-instalaciones/instalaciones_y_accesos_foto_${n}.webp`,label:`Instalaciones y accesos · ${n}`,caption:"Fotografía real aportada por el promotor."}));
 
+const galleryGroups = [
+  { id:"vialidad", label:"Vialidad", images:vialidadMedia },
+  { id:"playas", label:"Playas", images:playasMedia },
+  { id:"entorno", label:"Entorno", images:entornoMedia },
+  { id:"topografia", label:"Topografía", images:topografiaMedia },
+  { id:"instalaciones", label:"Instalaciones", images:instalacionesMedia },
+  { id:"conceptual", label:"Renders", images:mediaByModule[7]! },
+  { id:"edificios", label:"Edificios", images:buildingPhotos },
+] as const;
+type GalleryGroup = (typeof galleryGroups)[number]["id"];
+
 const paths: Record<string, string> = {
   home:"M3 10 12 3l9 7v10H3z M9 20v-7h6v7",
   building:"M4 21V3h16v18 M2 21h20 M8 7h1m6 0h1M8 11h1m6 0h1M8 15h1m6 0h1M10 21v-3h4v3",
@@ -73,16 +85,18 @@ function ProjectIcon({name}:{name:string}) {
 export function RealitySection() {
   const [active, setActive] = useState<number | null>(null);
   const [masterIndex,setMasterIndex]=useState(0);
-  const [galleryGroup,setGalleryGroup]=useState<"vialidad"|"playas"|"entorno"|"topografia"|"instalaciones"|"conceptual">("vialidad");
+  const [galleryGroup,setGalleryGroup]=useState<GalleryGroup>("vialidad");
+  const [buildingGroup,setBuildingGroup]=useState<"photos"|"technical">("photos");
+  const currentGallery=galleryGroups.find(group=>group.id===galleryGroup)!;
   const masterView=masterViews[masterIndex];
   useEffect(()=>{if(active!==1)return;const next=masterViews.slice(masterIndex+1).find(v=>v.src);const timer=window.setTimeout(()=>warmProjectImage(next?.src),800);return ()=>window.clearTimeout(timer)},[active,masterIndex]);
   const item = active !== null && active >= 0 ? modules[active] : null;
-  function select(index:number) { setMasterIndex(0); setGalleryGroup("vialidad"); setActive(index); }
-  useEffect(()=>{const handler=(e:Event)=>{const d=(e as CustomEvent).detail;if(d?.target!=="project"||!explorerOrder.some(i=>i===d.index))return;setMasterIndex(d.index===1&&Number.isInteger(d.view)&&d.view>=0&&d.view<masterViews.length?d.view:0);setGalleryGroup("vialidad");setActive(d.index);};window.addEventListener("cta-footer-navigation",handler);return()=>window.removeEventListener("cta-footer-navigation",handler);},[]);
+  function select(index:number) { setMasterIndex(0); setGalleryGroup("vialidad"); setBuildingGroup("photos"); setActive(index); }
+  useEffect(()=>{const handler=(e:Event)=>{const d=(e as CustomEvent).detail;if(d?.target!=="project"||!explorerOrder.some(i=>i===d.index))return;setMasterIndex(d.index===1&&Number.isInteger(d.view)&&d.view>=0&&d.view<masterViews.length?d.view:0);setGalleryGroup("vialidad");setBuildingGroup("photos");setActive(d.index);};window.addEventListener("cta-footer-navigation",handler);return()=>window.removeEventListener("cta-footer-navigation",handler);},[]);
   const position = explorerOrder.findIndex(index=>index===(active??-1));
   const previous = () => select(explorerOrder[Math.max(0,position-1)]);
   const next = () => select(explorerOrder[Math.min(explorerOrder.length-1,position+1)]);
-  const navButtons = (top:boolean) => <nav className={top?"pe-nav-top":"pe-nav-bottom"} aria-label={top?"Navegación superior":"Navegación inferior"}><button type="button" aria-label="Ficha anterior" disabled={active===-1} onClick={previous}>←{!top&&<span> Anterior</span>}</button>{!top&&<div className="pe-progress"><strong aria-live="polite">{position+1} / {explorerOrder.length}</strong><div aria-label="Seleccionar ficha">{explorerOrder.map(index=><button key={index} type="button" aria-label={index===-1?"Promotores y trayectoria":modules[index].label} aria-current={active===index?"step":undefined} onClick={()=>select(index)}><span/></button>)}</div></div>}<button type="button" aria-label="Ficha siguiente" disabled={position===explorerOrder.length-1} onClick={next}>{!top&&<span>Siguiente </span>}→</button></nav>;
+  const navButtons = (top:boolean) => <nav className={top?"pe-nav-top":"pe-nav-bottom"} aria-label={top?"Navegación superior":"Navegación inferior"}><button type="button" aria-label="Sección anterior" disabled={active===-1} onClick={previous}>←{!top&&<span> Anterior</span>}</button>{!top&&<div className="pe-progress"><strong aria-live="polite">Sección {position+1} / {explorerOrder.length}</strong><div aria-label="Seleccionar ficha">{explorerOrder.map(index=><button key={index} type="button" aria-label={index===-1?"Promotores y trayectoria":modules[index].label} aria-current={active===index?"step":undefined} onClick={()=>select(index)}><span/></button>)}</div></div>}<button type="button" aria-label="Sección siguiente" disabled={position===explorerOrder.length-1} onClick={next}>{!top&&<span>Siguiente </span>}→</button></nav>;
   return (
     <section id="reality" className="reality-section pe-section">
       <div className="reality-grid pe-grid">
@@ -112,14 +126,16 @@ export function RealitySection() {
       <div className="reality-landscape" aria-hidden="true">
         <div className="reality-sun"/><div className="reality-ridge reality-ridge--back"/><div className="reality-ridge reality-ridge--front"/><div className="reality-water"/>
       </div>
-      <DetailModal section="04 · PROYECTO Y EXPERIENCIA" open={active!==null} title={item?.label ?? "El proyecto: una plataforma real"} onClose={()=>setActive(null)} headerActions={navButtons(true)} footer={navButtons(false)}>
-        <div className="pe-modal">
-          <nav className="pe-tabs" aria-label="Módulos del proyecto">
-            <button type="button" aria-pressed={active===-1} onClick={()=>select(-1)}>Promotores y trayectoria</button>
-            {explorerOrder.filter(index=>index!==-1).map(index=><button type="button" key={modules[index].label} aria-pressed={active===index} onClick={()=>select(index)}>{modules[index].label}</button>)}
+      <DetailModal id="project-explorer" compact section="04 · PROYECTO Y EXPERIENCIA" open={active!==null} title={item?.label ?? "El proyecto: una plataforma real"} onClose={()=>setActive(null)} footer={navButtons(false)}>
+        <div className={"pe-modal"+(active===7?" pe-gallery":"")}>
+          <nav className="pe-section-picker" aria-label="Módulos del proyecto">
+            <label htmlFor="pe-section-select">Secciones</label>
+            <select id="pe-section-select" value={active??-1} onChange={e=>select(Number(e.target.value))}>
+              {explorerOrder.map(index=><option key={index} value={index}>{index===-1?"Promotores y trayectoria":modules[index].label}</option>)}
+            </select>
           </nav>
           {item ? <>
-            {active===1 ? <><div className="pe-sprint02 pe-master-selector"><div className="pe-view-switch" aria-label="Seleccionar etapa">{masterViews.map((view,i)=><button type="button" key={view.label} aria-pressed={masterIndex===i} onPointerEnter={()=>warmProjectImage(view.src)} onFocus={()=>warmProjectImage(view.src)} onClick={()=>setMasterIndex(i)}>{view.label}</button>)}</div></div><div className="pe-master-editorial" aria-live="polite"><div className="pe-stage-label">{masterEditorial[masterIndex][0]}</div><h3>{masterEditorial[masterIndex][1]}</h3><h4>{masterEditorial[masterIndex][2]}</h4><p>{masterEditorial[masterIndex][3]}</p></div></> : <><h3>{item.lead}</h3>{active!==6&&<p>{item.body}</p>}</>}
+            {active===1 ? <><div className="pe-sprint02 pe-master-selector"><div className="pe-view-switch" aria-label="Seleccionar etapa">{masterViews.map((view,i)=><button type="button" key={view.label} aria-pressed={masterIndex===i} onPointerEnter={()=>warmProjectImage(view.src)} onFocus={()=>warmProjectImage(view.src)} onClick={()=>setMasterIndex(i)}>{view.label}</button>)}</div></div><div className="pe-master-editorial" aria-live="polite"><div className="pe-stage-label">{masterEditorial[masterIndex][0]}</div><h3>{masterEditorial[masterIndex][1]}</h3><h4>{masterEditorial[masterIndex][2]}</h4><p>{masterEditorial[masterIndex][3]}</p></div></> : active===7 ? <p className="pe-gallery-description">Fotografías reales del entorno y los edificios, vistas territoriales y renders conceptuales.</p> : <><h3>{item.lead}</h3>{active!==6&&<p>{item.body}</p>}</>}
             <div className={"pe-content-grid"+(item.rows.length===0||active===8||active===9?" pe-content-full":"")}>
             {active!==8&&active!==9&&<div className="pe-media-slot">{active===0 ? <div className="pe-sprint02">
               <ProjectMediaViewer key="location" images={mediaByModule[0]!}/>
@@ -133,7 +149,18 @@ export function RealitySection() {
               
               
               {masterView.src ? <ProjectMediaViewer key={masterIndex} images={[masterView]}/> : <div className="pe-media-placeholder">Lámina general pendiente de incorporar.</div>}
-            </div> : active===7 ? <div className="pe-sprint02"><div className="pe-view-switch" aria-label="Categorías de galería"><button type="button" aria-pressed={galleryGroup==="vialidad"} onClick={()=>setGalleryGroup("vialidad")}>Vialidad y accesos (12)</button><button type="button" aria-pressed={galleryGroup==="playas"} onClick={()=>setGalleryGroup("playas")}>Playas y litoral (8)</button><button type="button" aria-pressed={galleryGroup==="entorno"} onClick={()=>setGalleryGroup("entorno")}>Entorno residencial y vistas (9)</button><button type="button" aria-pressed={galleryGroup==="topografia"} onClick={()=>setGalleryGroup("topografia")}>Topografía y terrenos (2)</button><button type="button" aria-pressed={galleryGroup==="instalaciones"} onClick={()=>setGalleryGroup("instalaciones")}>Instalaciones y accesos (2)</button><button type="button" aria-pressed={galleryGroup==="conceptual"} onClick={()=>setGalleryGroup("conceptual")}>Territorio y renders (4)</button></div><ProjectMediaViewer key={galleryGroup} images={galleryGroup==="vialidad"?vialidadMedia:galleryGroup==="playas"?playasMedia:galleryGroup==="entorno"?entornoMedia:galleryGroup==="topografia"?topografiaMedia:galleryGroup==="instalaciones"?instalacionesMedia:mediaByModule[7]!}/></div> : <ProjectMediaViewer key={active} images={mediaByModule[active??-1]??("image" in item?[{src:item.image,label:item.label,caption:item.caption}]:[])}/>}
+            </div> : active===7 ? <div className="pe-gallery-content">
+              <div className="pe-category-strip" aria-label="Categorías de galería">
+                {galleryGroups.map(group=><button type="button" key={group.id} aria-pressed={galleryGroup===group.id} onClick={()=>setGalleryGroup(group.id)}>{group.label} ({group.images.length})</button>)}
+              </div>
+              <ProjectMediaViewer key={galleryGroup} images={currentGallery.images} category={currentGallery.label} numeric/>
+            </div> : active===4 ? <div className="pe-building-media">
+              <div className="pe-category-strip" aria-label="Material de edificios">
+                <button type="button" aria-pressed={buildingGroup==="photos"} onClick={()=>setBuildingGroup("photos")}>Fotografías ({buildingPhotos.length})</button>
+                <button type="button" aria-pressed={buildingGroup==="technical"} onClick={()=>setBuildingGroup("technical")}>Planos y renders ({mediaByModule[4]!.length})</button>
+              </div>
+              {buildingGroup==="photos" ? <ProjectMediaViewer key="buildings-photos" images={buildingPhotos} category="Edificios" numeric/> : <ProjectMediaViewer key="buildings-technical" images={mediaByModule[4]!}/>}
+            </div> : <ProjectMediaViewer key={active} images={mediaByModule[active??-1]??("image" in item?[{src:item.image,label:item.label,caption:item.caption}]:[])}/>}
 
             </div>}
             {item.rows.length>0 && <div className="pe-data-slot"><table><caption>{active===1?"Datos de la etapa / vista":active===8?"Cuadro de superficies · Propuesta preliminar":"Indicadores y superficies"}</caption><tbody>{(active===1?masterView.rows:item.rows).map(([label,value])=><tr key={label} style={active===8&&label==="Total estimado"?{fontWeight:800,color:"#082b4c"}:undefined}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>{active===3 && <section className="pe-tunnel-details"><h3>Ingeniería y Sistema Constructivo</h3><h4>Confiabilidad estructural, industrialización y control de ejecución</h4><p>El <strong>sistema tipo túnel</strong> integra muros y losas de concreto en una estructura monolítica, favoreciendo rigidez, repetitividad y control constructivo.</p><p>Las edificaciones de <strong>Costalinda I</strong> presentaron un <strong>comportamiento favorable durante los eventos sísmicos de 2026</strong>, antecedente que será complementado con evaluaciones geotécnicas y sismorresistentes para la nueva etapa.</p><p className="pe-note">Antecedente reportado por el promotor; no sustituye una evaluación estructural independiente.</p></section>}</div>}
@@ -200,11 +227,26 @@ export function RealitySection() {
         .pe-stats>.pe-note{grid-column:1/-1}
         .pe-explorer{grid-column:1/-1;border-top:1px solid #d1d9df;padding-top:22px;min-width:0}
         .pe-explorer>p{font-size:13px;font-weight:800;letter-spacing:.06em;margin:0 0 14px}
-        .pe-modules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-        .pe-modules button{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;min-height:64px;padding:12px;border:1px solid #d5dbe1;background:#fff;color:#082b4c;text-align:left;font-size:14px;font-weight:700;cursor:pointer}
-        .pe-modules button span:last-child{margin-left:auto;color:#1659a7}
+        .pe-modules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+        .pe-modules button{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-width:0;min-height:58px;padding:10px;border:1px solid #d5dbe1;background:#fff;color:#082b4c;text-align:left;font-size:14px;font-weight:700;cursor:pointer}
+        .pe-modules button span:nth-child(2){min-width:0;overflow-wrap:anywhere}.pe-modules button span:last-child{margin-left:auto;color:#1659a7}
         .pe-modules button:hover,.pe-modules button:focus-visible,.pe-tabs button:focus-visible,.pe-gallery-controls button:focus-visible{outline:2px solid #1659a7;outline-offset:-2px}
         .pe-modal{min-width:0;color:#344659}
+        .pe-section-picker{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;color:#49647d}
+        .pe-section-picker label{font-weight:800;color:#082b4c}
+        .pe-section-picker select{min-width:0;max-width:100%;border:1px solid #c5d1dc;padding:10px 32px 10px 12px;min-height:44px;background:#fff;color:#082b4c;font:inherit;font-weight:700;cursor:pointer;border-radius:4px}
+        .pe-section-picker select:focus-visible,.pe-category-strip button:focus-visible{outline:2px solid #1659a7;outline-offset:2px}
+        .pe-category-strip{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#aab8c5 transparent;padding:2px 2px 4px;white-space:nowrap}
+        .pe-category-strip button{flex:0 0 auto;min-height:44px;padding:8px 12px;border:1px solid #d5dbe1;border-radius:4px;background:#fff;color:#082b4c;font-weight:700;font-size:13px;cursor:pointer}
+        .pe-category-strip button:hover{border-color:#1659a7}
+        .pe-category-strip button[aria-pressed=true]{background:#082b4c;color:#fff;border-color:#082b4c}
+        .pe-gallery .pe-gallery-description{font-size:14px;line-height:1.35;margin:0 0 8px;color:#49647d}
+        .pe-gallery .pe-content-grid{margin-top:4px}
+        .pe-gallery .pe-media-viewer,.pe-building-media .pe-media-viewer{margin-top:4px}
+        .pe-gallery .pe-media-slot figure,.pe-building-media .pe-media-slot figure{margin:0}
+        .pe-gallery .pe-gallery-content{min-width:0}
+        @media(max-width:767px){.pe-section-picker select{flex:1}.pe-section-picker{gap:6px}.pe-category-strip{margin-right:0}.pe-gallery .pe-gallery-description{font-size:13px;line-height:1.3}}
+
         .pe-image-frame{position:relative;min-height:180px;background:#f2f6fa;border-radius:8px;overflow:hidden}.pe-image-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;color:#49647d;font-size:14px}.pe-image-status button{border:1px solid #1659a7;background:white;color:#082b4c;padding:8px;cursor:pointer}.pe-media-viewer figure{margin:12px 0}.pe-media-viewer img{object-fit:contain}.pe-media-count{font-size:13px;color:#49647d;text-align:center;margin:8px 0}.pe-media-viewer .pe-view-switch{margin-bottom:12px}
         .pe-tunnel-details{margin:24px 0;color:#344659}.pe-tunnel-details h3{font-size:clamp(22px,3vw,32px);color:#082b4c;font-weight:800}.pe-tunnel-details h4{font-size:18px;color:#1659a7;margin:8px 0}.pe-tunnel-details p{margin:12px 0;line-height:1.6}
 
@@ -221,7 +263,7 @@ export function RealitySection() {
         .pe-nav-top>button{border-radius:50%;width:44px;font-size:25px;line-height:1}
         .pe-nav-top>button:last-child,.pe-nav-bottom>button:last-child{background:#082b4c;color:white}
         .pe-nav-top>button:disabled,.pe-nav-bottom>button:disabled{opacity:.35;cursor:default}
-        .pe-nav-bottom{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 20px 16px;padding:12px 16px;background:white;border:1px solid #d5dbe1;border-radius:12px;box-shadow:0 -4px 22px #082b4c18,0 7px 18px #082b4c20;z-index:2}
+        .pe-nav-bottom{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 20px 10px;padding:6px 12px;background:white;border:1px solid #d5dbe1;border-radius:12px;box-shadow:0 -4px 22px #082b4c18,0 7px 18px #082b4c20;z-index:2}
         .pe-nav-bottom>button{border-radius:8px;padding:9px 16px;font-size:18px}
         .pe-progress{text-align:center;color:#082b4c;font-size:14px}.pe-progress>div{display:flex;justify-content:center}
         .pe-progress button{display:grid;place-items:center;border:0;background:transparent;padding:0;width:18px;height:24px;cursor:pointer}
@@ -263,7 +305,7 @@ export function RealitySection() {
         .pe-plan-pillars strong{color:#082b4c;font-size:14px;overflow-wrap:anywhere}
         .pe-plan-pillars svg{color:#1659a7}
         @media(max-width:480px){.pe-plan-pillars{grid-template-columns:1fr}.pe-sprint02 .pe-view-switch button{flex:1 1 120px}.pe-phase-track li{padding:8px 2px}.pe-phase-track span{font-size:11px}}
-        @media(max-width:1000px){.pe-section .pe-grid{grid-template-columns:minmax(0,1fr);width:calc(100% - 40px);gap:24px}.pe-section .pe-copy{max-width:none}.pe-section .pe-title{font-size:clamp(28px,9.3cqw,76px)}.pe-stat strong{font-size:clamp(34px,6vw,54px)}}
+        @media(max-width:1000px){.pe-modules{grid-template-columns:repeat(3,minmax(0,1fr))}.pe-section .pe-grid{grid-template-columns:minmax(0,1fr);width:calc(100% - 40px);gap:24px}.pe-section .pe-copy{max-width:none}.pe-section .pe-title{font-size:clamp(28px,9.3cqw,76px)}.pe-stat strong{font-size:clamp(34px,6vw,54px)}}
         @media(max-width:767px){.pe-section .pe-grid{width:calc(100% - 36px);padding-top:112px;padding-bottom:180px;gap:24px}.pe-section .pe-title{font-size:clamp(25px,9.3cqw,54px)}.pe-stat{padding:14px 12px;gap:7px}.pe-stat strong{font-size:clamp(28px,8vw,42px)}.pe-stat span{font-size:13px}.pe-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.pe-modules button{min-height:64px;font-size:13px;padding:10px;gap:7px}.pe-modules svg{width:22px;height:22px}.pe-modal table{font-size:14px}.pe-tabs button{font-size:13px;padding:7px 9px}.pe-modal .pe-note{font-size:13px}}
 
         .pe-promoter-link{display:flex;align-items:center;gap:12px;width:min(100%,430px);margin-top:18px;padding:12px 14px;min-height:64px;background:#fff;color:#082b4c;border:1px solid #b4c5d5;text-align:left;cursor:pointer}

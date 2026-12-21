@@ -1,0 +1,38 @@
+.viewer { min-width:0; }
+.viewer .figure { margin:6px 0 0; min-width:0; }
+.stage { position:relative; display:grid; place-items:center; background:#f2f6fa; border-radius:5px; overflow:hidden; isolation:isolate; min-width:0; touch-action:pan-y; }
+.photoStage { height:clamp(190px,44dvh,510px); }
+.technicalStage { aspect-ratio:4/3; max-height:510px; }
+.stage img { box-sizing:border-box; width:100%!important; height:100%!important; max-height:none!important; min-height:0; object-fit:contain!important; position:absolute; inset:0; }
+.arrow,.expand { display:grid; place-items:center; position:absolute; z-index:2; width:44px; height:44px; border:1px solid #fff; border-radius:50%; background:#082b4c; color:#fff; line-height:1; cursor:pointer; font-weight:700; font-size:30px; box-shadow:0 1px 4px #082b4c44; }
+.prev { left:8px; top:50%; transform:translateY(-50%); }
+.next { right:8px; top:50%; transform:translateY(-50%); }
+.expand { width:44px; height:44px; top:8px; right:8px; font-size:22px; }
+.arrow:disabled,.expand:disabled { opacity:.32; cursor:default; }
+.arrow:not(:disabled):hover,.expand:not(:disabled):hover { background:#1659a7; }
+.arrow:focus-visible,.expand:focus-visible,.numbers button:focus-visible,.lightHeader button:focus-visible { outline:3px solid #509be1; outline-offset:2px; }
+.status { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:8px; color:#49647d; font-size:13px; }
+.status button { color:#082b4c; background:#fff; border:1px solid #1659a7; min-height:44px; padding:8px; cursor:pointer; }
+.meta { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; padding:5px 0 0; font-size:13px; color:#082b4c; }
+.counter { font-weight:800; font-variant-numeric:tabular-nums; flex:1; }
+.meta a { display:inline-flex; min-height:32px; align-items:center; color:#1659a7; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+.viewer .caption { font-size:12px!important; line-height:1.35; margin:0 0 4px!important; color:#49647d; }
+.numbers { display:flex; gap:4px; overflow-x:auto; padding:2px 2px 4px; scrollbar-width:thin; white-space:nowrap; }
+.numbers button { flex:0 0 44px; min-height:44px; padding:0; border:1px solid #d5dbe1; border-radius:4px; background:#fff; color:#082b4c; font-size:13px; font-weight:750; cursor:pointer; font-variant-numeric:tabular-nums; }
+.numbers button[aria-pressed=true] { background:#082b4c; color:#fff; border-color:#082b4c; }
+.numbers button:hover { border-color:#1659a7; }
+.lightbox { position:fixed; inset:0; margin:auto; width:min(96vw,1600px); max-width:none; height:94dvh; max-height:none; border:0; padding:12px; background:#081b2f; color:#fff; border-radius:8px; overflow:hidden; }
+.lightbox[open] { display:flex; flex-direction:column; gap:8px; }
+.lightbox::backdrop { background:#000d; }
+.lightHeader { display:flex; flex:0 0 auto; align-items:center; justify-content:space-between; font-weight:700; gap:12px; padding:0 4px; }
+.lightHeader button { display:grid; place-items:center; width:44px; height:44px; border:1px solid #ffffff80; border-radius:50%; background:#082b4c; color:#fff; font-size:24px; cursor:pointer; }
+.lightStage { position:relative; flex:1 1 auto; min-height:0; display:grid; place-items:center; touch-action:pan-y; }
+.lightStage img { position:absolute; inset:0; width:100%!important; height:100%!important; max-height:none!important; object-fit:contain!important; background:transparent!important; }
+.lightCaption { flex:0 0 auto; margin:0; text-align:center; font-size:13px; }
+@media(max-width:767px) {
+  .photoStage { height:clamp(180px,37dvh,370px); }
+  .technicalStage { max-height:45dvh; }
+  .prev { left:4px; } .next { right:4px; }
+  .expand { top:4px; right:4px; }
+  .lightbox { width:100vw; height:100dvh; border-radius:0; padding:8px; }
+}

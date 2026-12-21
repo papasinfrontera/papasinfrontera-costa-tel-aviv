@@ -14,6 +14,7 @@ export function VisitorTracker(){
   function select(){if(document.querySelector("dialog[open]"))return;let best:Block|null=null,area=0;for(const id of blocks){const el=document.getElementById(id);if(!el)continue;const r=el.getBoundingClientRect(),visible=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));if(visible>area){area=visible;best=id;}}if(area<innerHeight*.15)best=null;if(best!==current){account();saveTime();pendingSeconds=0;current=best;if(best&&best!==lastBlock){enqueue("block_view");lastBlock=best;}}}
   const activity=()=>{lastActivity=performance.now();};
   const click=(event:MouseEvent)=>{activity();const el=event.target instanceof Element?event.target.closest("button,a"):null;if(!el)return;const href=el.getAttribute("href")??"";if(el.hasAttribute("data-volunteer-cta"))enqueue("volunteer_open",el.getAttribute("data-volunteer-cta"));else if(href.startsWith("https://nicolemischel.org/"))enqueue("ally_click","nexos");else if(href.startsWith("https://zakaworld.org"))enqueue("ally_click","zaka");else if(href.startsWith("https://wa.me/"))enqueue("whatsapp_click");else if(el.closest(".hero-progress"))enqueue("slide_view");};
+  const projectMedia=()=>{activity();enqueue("slide_view",null,0,"reality");};
   const play=(e:Event)=>{if(e.target instanceof HTMLVideoElement)enqueue("video_play");};
   const observer=new MutationObserver(()=>{document.querySelectorAll("dialog[open]").forEach(d=>{if(seenDialogs.has(d))return;seenDialogs.add(d);const id=d.id;if(id==="volunteer-dialog")return;if(/explorer/i.test(id))enqueue("explorer_open",id.slice(0,100));});document.querySelectorAll("dialog:not([open])").forEach(d=>seenDialogs.delete(d));});
   observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"],childList:true});
@@ -23,8 +24,8 @@ export function VisitorTracker(){
   const timer=window.setInterval(()=>{account();select();},1000);
   const flushTimer=window.setInterval(()=>{saveTime();void flush()},15000);
   const activityEvents=["pointerdown","pointermove","scroll","touchstart","keydown"] as const;for(const e of activityEvents)window.addEventListener(e,activity,{passive:true});
-  document.addEventListener("click",click,true);document.addEventListener("play",play,true);document.addEventListener("visibilitychange",visibility);window.addEventListener("pagehide",leaving);select();
-  return()=>{stopped=true;clearInterval(timer);clearInterval(flushTimer);observer.disconnect();for(const e of activityEvents)window.removeEventListener(e,activity);document.removeEventListener("click",click,true);document.removeEventListener("play",play,true);document.removeEventListener("visibilitychange",visibility);window.removeEventListener("pagehide",leaving);};
+  window.addEventListener("cta-project-media-view",projectMedia);document.addEventListener("click",click,true);document.addEventListener("play",play,true);document.addEventListener("visibilitychange",visibility);window.addEventListener("pagehide",leaving);select();
+  return()=>{stopped=true;clearInterval(timer);clearInterval(flushTimer);observer.disconnect();for(const e of activityEvents)window.removeEventListener(e,activity);window.removeEventListener("cta-project-media-view",projectMedia);document.removeEventListener("click",click,true);document.removeEventListener("play",play,true);document.removeEventListener("visibilitychange",visibility);window.removeEventListener("pagehide",leaving);};
  },[]);
  return null;
 }
