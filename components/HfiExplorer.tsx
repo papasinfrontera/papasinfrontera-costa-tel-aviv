@@ -1,5 +1,5 @@
 "use client";
-import {useState,useEffect,useRef} from "react";
+import {useState,useEffect,useLayoutEffect,useRef} from "react";
 import {MasterModal} from "./MasterModal";
 export const hfiTabs=["Capital y CAPEX","Presupuesto de obra","Financiación","Cronograma y flujo de caja","OPEX y desarrollo comunitario","Impacto humanitario","Trazabilidad y gobernanza"];
 const stages=[["I",180,0,60,198,288,320,380],["II",180,195,285,353,443,447,535],["III",180,349,439,507,597,601,689],["IV",180,525,615,683,773,777,865],["V-A",120,669,759,804,894,919,986],["V-B",180,866,956,1024,1114,1118,1206]] as const;
@@ -26,41 +26,66 @@ const shortTabs=["Capital y CAPEX","Presupuesto","Financiación","Cronograma","O
 const paths=["M3 10L12 4l9 6M5 10v10h14V10M9 20v-6h6v6","M4 20V4h16v16zM8 8h8M8 12h8M8 16h5","M4 8h16v12H4zM8 8V4h8v4M9 14h6","M4 5h16v15H4zM4 10h16M8 3v4M16 3v4","M12 21V11M12 15C2 15 3 4 3 4s9-1 9 8M12 12c0-8 9-8 9-8s1 11-9 12","M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8M5 21v-4a7 7 0 0 1 14 0v4M2 18v-3M22 18v-3","M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"];
 function Glyph({n}:{n:number}){return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[n%paths.length]}/></svg>}
 function Metric({label,value,index=0,accent=false}:{label:string,value:string,index?:number,accent?:boolean}){return <article className={"hfi-metric"+(accent?" accent":"")}><span className="hfi-icon"><Glyph n={index}/></span><div><small>{label}</small><strong>{value}</strong></div></article>}
-function Pictograms(){return <div className="hfi-pictograms"><article><svg viewBox="0 0 210 65" role="img" aria-label="20 símbolos, 50 familias por símbolo">{Array.from({length:20},(_,i)=><g key={i} transform={"translate("+(5+i%10*20)+","+(3+Math.floor(i/10)*31)+")"}><path d="M0 9 L8 1 L16 9 V25 H0Z" fill="#17456a"/><rect x="6" y="15" width="4" height="10" fill="white"/></g>)}</svg><strong>1.000</strong><span>Familias beneficiarias</span><small>1 casa = 50 familias</small></article><article><svg viewBox="0 0 210 78" role="img" aria-label="25 símbolos, 200 personas por símbolo">{Array.from({length:25},(_,i)=><g key={i} transform={"translate("+(5+i%10*20)+","+(Math.floor(i/10)*25)+")"} fill="#23865b"><circle cx="8" cy="4" r="4"/><path d="M4 10h8l3 9h-4v6H5v-6H1z"/></g>)}</svg><strong>5.000</strong><span>Personas estimadas</span><small>1 símbolo = 200 personas</small></article></div>}
+function Pictograms({indicatorLabels=false}:{indicatorLabels?:boolean}={}){return <div className="hfi-pictograms"><article><svg viewBox="0 0 210 65" role="img" aria-label="20 símbolos, 50 familias por símbolo">{Array.from({length:20},(_,i)=><g key={i} transform={"translate("+(5+i%10*20)+","+(3+Math.floor(i/10)*31)+")"}><path d="M0 9 L8 1 L16 9 V25 H0Z" fill="#17456a"/><rect x="6" y="15" width="4" height="10" fill="white"/></g>)}</svg><strong>1.000</strong><span>Familias beneficiarias</span><small>1 casa = 50 familias</small></article><article><svg viewBox="0 0 210 78" role="img" aria-label="25 símbolos, 200 personas por símbolo">{Array.from({length:25},(_,i)=><g key={i} transform={"translate("+(5+i%10*20)+","+(Math.floor(i/10)*25)+")"} fill="#23865b"><circle cx="8" cy="4" r="4"/><path d="M4 10h8l3 9h-4v6H5v-6H1z"/></g>)}</svg><strong>5.000</strong><span>{indicatorLabels?"Personas beneficiadas estimadas":"Personas estimadas"}</span><small>1 símbolo = 200 personas</small></article></div>}
 function FundingBars(){return <div className="hfi-funding-bars"><h4>Origen potencial de los recursos</h4><strong className="hfi-big">{money(total)}</strong><div className="hfi-stacked"><span style={{width:gift/total*100+"%",background:"#23865b"}}>32,77%</span><span style={{width:coop/total*100+"%",background:"#17456a"}}>67,23%</span></div><div className="hfi-pair"><div><small>Capital filantrópico</small><b>{money(gift)}</b></div><div><small>Financiación institucional potencial</small><b>{money(coop)}</b></div></div><h4>Modelo habitacional por familia</h4><strong>{money(51038.4)}</strong><div className="hfi-stacked"><span style={{width:"80%",background:"#17456a"}}>80%</span><span style={{width:"20%",background:"#23865b"}}>20%</span></div><div className="hfi-pair"><div><small>Financiación institucional potencial</small><b>{money(40830.72)}</b></div><div><small>Complemento filantrópico</small><b>{money(10207.68)}</b></div></div><div className="hfi-inline"><b>3,05×</b><span>Multiplicador potencial de financiación</span></div></div>}
 export function HfiExplorer({open,onClose,tab,onTab}:{open:boolean,onClose:()=>void,tab:number,onTab:(n:number)=>void}){
 const [graph,setGraph]=useState(false);const [stage,setStage]=useState(-1);const [page,setPage]=useState(0);const [traceIndex,setTraceIndex]=useState(0);const [compact,setCompact]=useState(false);const [tiny,setTiny]=useState(false);const viewRef=useRef<HTMLDivElement>(null);
+const [mobile,setMobile]=useState(false);
+const [viewSize,setViewSize]=useState({width:0,height:0});
+const [splitKey,setSplitKey]=useState<string|null>(null);
+const contentRef=useRef<HTMLDivElement>(null);
+const innerRef=useRef<HTMLDivElement>(null);
+useEffect(()=>{const mq=window.matchMedia("(max-width: 767px)");const update=()=>setMobile(mq.matches);update();mq.addEventListener("change",update);return()=>mq.removeEventListener("change",update)},[]);
 const navigate=(n:number)=>{onTab(Math.max(0,Math.min(6,n)));setPage(0);setStage(-1);setTraceIndex(0)};
 useEffect(()=>{if(!open)return;const handler=(e:KeyboardEvent)=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!["ArrowLeft","ArrowRight"].includes(e.key))return;const el=e.target as HTMLElement;if(el?.closest("input,select,textarea,[contenteditable=true]"))return;e.preventDefault();navigate(tab+(e.key==="ArrowRight"?1:-1))};document.addEventListener("keydown",handler);return()=>document.removeEventListener("keydown",handler)},[open,tab,onTab]);
-useEffect(()=>{if(!open||!viewRef.current)return;const el=viewRef.current;const ro=new ResizeObserver(([entry])=>{setCompact(entry.contentRect.height<375||entry.contentRect.width<500);setTiny(entry.contentRect.height<235)});ro.observe(el);return()=>ro.disconnect()},[open]);
+useEffect(()=>{if(!open||!viewRef.current)return;const el=viewRef.current;const ro=new ResizeObserver(([entry])=>{setCompact(entry.contentRect.height<375||entry.contentRect.width<500);setTiny(entry.contentRect.height<235);const width=Math.round(entry.contentRect.width),height=Math.round(entry.contentRect.height);setViewSize(size=>size.width===width&&size.height===height?size:{width,height})});ro.observe(el);return()=>ro.disconnect()},[open]);
 useEffect(()=>{setPage(0)},[tab,graph,compact,tiny]);
 const chosen=stage<0?null:stages[stage];
 const allocation=[{label:"CAPEX habitacional",value:capex,color:"#17456a"},{label:"Equipamiento urbano y sostenibilidad",value:development,color:"#23865b"},{label:"Fondo de Gestión y Cooperación Humanitaria",value:opex,color:"#c5a34f"}];
-const chartPages=graph&&compact&&(tab===2||tab===5)?2:1;
-const paged=compact&&!graph;
-const count=tiny?2:3;
+// Desktop keeps the previous pagination. On mobile, first lay out the full
+// module and measure its natural height against the actual scroll viewport.
+const fitKey=tab+":"+Number(graph)+":"+viewSize.width+":"+viewSize.height;
+const mobileSplit=mobile&&splitKey===fitKey;
+const canSplit=!graph||tab===2||tab===5;
+useLayoutEffect(()=>{
+  if(!open||!mobile||mobileSplit||!canSplit||!viewSize.height)return;
+  const panel=contentRef.current,inner=innerRef.current;
+  if(!panel||!inner)return;
+  const measure=()=>{if(panel.clientHeight>0&&panel.scrollHeight>panel.clientHeight+2)setSplitKey(fitKey)};
+  measure();
+  const observer=new ResizeObserver(measure);observer.observe(panel);observer.observe(inner);
+  return()=>observer.disconnect();
+},[open,mobile,mobileSplit,canSplit,fitKey,viewSize.height]);
+useLayoutEffect(()=>{if(mobile&&contentRef.current)contentRef.current.scrollTop=0},[mobile,tab,graph,page]);
+useEffect(()=>{if(mobile)setPage(0)},[fitKey,mobile]);
+const chartPages=graph&&(mobile?mobileSplit:compact)&&(tab===2||tab===5)?2:1;
+const paged=(mobile?mobileSplit:compact)&&!graph;
+const count=mobile?3:tiny?2:3;
 const pages=paged?Math.ceil(6/count):chartPages;
 const show=(i:number)=>!paged||Math.floor(i/count)===page;
 const graphFunding=tab===2&&graph;
+const fundingOrigin=<Allocation items={[{label:"Capital filantrópico",value:gift,color:"#23865b"},{label:"Financiación institucional potencial",value:coop,color:"#17456a"}]} base={total}/>;
+const fundingFamily=<div className="hfi-funding-bars"><h4>Modelo habitacional por familia</h4><strong>{money(51038.4)}</strong><div className="hfi-stacked"><span style={{width:"80%",background:"#17456a"}}>80%</span><span style={{width:"20%",background:"#23865b"}}>20%</span></div><div className="hfi-pair"><div><small>Institucional potencial</small><b>{money(40830.72)}</b></div><div><small>Complemento filantrópico</small><b>{money(10207.68)}</b></div></div><div className="hfi-inline"><b>3,05×</b><span>Multiplicador potencial</span></div></div>;
 function gantt(){const axisStart=chosen?chosen[2]:0,axisEnd=chosen?chosen[7]:1260,scale=(d:number)=>70+(d-axisStart)/(axisEnd-axisStart)*520;const ticks=chosen?Array.from({length:5},(_,i)=>axisStart+(axisEnd-axisStart)*i/4):[0,300,600,900,1200];return <div className="hfi-gantt"><div className="hfi-gantt-head"><select aria-label="Seleccionar etapa" value={stage} onChange={e=>setStage(Number(e.target.value))}><option value={-1}>Todas las etapas</option>{stages.map((s,i)=><option key={s[0]} value={i}>Etapa {s[0]}</option>)}</select><div className="hfi-stage-buttons">{["Total",...stages.map(s=>s[0])].map((s,i)=><button key={s} aria-pressed={stage===i-1} onClick={()=>setStage(i-1)}>{s}</button>)}</div></div><svg viewBox="0 0 615 205" role="img" aria-label="Cronograma proyectado por etapas"><g fontSize="12" fill="#52677a">{ticks.map((d,i)=><g key={i}><line x1={scale(d)} x2={scale(d)} y1="20" y2="198" stroke="#dbe4ec"/><text x={scale(d)} y="14" textAnchor="middle">M{Math.ceil(d/30)}</text></g>)}</g>{(chosen?[chosen]:stages).map((s,i)=><g key={s[0]}><text x="62" y={35+i*28} textAnchor="end" fill="#17456a" fontSize="13">{s[0]}</text>{[[s[2],s[3],"#98a5b5"],[s[3],s[4],"#17456a"],[s[4],s[5],"#5689af"],[s[6],s[7],"#23865b"]].map(([a,b,c],j)=><rect key={j} x={scale(Number(a))} y={23+i*28+(j===3?14:0)} width={scale(Number(b))-scale(Number(a))} height={j===3?6:12} rx="2" fill={String(c)}/>)}</g>)}</svg><div className="hfi-key">{[["Urbanismo","#98a5b5"],["Estructuras","#17456a"],["Cierre de obra","#5689af"],["Recuperación","#23865b"]].map(([t,c])=><span key={t}><i style={{background:c}}/>{t}</span>)}</div><div className="hfi-gantt-summary"><span>{chosen?chosen[1]:"1.020"} unidades</span><span>Entrega M{chosen?Math.ceil(chosen[5]/30):38}</span><span>Recuperación M{chosen?Math.ceil(chosen[7]/30):41}</span></div></div>}
-return <MasterModal open={open} onClose={onClose} labelledBy="hfi-heading" headerLabel="COSTA TEL AVIV / INTELIGENCIA FINANCIERA HUMANITARIA" bodyClassName="hfi-body" resetKey={tab} footer={<div className="hfi-footer"><button className="hfi-prev" disabled={tab===0} onClick={()=>navigate(tab-1)}>← <span>Anterior</span></button><div className="hfi-progress-wrap"><nav className="hfi-progress" aria-label="Avance entre módulos">{hfiTabs.map((t,i)=><button key={t} aria-label={"Ir a "+t} title={t} aria-current={tab===i?"step":undefined} data-past={i<tab} onClick={()=>navigate(i)}>{i+1}</button>)}</nav><small aria-live="polite">{tab+1} / 7</small></div><button className="hfi-next" onClick={()=>tab===6?onClose():navigate(tab+1)}>{tab===6?"Cerrar":"Siguiente"} <span aria-hidden="true">→</span></button></div>}>
-<div className="hfi-shell" data-hfi-version="5.4"><div className="hfi-top"><h2 id="hfi-heading">Recursos con propósito.</h2><div className="hfi-switch"><button aria-pressed={!graph} onClick={()=>setGraph(false)}>Indicadores</button><button aria-pressed={graph} onClick={()=>setGraph(true)}>Gráficos</button></div></div>
-<nav className="hfi-tabs" aria-label="Módulos financieros">{shortTabs.map((t,i)=><button key={t} title={hfiTabs[i]} aria-current={tab===i?"page":undefined} onClick={()=>navigate(i)}>{i+1}. {t}</button>)}</nav>
-<select className="hfi-select" aria-label="Módulo financiero" value={tab} onChange={e=>navigate(Number(e.target.value))}>{hfiTabs.map((t,i)=><option key={t} value={i}>{i+1}. {t}</option>)}</select>
-<div className="hfi-heading"><Glyph n={tab}/><h3>{hfiTabs[tab]}</h3></div>
-<div className="hfi-view" ref={viewRef} data-compact={compact} data-tiny={tiny}>
-{!graph?(
+const content=!graph?(
 tab===1?<div className="hfi-budget">{budget.map((b,i)=>show(i)&&<article key={b[0]}><div><span>{b[0]}</span><b>{money(b[1])}</b><em>{b[2].toFixed(2).replace(".",",")}%</em></div><div className="hfi-track"><i style={{width:b[2]+"%",background:colors[i]}}/></div></article>)}{show(5)&&<div className="hfi-total"><small>CAPEX habitacional total</small><b>{money(capex)}</b></div>}</div>:
-tab===5?<><div className="hfi-impact">{(!compact||page===0)&&!tiny&&<Pictograms/>}<div className="hfi-kpis">{kpis[5].map(([label,value],i)=>(compact?show(i):i>=2)&&<Metric key={label} label={label} value={value} index={i===0?0:i===1?5:i} accent={i===1}/>)}</div></div></>:
+tab===5?<><div className="hfi-impact">{(mobile?(!mobileSplit||page===0):(!compact||page===0)&&!tiny)&&<Pictograms indicatorLabels={mobile}/>}<div className="hfi-kpis">{kpis[5].map(([label,value],i)=>(mobile?i>=2&&show(i):compact?show(i):i>=2)&&<Metric key={label} label={label} value={value} index={i===0?0:i===1?5:i} accent={i===1}/>)}</div></div></>:
 tab===6?<div className="hfi-trace">{trace.map(([a,b],i)=>show(i)&&<article key={a}><span className="hfi-icon"><Glyph n={i}/></span><div><b>{i+1}. {a}</b><small>{b}</small></div></article>)}</div>:
 <div className={"hfi-kpis hfi-kpis-"+tab}>{kpis[tab].map(([label,value],i)=>show(i)&&<Metric key={label} label={label} value={value} index={tab+i} accent={(tab===0&&i===1)||(tab===2&&(i===0||i===3))||(tab===4&&i===1)}/>)}</div>
 ):tab===0?<div className="hfi-capital-graph"><strong className="hfi-big">{money(total)}</strong><small>Recursos globales proyectados</small>{allocation.map(p=><div key={p.label}><div className="hfi-pair"><span>{p.label}</span><b>{money(p.value)}</b></div><div className="hfi-track"><i style={{width:p.value/total*100+"%",background:p.color}}/></div></div>)}</div>:
 tab===1?<Allocation items={budget.map((b,i)=>({label:b[0],value:b[1],color:colors[i]}))} base={capex}/>:
-tab===2?(compact?(page===0?<Allocation items={[{label:"Capital filantrópico",value:gift,color:"#23865b"},{label:"Financiación institucional potencial",value:coop,color:"#17456a"}]} base={total}/>:<div className="hfi-funding-bars"><h4>Modelo habitacional por familia</h4><strong>{money(51038.4)}</strong><div className="hfi-stacked"><span style={{width:"80%",background:"#17456a"}}>80%</span><span style={{width:"20%",background:"#23865b"}}>20%</span></div><div className="hfi-pair"><div><small>Institucional potencial</small><b>{money(40830.72)}</b></div><div><small>Complemento filantrópico</small><b>{money(10207.68)}</b></div></div><div className="hfi-inline"><b>3,05×</b><span>Multiplicador potencial</span></div></div>):<FundingBars/>):
+tab===2?(mobile?(mobileSplit?(page===0?fundingOrigin:fundingFamily):<>{fundingOrigin}{fundingFamily}</>):compact?(page===0?fundingOrigin:fundingFamily):<FundingBars/>):
 tab===3?gantt():
 tab===4?<Allocation items={allocation.slice(1)} base={development+opex}/>:
-tab===5?<div className="hfi-impact-graph">{(!compact||page===0)&&<Pictograms/>}{(!compact||page===1)&&<div><h4>Aplicación potencial de los recursos</h4><div className="hfi-stacked">{allocation.map(p=><span key={p.label} style={{width:p.value/total*100+"%",background:p.color}}/>)}</div><div className="hfi-legend">{allocation.map(p=><div key={p.label}><i style={{background:p.color}}/><span>{p.label}</span><b>{money(p.value)}</b></div>)}</div></div>}</div>:
-<div className="hfi-trace-flow"><div className="hfi-flow-grid">{trace.map(([a],i)=><button key={a} aria-pressed={traceIndex===i} onClick={()=>setTraceIndex(i)}><Glyph n={i}/><b>{i+1}. {a}</b><span aria-hidden="true">{i===5?"✓":"→"}</span></button>)}</div><article><strong>{trace[traceIndex][0]}</strong><p>{trace[traceIndex][1]}</p></article></div>}
+tab===5?<div className="hfi-impact-graph">{(!(mobile?mobileSplit:compact)||page===0)&&<Pictograms/>}{(!(mobile?mobileSplit:compact)||page===1)&&<div><h4>Aplicación potencial de los recursos</h4><div className="hfi-stacked">{allocation.map(p=><span key={p.label} style={{width:p.value/total*100+"%",background:p.color}}/>)}</div><div className="hfi-legend">{allocation.map(p=><div key={p.label}><i style={{background:p.color}}/><span>{p.label}</span><b>{money(p.value)}</b></div>)}</div></div>}</div>:
+<div className="hfi-trace-flow"><div className="hfi-flow-grid">{trace.map(([a],i)=><button key={a} aria-pressed={traceIndex===i} onClick={()=>setTraceIndex(i)}><Glyph n={i}/><b>{i+1}. {a}</b><span aria-hidden="true">{i===5?"✓":"→"}</span></button>)}</div><article><strong>{trace[traceIndex][0]}</strong><p>{trace[traceIndex][1]}</p></article></div>;
+return <MasterModal open={open} onClose={onClose} labelledBy="hfi-heading" headerLabel="COSTA TEL AVIV / INTELIGENCIA FINANCIERA HUMANITARIA" bodyClassName="hfi-body" resetKey={tab} footer={<div className="hfi-footer"><button className="hfi-prev" disabled={tab===0} onClick={()=>navigate(tab-1)}>← <span>Anterior</span></button><div className="hfi-progress-wrap"><nav className="hfi-progress" aria-label="Avance entre módulos">{hfiTabs.map((t,i)=><button key={t} aria-label={"Ir a "+t} title={t} aria-current={tab===i?"step":undefined} data-past={i<tab} onClick={()=>navigate(i)}>{i+1}</button>)}</nav><small aria-live="polite">{tab+1} / 7</small></div><button className="hfi-next" onClick={()=>tab===6?onClose():navigate(tab+1)}>{tab===6?"Cerrar":"Siguiente"} <span aria-hidden="true">→</span></button></div>}>
+<div className="hfi-shell" data-hfi-version={mobile?"5.5":"5.4"}><div className="hfi-top"><h2 id="hfi-heading">Recursos con propósito.</h2><div className="hfi-switch"><button aria-pressed={!graph} onClick={()=>setGraph(false)}>Indicadores</button><button aria-pressed={graph} onClick={()=>setGraph(true)}>Gráficos</button></div></div>
+<nav className="hfi-tabs" aria-label="Módulos financieros">{shortTabs.map((t,i)=><button key={t} title={hfiTabs[i]} aria-current={tab===i?"page":undefined} onClick={()=>navigate(i)}>{i+1}. {t}</button>)}</nav>
+<select className="hfi-select" aria-label="Módulo financiero" value={tab} onChange={e=>navigate(Number(e.target.value))}>{hfiTabs.map((t,i)=><option key={t} value={i}>{i+1}. {t}</option>)}</select>
+<div className="hfi-heading"><Glyph n={tab}/><h3>{hfiTabs[tab]}</h3></div>
+<div className="hfi-view" ref={viewRef} data-compact={compact} data-tiny={tiny}>
+{mobile?<div className="hfi-mobile-content" ref={contentRef}><div className="hfi-content-inner" ref={innerRef}>{content}</div></div>:content}
 {pages>1&&<nav className="hfi-pages" aria-label="Páginas de contenido">{Array.from({length:pages},(_,i)=><button key={i} aria-pressed={page===i} onClick={()=>setPage(i)}>{i+1} / {pages}</button>)}</nav>}
 </div><p className="hfi-note">Escenario proyectado sujeto a financiación y acuerdos institucionales. Mecanismos de control propuestos.</p></div>
 <style>{`
@@ -169,4 +194,55 @@ dialog:has(.hfi-shell)>header{padding:8px 24px}
 .hfi-view[data-tiny=true] .hfi-allocation svg{max-height:80px}
 @media(max-width:767px){dialog:has(.hfi-shell){height:100dvh;max-height:100dvh;width:100%}.hfi-body{padding:8px 12px!important}.hfi-shell{gap:7px}.hfi-tabs{display:none}.hfi-select{display:block;width:100%}.hfi-top{flex-wrap:wrap}.hfi-top h2{font-size:25px}.hfi-metric,.hfi-trace article{padding:8px;gap:5px}.hfi-icon{width:23px;height:23px;flex-basis:23px}.hfi-icon svg{width:20px;height:20px}.hfi-metric strong{font-size:clamp(18px,4.2vw,26px)}.hfi-allocation{grid-template-columns:1fr;gap:4px}.hfi-allocation svg{max-height:20vh}.hfi-legend{gap:5px}.hfi-budget article>div:first-child{grid-template-columns:minmax(0,1fr) auto;gap:3px}.hfi-budget em{grid-column:2;grid-row:2}.hfi-footer{padding:8px;gap:7px}.hfi-footer .hfi-prev,.hfi-footer .hfi-next{font-size:12px;padding:6px;min-height:40px}.hfi-prev span{display:none}.hfi-progress button{width:24px;height:24px;min-height:24px;min-width:24px;font-size:11px}.hfi-stage-buttons{display:none}.hfi-gantt svg{height:24vh}.hfi-key{font-size:10px;gap:5px}.hfi-note{font-size:10px}.hfi-pictograms svg{max-height:75px}.hfi-legend>div{font-size:12px}}
 @media(max-height:580px){.hfi-tabs{display:none}.hfi-select{display:block;width:100%}.hfi-shell{gap:5px}.hfi-top h2{font-size:20px}.hfi-top button{min-height:30px;padding:4px}.hfi-heading h3{font-size:18px}.hfi-heading svg{width:20px;height:20px}.hfi-allocation svg{max-height:15vh}.hfi-gantt svg{height:18vh}.hfi-footer{padding-top:5px;padding-bottom:5px}.hfi-note{font-size:10px}.hfi-metric{padding:5px}.hfi-budget{gap:4px}.hfi-pictograms svg{max-height:45px}}
+
+/* V1.23.5: mobile-only natural-height layout; desktop declarations above untouched. */
+@media(max-width:767px){
+  dialog:has(.hfi-shell)>header{padding:5px 12px;gap:8px}
+  dialog:has(.hfi-shell)>header>span{font-size:11px;letter-spacing:.07em;line-height:1.4}
+  .hfi-body{padding:8px 12px!important}
+  .hfi-shell{gap:7px}
+  .hfi-top h2{font-size:clamp(22px,6vw,25px)}
+  .hfi-switch button,.hfi-select{min-height:44px}
+  .hfi-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .hfi-view{gap:6px}
+  .hfi-mobile-content{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+  .hfi-content-inner{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .hfi-mobile-content .hfi-kpis,.hfi-mobile-content .hfi-trace{gap:7px}
+  .hfi-mobile-content .hfi-metric,.hfi-mobile-content .hfi-trace article{padding:9px 7px;gap:5px}
+  .hfi-mobile-content .hfi-icon{width:20px;height:20px;flex-basis:20px}
+  .hfi-mobile-content .hfi-icon svg{width:19px;height:19px}
+  .hfi-mobile-content .hfi-metric small,.hfi-mobile-content .hfi-trace small{font-size:12px;line-height:1.25}
+  .hfi-mobile-content .hfi-metric strong{font-size:clamp(16px,4.5vw,23px);line-height:1.15;font-variant-numeric:tabular-nums}
+  .hfi-mobile-content .hfi-budget{gap:8px}
+  .hfi-mobile-content .hfi-budget article{gap:3px}
+  .hfi-mobile-content .hfi-budget article>div:first-child{grid-template-columns:minmax(0,1fr) auto;font-size:12px;gap:2px 6px}
+  .hfi-mobile-content .hfi-budget b{font-size:15px}
+  .hfi-mobile-content .hfi-budget em{font-size:11px}
+  .hfi-mobile-content .hfi-track{height:7px}
+  .hfi-mobile-content .hfi-total{padding:8px}
+  .hfi-mobile-content .hfi-total b{font-size:clamp(17px,5vw,24px)}
+  .hfi-mobile-content .hfi-pictograms{gap:7px}
+  .hfi-mobile-content .hfi-pictograms article{padding:6px;gap:3px}
+  .hfi-mobile-content .hfi-pictograms strong{font-size:26px}
+  .hfi-mobile-content .hfi-pictograms svg{max-height:64px}
+  .hfi-mobile-content .hfi-pictograms span{font-size:12px}
+  .hfi-mobile-content .hfi-pictograms small{font-size:11px}
+  .hfi-mobile-content .hfi-trace b{font-size:14px}
+  .hfi-pages{flex-shrink:0;margin-top:0}
+  .hfi-pages button{min-height:44px}
+  .hfi-footer{padding:5px 10px max(5px,env(safe-area-inset-bottom));gap:7px}
+  .hfi-footer .hfi-prev,.hfi-footer .hfi-next{min-height:44px;padding:6px 10px;font-size:13px;white-space:nowrap}
+  .hfi-footer .hfi-prev span{display:inline}
+  .hfi-progress-wrap{flex:1 1 auto;max-width:none}
+  .hfi-progress-wrap .hfi-progress{display:none}
+  .hfi-progress-wrap small{font-size:12px;font-weight:700;white-space:nowrap;color:#17456a}
+  .hfi-note{font-size:11px;line-height:1.25}
+  .hfi-mobile-content .hfi-pair b{overflow-wrap:anywhere}
+}
+@media(max-width:350px){
+  .hfi-mobile-content .hfi-icon{width:17px;height:17px;flex-basis:17px}
+  .hfi-mobile-content .hfi-icon svg{width:17px;height:17px}
+  .hfi-mobile-content .hfi-metric strong{font-size:15px}
+  .hfi-footer .hfi-prev,.hfi-footer .hfi-next{padding:5px 7px;font-size:12px}
+}
 `}</style></MasterModal>}
