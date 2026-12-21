@@ -57,3 +57,18 @@
   :global(.pe-gallery) .photoStage { height:clamp(170px,31dvh,330px); }
   :global(.pe-housing) .photoStage { height:clamp(180px,33dvh,350px); }
 }
+
+/* Keep landscape plans intact without reserving an oversized image panel on phones. */
+:global(.pe-master-plan) .technicalStage { aspect-ratio:auto; height:clamp(220px,34dvh,440px); }
+:global(.pe-master-plan) .quickControls { flex:1 1 100%; }
+:global(.pe-master-plan) .quickControls button { flex:1 1 0; }
+:global(.pe-master-plan) .numbers { flex:1 1 100%; }
+@media(max-width:767px) {
+  .technicalStage { aspect-ratio:auto; height:clamp(155px,min(32dvh,59vw),280px); max-height:none; }
+  :global(.pe-master-plan) .technicalStage { height:clamp(155px,min(32dvh,59vw),280px); }
+  .viewer .figure { margin-bottom:8px; }
+  .meta { padding-top:2px; gap:4px 8px; font-size:12px; }
+  .meta a { min-height:44px; }
+  .caption { font-size:12px; }
+  .photoNavigation { gap:3px; }
+}

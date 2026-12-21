@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ProjectMediaViewer, warmProjectImage, type ProjectMedia } from "@/components/ProjectMediaViewer";
+import { useEffect, useRef, useState } from "react";
+import { ProjectMediaViewer, type ProjectMedia } from "@/components/ProjectMediaViewer";
 import { buildingPhotos } from "@/data/project-buildings";
 import { galleryDestination } from "@/data/gallery-navigation";
 import { DetailModal } from "@/components/DetailModal";
@@ -40,6 +40,8 @@ const masterViews = [
  {src:"/hero/originals/etapa-5.png",label:"Etapa 5",caption:"Plano original de la etapa final.",title:"Etapa 5",subtitle:"Expansión final del desarrollo residencial.",rows:[["Edificios","10 · 25–34"],["Viviendas","300"],["Estacionamientos previstos","150"]]},
  {src:"/hero/hero-04-voluntades.webp",label:"Render · Visión integral",caption:"Render conceptual de comunidad; no constituye un plano integrado de implantación.",title:"Visión integral",subtitle:"Programa completo de desarrollo en cinco etapas.",rows:[["Etapas","5"],["Edificios proyectados","34"],["Viviendas proyectadas","1.020"],["Estacionamientos previstos","510"],["Etapa 1","180 viviendas"],["Etapas 2, 3 y 4","540 viviendas"],["Etapa 5","300 viviendas"]]}
 ];
+
+const masterMedia: ProjectMedia[] = masterViews.map(view=>({...view,alt:view.label}));
 
 const mediaByModule: Partial<Record<number, readonly ProjectMedia[]>> = {
  0:[{src:"/hero/croquis-ubicacion.svg",label:"Croquis de ubicación",caption:"Croquis original aportado por el promotor · ruta referencial."},{src:"/hero/originals/mapa-regional.png",label:"Mapa regional",caption:"Imagen satelital regional de referencia, presentada sin alteraciones."},{src:"/hero/hero-01-territorio.webp",label:"Vista aérea",caption:"Fotografía original del territorio · Litoral Oeste."}],
@@ -90,6 +92,7 @@ export function RealitySection() {
   const [masterIndex,setMasterIndex]=useState(0);
   const [galleryGroup,setGalleryGroup]=useState<GalleryGroup>("vialidad");
   const [galleryIndex,setGalleryIndex]=useState(0);
+  const categoryStrip=useRef<HTMLDivElement>(null);
   const [buildingGroup,setBuildingGroup]=useState<"photos"|"technical">("photos");
   const galleryPosition=galleryGroups.findIndex(group=>group.id===galleryGroup);
   const currentGallery=galleryGroups[galleryPosition];
@@ -99,7 +102,13 @@ export function RealitySection() {
   function chooseGallery(group:GalleryGroup,index=0){setGalleryGroup(group);setGalleryIndex(index);}
   function stepGallery(delta:-1|1){const destination=galleryDestination(gallerySizes,galleryPosition,galleryIndex,delta);if(destination)chooseGallery(galleryGroups[destination.group].id,destination.index);}
   const masterView=masterViews[masterIndex];
-  useEffect(()=>{if(active!==1)return;const next=masterViews.slice(masterIndex+1).find(v=>v.src);const timer=window.setTimeout(()=>warmProjectImage(next?.src),800);return ()=>window.clearTimeout(timer)},[active,masterIndex]);
+  useEffect(()=>{
+    const strip=categoryStrip.current,selected=strip?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if(!strip||!selected)return;
+    const bounds=strip.getBoundingClientRect(),item=selected.getBoundingClientRect();
+    if(item.left<bounds.left||item.right>bounds.right)
+      strip.scrollLeft+=item.left-bounds.left-(bounds.width-item.width)/2;
+  },[active,galleryGroup]);
   const item = active !== null && active >= 0 ? modules[active] : null;
   function select(index:number) { setMasterIndex(0); chooseGallery("vialidad"); setBuildingGroup("photos"); setActive(index); }
   useEffect(()=>{const handler=(e:Event)=>{const d=(e as CustomEvent).detail;if(d?.target!=="project"||!explorerOrder.some(i=>i===d.index))return;setMasterIndex(d.index===1&&Number.isInteger(d.view)&&d.view>=0&&d.view<masterViews.length?d.view:0);chooseGallery("vialidad");setBuildingGroup("photos");setActive(d.index);};window.addEventListener("cta-footer-navigation",handler);return()=>window.removeEventListener("cta-footer-navigation",handler);},[]);
@@ -136,19 +145,19 @@ export function RealitySection() {
       <div className="reality-landscape" aria-hidden="true">
         <div className="reality-sun"/><div className="reality-ridge reality-ridge--back"/><div className="reality-ridge reality-ridge--front"/><div className="reality-water"/>
       </div>
-      <DetailModal id="project-explorer" compact section="04 · PROYECTO Y EXPERIENCIA" open={active!==null} title={item?.label ?? "El proyecto: una plataforma real"} onClose={()=>setActive(null)} footer={navButtons(false)} titleActions={<nav className="pe-section-picker" aria-label="Módulos del proyecto">
+      <DetailModal id="project-explorer" compact section="04 · PROYECTO Y EXPERIENCIA" open={active!==null} title={item?.label ?? "Promotores y trayectoria"} onClose={()=>setActive(null)} footer={navButtons(false)} titleActions={<nav className="pe-section-picker" aria-label="Módulos del proyecto">
             <label htmlFor="pe-section-select">Secciones</label>
             <select id="pe-section-select" value={active??-1} onChange={e=>select(Number(e.target.value))}>
               {explorerOrder.map(index=><option key={index} value={index}>{index===-1?"Promotores y trayectoria":modules[index].label}</option>)}
             </select>
           </nav>}>
-        <div className={"pe-modal"+(active===7?" pe-gallery":active===4?" pe-buildings":active===5?" pe-housing":"")}>
+        <div className={"pe-modal"+(active===7?" pe-gallery":active===4?" pe-buildings":active===5?" pe-housing":active===1?" pe-master-plan":"")}>
 
           {item ? <>
-            {active===1 ? <><div className="pe-sprint02 pe-master-selector"><div className="pe-view-switch" aria-label="Seleccionar etapa">{masterViews.map((view,i)=><button type="button" key={view.label} aria-pressed={masterIndex===i} onPointerEnter={()=>warmProjectImage(view.src)} onFocus={()=>warmProjectImage(view.src)} onClick={()=>setMasterIndex(i)}>{view.label}</button>)}</div></div><div className="pe-master-editorial" aria-live="polite"><div className="pe-stage-label">{masterEditorial[masterIndex][0]}</div><h3>{masterEditorial[masterIndex][1]}</h3><h4>{masterEditorial[masterIndex][2]}</h4><p>{masterEditorial[masterIndex][3]}</p></div></> : active===7 ? <p className="pe-gallery-description">Fotografías reales del entorno y los edificios, vistas territoriales y renders conceptuales.</p> : <><h3>{item.lead}</h3>{active!==6&&<p>{item.body}</p>}</>}
+            {active===1 ? <div className="pe-master-selector"><label htmlFor="pe-master-select">Vista del plan</label><select id="pe-master-select" value={masterIndex} onChange={e=>setMasterIndex(Number(e.target.value))}>{masterViews.map((view,i)=><option key={view.label} value={i}>{String(i+1).padStart(2,"0")} · {view.label}</option>)}</select></div> : active===7 ? <p className="pe-gallery-description">Fotografías reales del entorno y los edificios, vistas territoriales y renders conceptuales.</p> : <><h3>{item.lead}</h3>{active!==6&&<p>{item.body}</p>}</>}
             <div className={"pe-content-grid"+(item.rows.length===0||active===8||active===9?" pe-content-full":"")}>
             {active!==8&&active!==9&&<div className="pe-media-slot">{active===0 ? <div className="pe-sprint02">
-              <ProjectMediaViewer key="location" images={mediaByModule[0]!}/>
+              <ProjectMediaViewer key="location" images={mediaByModule[0]!} quickNavigation technical/>
               <div className="pe-sprint-metrics">
                 <div><strong>22 km</strong><span>Aeropuerto de Maiquetía</span></div>
                 <div><strong>17 km</strong><span>Terminal de Catia La Mar</span></div>
@@ -158,9 +167,14 @@ export function RealitySection() {
             </div> : active===1 ? <div className="pe-sprint02">
               
               
-              {masterView.src ? <ProjectMediaViewer key={masterIndex} images={[masterView]}/> : <div className="pe-media-placeholder">Lámina general pendiente de incorporar.</div>}
+              <ProjectMediaViewer images={masterMedia} category={masterView.label} numeric quickNavigation technical navigation={{
+                index:masterIndex,choose:setMasterIndex,step:delta=>setMasterIndex(i=>Math.max(0,Math.min(masterViews.length-1,i+delta))),
+                canPrevious:masterIndex>0,canNext:masterIndex<masterViews.length-1,
+                previousLabel:"Vista anterior",nextLabel:"Vista siguiente"
+              }}/>
+              <div className="pe-master-editorial" aria-live="polite"><h3>{masterEditorial[masterIndex][1]}</h3><h4>{masterEditorial[masterIndex][2]}</h4><p>{masterEditorial[masterIndex][3]}</p></div>
             </div> : active===7 ? <div className="pe-gallery-content">
-              <div className="pe-category-strip" aria-label="Categorías de galería">
+              <div ref={categoryStrip} className="pe-category-strip" aria-label="Categorías de galería">
                 {galleryGroups.map(group=><button type="button" key={group.id} aria-pressed={galleryGroup===group.id} onClick={()=>chooseGallery(group.id)}>{group.label} ({group.images.length})</button>)}
               </div>
               <ProjectMediaViewer key="gallery" images={currentGallery.images} category={currentGallery.label} numeric quickNavigation navigation={{
@@ -173,8 +187,8 @@ export function RealitySection() {
                 <button type="button" aria-pressed={buildingGroup==="photos"} onClick={()=>setBuildingGroup("photos")}>Fotografías ({buildingPhotos.length})</button>
                 <button type="button" aria-pressed={buildingGroup==="technical"} onClick={()=>setBuildingGroup("technical")}>Planos y renders ({mediaByModule[4]!.length})</button>
               </div>
-              {buildingGroup==="photos" ? <ProjectMediaViewer key="buildings-photos" images={buildingPhotos} category="Edificios" numeric/> : <ProjectMediaViewer key="buildings-technical" images={mediaByModule[4]!}/>}
-            </div> : active===5 ? <ProjectMediaViewer key="housing-photos" images={buildingPhotos} category="Viviendas" numeric quickNavigation/> : <ProjectMediaViewer key={active} images={mediaByModule[active??-1]??("image" in item?[{src:item.image,label:item.label,caption:item.caption}]:[])}/>}
+              {buildingGroup==="photos" ? <ProjectMediaViewer key="buildings-photos" images={buildingPhotos} category="Edificios" numeric quickNavigation/> : <ProjectMediaViewer key="buildings-technical" images={mediaByModule[4]!} quickNavigation technical/>}
+            </div> : active===5 ? <ProjectMediaViewer key="housing-photos" images={buildingPhotos} category="Viviendas" numeric quickNavigation/> : <ProjectMediaViewer key={active} quickNavigation technical images={mediaByModule[active??-1]??("image" in item?[{src:item.image,label:item.label,caption:item.caption}]:[])}/>}
 
             </div>}
             {item.rows.length>0 && <div className="pe-data-slot"><table><caption>{active===1?"Datos de la etapa / vista":active===8?"Cuadro de superficies · Propuesta preliminar":"Indicadores y superficies"}</caption><tbody>{(active===1?masterView.rows:item.rows).map(([label,value])=><tr key={label} style={active===8&&label==="Total estimado"?{fontWeight:800,color:"#082b4c"}:undefined}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>{active===3 && <section className="pe-tunnel-details"><h3>Ingeniería y Sistema Constructivo</h3><h4>Confiabilidad estructural, industrialización y control de ejecución</h4><p>El <strong>sistema tipo túnel</strong> integra muros y losas de concreto en una estructura monolítica, favoreciendo rigidez, repetitividad y control constructivo.</p><p>Las edificaciones de <strong>Costalinda I</strong> presentaron un <strong>comportamiento favorable durante los eventos sísmicos de 2026</strong>, antecedente que será complementado con evaluaciones geotécnicas y sismorresistentes para la nueva etapa.</p><p className="pe-note">Antecedente reportado por el promotor; no sustituye una evaluación estructural independiente.</p></section>}</div>}
@@ -337,6 +351,37 @@ export function RealitySection() {
         @media(max-width:1000px){.pe-modules{grid-template-columns:repeat(3,minmax(0,1fr))}.pe-section .pe-grid{grid-template-columns:minmax(0,1fr);width:calc(100% - 40px);gap:24px}.pe-section .pe-copy{max-width:none}.pe-section .pe-title{font-size:clamp(28px,9.3cqw,76px)}.pe-stat strong{font-size:clamp(34px,6vw,54px)}}
         @media(max-width:767px){.pe-section .pe-grid{width:calc(100% - 36px);padding-top:112px;padding-bottom:180px;gap:24px}.pe-section .pe-title{font-size:clamp(25px,9.3cqw,54px)}.pe-stat{padding:14px 12px;gap:7px}.pe-stat strong{font-size:clamp(28px,8vw,42px)}.pe-stat span{font-size:13px}.pe-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.pe-modules button{min-height:64px;font-size:13px;padding:10px;gap:7px}.pe-modules svg{width:22px;height:22px}.pe-modal table{font-size:14px}.pe-tabs button{font-size:13px;padding:7px 9px}.pe-modal .pe-note{font-size:13px}}
 
+        /* V1.23.4: mobile-first explorer, fixed section selection and compact phase viewer. */
+        .pe-master-selector{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+        .pe-master-selector label{font-size:13px;font-weight:800;color:#082b4c;flex:0 0 auto}
+        .pe-master-selector select{font:inherit;font-weight:700;font-size:14px;color:#082b4c;border:1px solid #c5d1dc;border-radius:4px;background:white;min-height:44px;min-width:0;padding:8px 12px;flex:1 1 auto;max-width:100%}
+        .pe-master-selector select:focus-visible{outline:2px solid #1659a7;outline-offset:2px}
+        .pe-master-plan .pe-content-grid{margin-top:8px}
+        .pe-master-editorial{margin-top:14px;padding-top:10px;border-top:1px solid #dbe4ec}
+        .pe-master-editorial h3{font-size:clamp(18px,2vw,26px);line-height:1.2;color:#082b4c;font-weight:800;margin:0 0 5px}
+        .pe-master-editorial h4{font-size:15px;line-height:1.35;margin:0 0 5px}
+        .pe-master-editorial p{font-size:15px;line-height:1.45}
+        @media(max-width:767px){
+          .pe-modal>h3,.pe-buildings>h3,.pe-housing>h3{font-size:clamp(20px,5.7vw,24px);line-height:1.17;margin:4px 0 6px}
+          .pe-modal>p,.pe-buildings>p,.pe-housing>p{font-size:15px;line-height:1.42;margin:6px 0 9px}
+          .pe-content-grid,.pe-gallery .pe-content-grid,.pe-housing .pe-content-grid,.pe-buildings .pe-content-grid{gap:12px;margin-top:8px}
+          .pe-data-slot,.pe-housing .pe-data-slot{padding:12px}
+          .pe-data-slot table{margin:0;font-size:14px}
+          .pe-data-slot th,.pe-data-slot td,.pe-housing .pe-data-slot th,.pe-housing .pe-data-slot td{padding:8px 4px}
+          .pe-sprint02 .pe-view-switch{flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:thin;padding:2px 2px 4px}
+          .pe-sprint02 .pe-view-switch button{flex:1 0 auto;padding:6px 10px;font-size:13px}
+          .pe-media-viewer .pe-view-switch{margin-bottom:6px}
+          .pe-master-selector{gap:6px;margin:0 0 6px}
+          .pe-master-selector label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+          .pe-master-plan .pe-content-grid{margin-top:4px}
+          .pe-master-editorial{margin-top:8px;padding-top:8px}
+          .pe-master-editorial h3{font-size:18px}
+          .pe-nav-bottom{margin:0 0 env(safe-area-inset-bottom,0px);padding:5px 10px;gap:6px;border-radius:0;border-width:1px 0 0;box-shadow:0 -3px 12px #082b4c10}
+          .pe-nav-bottom>button{min-height:44px;font-size:13px;padding:6px 9px;white-space:nowrap}
+          .pe-progress{font-size:12px;line-height:1.15;white-space:nowrap}
+          .pe-progress>div{display:none}
+        }
+        @media(max-width:350px){.pe-nav-bottom>button{font-size:12px;padding:6px}.pe-progress{font-size:11px}}
         .pe-promoter-link{display:flex;align-items:center;gap:12px;width:min(100%,430px);margin-top:18px;padding:12px 14px;min-height:64px;background:#fff;color:#082b4c;border:1px solid #b4c5d5;text-align:left;cursor:pointer}
         .pe-promoter-link>svg{flex-shrink:0;color:#1659a7}.pe-promoter-link>span:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}.pe-promoter-link strong{font-size:13px;font-weight:800;letter-spacing:.025em}.pe-promoter-link small{font-size:12px;color:#49647d;font-weight:500;line-height:1.4}.pe-promoter-link>span:last-child{color:#1659a7;font-weight:800}.pe-promoter-link:hover,.pe-promoter-link:focus-visible{outline:2px solid #1659a7;outline-offset:-2px}
         .pe-promoter-wrap{width:100%;min-width:0}.pe-promoter-document{max-width:780px;margin:0 auto;padding:clamp(8px,2vw,24px) clamp(8px,2vw,24px) 28px;color:#344659;line-height:1.75}.pe-promoter-document h3{font-size:clamp(25px,3vw,36px);color:#082b4c;line-height:1.15;font-weight:800;margin:10px 0 24px}.pe-promoter-document h4{font-size:clamp(18px,2.2vw,23px);color:#082b4c;font-weight:750;line-height:1.35;margin:26px 0 12px}.pe-promoter-document p{font-size:16px;line-height:1.75;margin:0 0 15px;text-align:justify;hyphens:auto;overflow-wrap:break-word}.pe-promoter-document .pe-promoter-conclusion{border-top:1px solid #d5dbe1;padding-top:18px;margin-top:24px;color:#1659a7;text-align:left}

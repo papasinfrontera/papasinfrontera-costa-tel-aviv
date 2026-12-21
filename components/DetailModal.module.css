@@ -34,3 +34,17 @@
  .titleRow :global(.pe-section-picker) { flex:0 1 auto; max-width:100%; }
  .titleRow :global(.pe-section-picker select) { width:min(48vw,230px); max-width:100%; text-overflow:ellipsis; }
 }
+
+/* The explorer navigation stays outside the scrollable document. */
+.pinnedTitle { flex:0 0 auto; margin:0; padding:12px 26px 8px; border-bottom:1px solid #edf1f5; background:#fff; }
+.pinnedTitle .title { font-size:clamp(26px,3.2vw,38px); line-height:1.1; margin:0; letter-spacing:-.035em; flex:1 1 auto; }
+.shortHeader { display:none; }
+@media(max-width:767px) {
+  .fullHeader { display:none; }
+  .shortHeader { display:inline; }
+  .pinnedTitle { display:block; padding:6px 12px; }
+  .pinnedTitle .title { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .pinnedTitle :global(.pe-section-picker) { width:100%; max-width:none; }
+  .pinnedTitle :global(.pe-section-picker select) { width:100%; max-width:none; font-size:14px; min-height:44px; padding:8px 10px; }
+  .compact { padding:10px 12px 14px; font-size:15px; line-height:1.45; }
+}

@@ -59,3 +59,26 @@ test("project metric matches the sum of the projected urban-equipment areas, ret
   assert.match(module,/\["Total estimado",urbanEquipmentTotal\]/);
   assert.match(source,/"Estacionamientos estimados","510 · 1 por cada 2 viviendas"/);
 });
+
+test("Master Plan retains six original views and synchronizes selector, viewer and metrics",()=>{
+  const master=source.slice(source.indexOf("const masterViews = ["),source.indexOf("const masterMedia:"));
+  assert.equal((master.match(/\{src:/g)||[]).length,6);
+  for(const path of ["hero-01-territorio.webp","master-plan-implantacion-territorial.webp","etapa-1.png","etapas-2-3-4.png","etapa-5.png","hero-04-voluntades.webp"])assert.ok(master.includes(path),path);
+  assert.match(source,/id="pe-master-select" value=\{masterIndex\}/);
+  assert.match(source,/images=\{masterMedia\} category=\{masterView.label\} numeric quickNavigation technical/);
+  assert.match(source,/index:masterIndex,choose:setMasterIndex/);
+  assert.match(source,/canPrevious:masterIndex>0,canNext:masterIndex<masterViews.length-1/);
+  assert.match(source,/active===1\?masterView.rows:item.rows/);
+  assert.ok(source.indexOf("images={masterMedia}")<source.indexOf('className="pe-master-editorial"'));
+});
+
+test("mobile explorer keeps the section selector above the scroll body and uses a separate compact footer",()=>{
+  const modal=readFileSync(new URL("../components/DetailModal.tsx",import.meta.url),"utf8");
+  const css=readFileSync(new URL("../components/DetailModal.module.css",import.meta.url),"utf8");
+  const viewer=readFileSync(new URL("../components/ProjectMediaViewer.tsx",import.meta.url),"utf8");
+  assert.match(modal,/beforeBody=\{compact&&titleActions\?titleRow:undefined\}/);
+  assert.match(modal,/resetKey=\{title\}/);
+  assert.match(css,/\.pinnedTitle :global\(\.pe-section-picker select\) \{ width:100%/);
+  assert.match(source,/\.pe-progress>div\{display:none\}/);
+  assert.match(viewer,/technical\?"Vista":"Fotografía"/);
+});
