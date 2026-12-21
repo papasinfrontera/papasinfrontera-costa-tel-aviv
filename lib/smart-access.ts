@@ -2,6 +2,7 @@ import "server-only";
 import {cookies} from "next/headers";
 import {createHash,randomBytes} from "node:crypto";
 import { ADMIN_EMAIL, authorizedNativeAdmin, serviceHeaders } from "./smart-access-policy";
+import type {VisitorSession} from "./visitor-session-policy";
 export const VERSION="V1.23.0";
 export const NOTICE="institutional-2026-12-v1";
 export const COOKIE="cta_access";
@@ -18,7 +19,7 @@ export async function rpc<T>(name:string,args:Record<string,unknown>):Promise<T>
 }
 export async function session(){
  const t=(await cookies()).get(COOKIE)?.value;if(!validToken(t))return null;
- return rpc<{accepted:boolean;analytics:boolean}|null>("cta_access_session",{p_hash:hash(t),p_notice:NOTICE});
+ return rpc<VisitorSession|null>("cta_access_session",{p_hash:hash(t),p_notice:NOTICE});
 }
 export function sameOrigin(req:Request){return req.headers.get("origin")===new URL(req.url).origin}
 export async function adminIdentity(){

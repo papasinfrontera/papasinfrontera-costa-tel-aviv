@@ -1,5 +1,6 @@
 import {NextResponse} from "next/server";
 import {COOKIE,NOTICE,VERSION,hash,token,rpc,sameOrigin} from "@/lib/smart-access";
+import {VISITOR_SESSION_SECONDS} from "@/lib/visitor-session-policy";
 export async function POST(req:Request){
  if(!sameOrigin(req))return NextResponse.json({error:"Forbidden"},{status:403});
  try{
@@ -9,6 +10,6 @@ export async function POST(req:Request){
  const t=token(),analytics=d.analytics===true;
  const saved=await rpc<boolean>("cta_access_register",{p_name:name,p_email:email,p_org:organization,p_hash:hash(t),p_notice:NOTICE,p_publication:VERSION,p_analytics:analytics});
  if(saved!==true)throw Error("Registration not persisted");
- const r=NextResponse.json({accepted:true,analytics},{headers:{"Cache-Control":"no-store"}});r.cookies.set(COOKIE,t,{httpOnly:true,secure:true,sameSite:"lax",path:"/",maxAge:2592000});return r;
+ const r=NextResponse.json({accepted:true,analytics},{headers:{"Cache-Control":"no-store"}});r.cookies.set(COOKIE,t,{httpOnly:true,secure:true,sameSite:"lax",path:"/",maxAge:VISITOR_SESSION_SECONDS});return r;
  }catch{return NextResponse.json({error:"Registration unavailable"},{status:503})}
 }
