@@ -65,7 +65,7 @@ export function Footer() {
             <IdentityLink variant="footer" />
             <button type="button" aria-haspopup="dialog" onClick={()=>open("finance",6)}>Transparencia y trazabilidad</button>
             <div className={styles.allies}>
-              <span>Organizaciones de referencia</span>
+              <span>Aliados</span>
               <div className={styles.alliesLinks}>
                 <a href="https://zakaworld.org" target="_blank" rel="noopener noreferrer" aria-label="ZAKA (abre en una nueva pestaña)">ZAKA <span aria-hidden="true">↗</span></a>
                 <a href="https://nicolemischel.org/#nexos" target="_blank" rel="noopener noreferrer" aria-label="NEXOS (abre en una nueva pestaña)">NEXOS <span aria-hidden="true">↗</span></a>
