@@ -36,3 +36,24 @@
   .expand { top:4px; right:4px; }
   .lightbox { width:100vw; height:100dvh; border-radius:0; padding:8px; }
 }
+
+/* Internal gallery navigation: independent of the explorer's section footer. */
+.photoNavigation { display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; }
+.quickControls { display:flex; align-items:center; justify-content:space-between; gap:6px; flex:0 0 auto; }
+.quickControls button { min-height:44px; border:1px solid #1659a7; border-radius:5px; background:#fff; color:#082b4c; padding:7px 10px; font-weight:750; font-size:13px; cursor:pointer; line-height:1.25; }
+.quickControls button:last-child { background:#082b4c; border-color:#082b4c; color:white; }
+.quickControls button:disabled { opacity:.4; cursor:default; }
+.quickControls button:not(:disabled):hover { border-color:#1659a7; box-shadow:0 0 0 1px #1659a7; }
+.quickControls button:focus-visible { outline:2px solid #1659a7; outline-offset:2px; }
+.photoNavigation .numbers { min-width:0; flex:1 1 180px; }
+:global(.pe-gallery) .photoStage { height:clamp(180px,42dvh,480px); }
+:global(.pe-housing) .photoStage { height:clamp(190px,36dvh,410px); }
+:global(.pe-housing) .quickControls { flex:1 1 100%; }
+:global(.pe-housing) .photoNavigation .numbers { flex:1 1 100%; }
+@media(max-width:767px) {
+  .quickControls { flex:1 1 100%; }
+  .quickControls button { flex:1 1 0; }
+  .photoNavigation .numbers { flex:1 1 100%; }
+  :global(.pe-gallery) .photoStage { height:clamp(170px,31dvh,330px); }
+  :global(.pe-housing) .photoStage { height:clamp(180px,33dvh,350px); }
+}

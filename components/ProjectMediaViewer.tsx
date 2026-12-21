@@ -13,7 +13,16 @@ export function warmProjectImage(src?:string){
   warmed.add(url);const image=new Image();image.decoding="async";image.fetchPriority="low";image.onerror=()=>warmed.delete(url);image.src=url;
 }
 
-export function ProjectMediaViewer({images,category,numeric=false}:{images:readonly ProjectMedia[];category?:string;numeric?:boolean}) {
+type MediaNavigation = {
+  index:number;
+  choose:(index:number)=>void;
+  step:(delta:-1|1)=>void;
+  canPrevious:boolean;
+  canNext:boolean;
+  previousLabel?:string;
+  nextLabel?:string;
+};
+export function ProjectMediaViewer({images,category,numeric=false,quickNavigation=false,navigation}:{images:readonly ProjectMedia[];category?:string;numeric?:boolean;quickNavigation?:boolean;navigation?:MediaNavigation}) {
   const [selected,setSelected]=useState(0);
   const [width,setWidth]=useState(1280);
   const [fallback,setFallback]=useState<string|null>(null);
@@ -28,10 +37,12 @@ export function ProjectMediaViewer({images,category,numeric=false}:{images:reado
   const swipe=useRef<{x:number;y:number;id:number}|null>(null);
   const viewed=useRef<string|null>(null);
   useEffect(()=>{setWidth(previewWidth());const resize=()=>setWidth(previewWidth());window.addEventListener("resize",resize);return()=>window.removeEventListener("resize",resize)},[]);
-  const index=Math.max(0,Math.min(selected,images.length-1)),image=images[index],src=image?.src;
+  const index=Math.max(0,Math.min(navigation?.index??selected,images.length-1)),image=images[index],src=image?.src;
   const url=src?mediaPreview(src,width,fallback===src):"";
-  function choose(i:number){setSelected(Math.max(0,Math.min(i,images.length-1)));setRetry(0)}
-  function step(delta:number){choose(index+delta)}
+  function choose(i:number){const target=Math.max(0,Math.min(i,images.length-1));if(navigation)navigation.choose(target);else setSelected(target);setRetry(0)}
+  const canPrevious=navigation?.canPrevious??index>0;
+  const canNext=navigation?.canNext??index<images.length-1;
+  function step(delta:-1|1){if(navigation){navigation.step(delta);setRetry(0)}else choose(index+delta)}
   useEffect(()=>{
     if(!src||ready!==url)return;
     if(viewed.current!==src){viewed.current=src;window.dispatchEvent(new CustomEvent("cta-project-media-view"));}
@@ -49,10 +60,10 @@ export function ProjectMediaViewer({images,category,numeric=false}:{images:reado
       if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||images.length<2||!root.current?.closest("dialog[open]"))return;
       const target=e.target;
       if(target instanceof HTMLElement&&(target.matches("input,select,textarea")||target.isContentEditable))return;
-      if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();setSelected(i=>Math.max(0,Math.min(i+(e.key==="ArrowLeft"?-1:1),images.length-1)));setRetry(0)}
+      if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();step(e.key==="ArrowLeft"?-1:1)}
     }
     document.addEventListener("keydown",keydown);return()=>document.removeEventListener("keydown",keydown)
-  },[images.length]);
+  },[images.length,index,navigation]);
   function touchStart(e:PointerEvent){if(e.pointerType==="touch")swipe.current={x:e.clientX,y:e.clientY,id:e.pointerId}}
   function touchEnd(e:PointerEvent){const start=swipe.current;swipe.current=null;if(!start||start.id!==e.pointerId)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)step(dx<0?1:-1)}
   if(!image||!src)return null;
@@ -60,7 +71,7 @@ export function ProjectMediaViewer({images,category,numeric=false}:{images:reado
   const request=retry?url+(url.includes("?")?"&":"?")+"retry="+retry:url;
   const count=pad(index+1)+"/"+pad(images.length);
   const alt=image.alt??(numeric&&category?category+" · fotografía "+pad(index+1):image.label);
-  const arrow=(delta:number,extra="")=><button className={styles.arrow+" "+extra} type="button" aria-label={delta<0?"Fotografía anterior":"Fotografía siguiente"} disabled={delta<0?index===0:index===images.length-1} onClick={()=>step(delta)}>{delta<0?"‹":"›"}</button>;
+  const arrow=(delta:-1|1,extra="")=><button className={styles.arrow+" "+extra} type="button" aria-label={delta<0?"Fotografía anterior":"Fotografía siguiente"} disabled={delta<0?!canPrevious:!canNext} onClick={()=>step(delta)}>{delta<0?"‹":"›"}</button>;
   return <div ref={root} className={"pe-sprint02 pe-media-viewer "+styles.viewer}>
     {!numeric&&images.length>1&&<div className="pe-view-switch" aria-label="Seleccionar imagen">{images.map((entry,i)=><button key={entry.src} type="button" aria-pressed={index===i} onPointerEnter={()=>warmProjectImage(entry.src)} onFocus={()=>warmProjectImage(entry.src)} onClick={()=>choose(i)}>{entry.label}</button>)}</div>}
     <figure className={styles.figure}>
@@ -79,7 +90,13 @@ export function ProjectMediaViewer({images,category,numeric=false}:{images:reado
         {original!==localOriginal&&<a href={localOriginal} target="_blank" rel="noopener noreferrer">Copia local</a>}
       </div>
       <figcaption className={styles.caption}>{image.caption}</figcaption>
-      {numeric&&images.length>1&&<div className={styles.numbers} aria-label="Seleccionar fotografía">{images.map((entry,i)=><button key={entry.src} type="button" aria-label={"Fotografía "+pad(i+1)+" de "+images.length} aria-pressed={index===i} onClick={()=>choose(i)}>{pad(i+1)}</button>)}</div>}
+      {numeric&&images.length>1&&<div className={styles.photoNavigation}>
+        {quickNavigation&&<div className={styles.quickControls} role="group" aria-label="Navegación interna de fotografías">
+          <button type="button" disabled={!canPrevious} aria-label={navigation?.previousLabel??"Retroceder fotografía"} onClick={()=>step(-1)}>← {navigation?.previousLabel??"Anterior"}</button>
+          <button type="button" disabled={!canNext} aria-label={navigation?.nextLabel??"Avanzar fotografía"} onClick={()=>step(1)}>{navigation?.nextLabel??"Siguiente"} →</button>
+        </div>}
+        <div className={styles.numbers} aria-label="Seleccionar fotografía">{images.map((entry,i)=><button key={entry.src} type="button" aria-label={"Fotografía "+pad(i+1)+" de "+images.length} aria-pressed={index===i} onClick={()=>choose(i)}>{pad(i+1)}</button>)}</div>
+      </div>}
     </figure>
     <dialog ref={lightbox} className={styles.lightbox} aria-label="Visor de fotografía ampliada"
       onCancel={e=>{e.preventDefault();e.stopPropagation();setExpanded(false)}}

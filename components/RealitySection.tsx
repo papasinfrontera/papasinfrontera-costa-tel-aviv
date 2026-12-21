@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ProjectMediaViewer, warmProjectImage, type ProjectMedia } from "@/components/ProjectMediaViewer";
 import { buildingPhotos } from "@/data/project-buildings";
+import { galleryDestination } from "@/data/gallery-navigation";
 import { DetailModal } from "@/components/DetailModal";
 
 const stats = [
@@ -86,13 +87,20 @@ export function RealitySection() {
   const [active, setActive] = useState<number | null>(null);
   const [masterIndex,setMasterIndex]=useState(0);
   const [galleryGroup,setGalleryGroup]=useState<GalleryGroup>("vialidad");
+  const [galleryIndex,setGalleryIndex]=useState(0);
   const [buildingGroup,setBuildingGroup]=useState<"photos"|"technical">("photos");
-  const currentGallery=galleryGroups.find(group=>group.id===galleryGroup)!;
+  const galleryPosition=galleryGroups.findIndex(group=>group.id===galleryGroup);
+  const currentGallery=galleryGroups[galleryPosition];
+  const gallerySizes=galleryGroups.map(group=>group.images.length);
+  const backPhoto=galleryDestination(gallerySizes,galleryPosition,galleryIndex,-1);
+  const forwardPhoto=galleryDestination(gallerySizes,galleryPosition,galleryIndex,1);
+  function chooseGallery(group:GalleryGroup,index=0){setGalleryGroup(group);setGalleryIndex(index);}
+  function stepGallery(delta:-1|1){const destination=galleryDestination(gallerySizes,galleryPosition,galleryIndex,delta);if(destination)chooseGallery(galleryGroups[destination.group].id,destination.index);}
   const masterView=masterViews[masterIndex];
   useEffect(()=>{if(active!==1)return;const next=masterViews.slice(masterIndex+1).find(v=>v.src);const timer=window.setTimeout(()=>warmProjectImage(next?.src),800);return ()=>window.clearTimeout(timer)},[active,masterIndex]);
   const item = active !== null && active >= 0 ? modules[active] : null;
-  function select(index:number) { setMasterIndex(0); setGalleryGroup("vialidad"); setBuildingGroup("photos"); setActive(index); }
-  useEffect(()=>{const handler=(e:Event)=>{const d=(e as CustomEvent).detail;if(d?.target!=="project"||!explorerOrder.some(i=>i===d.index))return;setMasterIndex(d.index===1&&Number.isInteger(d.view)&&d.view>=0&&d.view<masterViews.length?d.view:0);setGalleryGroup("vialidad");setBuildingGroup("photos");setActive(d.index);};window.addEventListener("cta-footer-navigation",handler);return()=>window.removeEventListener("cta-footer-navigation",handler);},[]);
+  function select(index:number) { setMasterIndex(0); chooseGallery("vialidad"); setBuildingGroup("photos"); setActive(index); }
+  useEffect(()=>{const handler=(e:Event)=>{const d=(e as CustomEvent).detail;if(d?.target!=="project"||!explorerOrder.some(i=>i===d.index))return;setMasterIndex(d.index===1&&Number.isInteger(d.view)&&d.view>=0&&d.view<masterViews.length?d.view:0);chooseGallery("vialidad");setBuildingGroup("photos");setActive(d.index);};window.addEventListener("cta-footer-navigation",handler);return()=>window.removeEventListener("cta-footer-navigation",handler);},[]);
   const position = explorerOrder.findIndex(index=>index===(active??-1));
   const previous = () => select(explorerOrder[Math.max(0,position-1)]);
   const next = () => select(explorerOrder[Math.min(explorerOrder.length-1,position+1)]);
@@ -132,7 +140,7 @@ export function RealitySection() {
               {explorerOrder.map(index=><option key={index} value={index}>{index===-1?"Promotores y trayectoria":modules[index].label}</option>)}
             </select>
           </nav>}>
-        <div className={"pe-modal"+(active===7?" pe-gallery":active===4?" pe-buildings":"")}>
+        <div className={"pe-modal"+(active===7?" pe-gallery":active===4?" pe-buildings":active===5?" pe-housing":"")}>
 
           {item ? <>
             {active===1 ? <><div className="pe-sprint02 pe-master-selector"><div className="pe-view-switch" aria-label="Seleccionar etapa">{masterViews.map((view,i)=><button type="button" key={view.label} aria-pressed={masterIndex===i} onPointerEnter={()=>warmProjectImage(view.src)} onFocus={()=>warmProjectImage(view.src)} onClick={()=>setMasterIndex(i)}>{view.label}</button>)}</div></div><div className="pe-master-editorial" aria-live="polite"><div className="pe-stage-label">{masterEditorial[masterIndex][0]}</div><h3>{masterEditorial[masterIndex][1]}</h3><h4>{masterEditorial[masterIndex][2]}</h4><p>{masterEditorial[masterIndex][3]}</p></div></> : active===7 ? <p className="pe-gallery-description">Fotografías reales del entorno y los edificios, vistas territoriales y renders conceptuales.</p> : <><h3>{item.lead}</h3>{active!==6&&<p>{item.body}</p>}</>}
@@ -151,16 +159,20 @@ export function RealitySection() {
               {masterView.src ? <ProjectMediaViewer key={masterIndex} images={[masterView]}/> : <div className="pe-media-placeholder">Lámina general pendiente de incorporar.</div>}
             </div> : active===7 ? <div className="pe-gallery-content">
               <div className="pe-category-strip" aria-label="Categorías de galería">
-                {galleryGroups.map(group=><button type="button" key={group.id} aria-pressed={galleryGroup===group.id} onClick={()=>setGalleryGroup(group.id)}>{group.label} ({group.images.length})</button>)}
+                {galleryGroups.map(group=><button type="button" key={group.id} aria-pressed={galleryGroup===group.id} onClick={()=>chooseGallery(group.id)}>{group.label} ({group.images.length})</button>)}
               </div>
-              <ProjectMediaViewer key={galleryGroup} images={currentGallery.images} category={currentGallery.label} numeric/>
+              <ProjectMediaViewer key="gallery" images={currentGallery.images} category={currentGallery.label} numeric quickNavigation navigation={{
+                index:galleryIndex,choose:setGalleryIndex,step:stepGallery,canPrevious:!!backPhoto,canNext:!!forwardPhoto,
+                previousLabel:backPhoto&&backPhoto.group!==galleryPosition?"Anterior · "+galleryGroups[backPhoto.group].label:undefined,
+                nextLabel:forwardPhoto&&forwardPhoto.group!==galleryPosition?"Siguiente · "+galleryGroups[forwardPhoto.group].label:undefined
+              }}/>
             </div> : active===4 ? <div className="pe-building-media">
               <div className="pe-category-strip" aria-label="Material de edificios">
                 <button type="button" aria-pressed={buildingGroup==="photos"} onClick={()=>setBuildingGroup("photos")}>Fotografías ({buildingPhotos.length})</button>
                 <button type="button" aria-pressed={buildingGroup==="technical"} onClick={()=>setBuildingGroup("technical")}>Planos y renders ({mediaByModule[4]!.length})</button>
               </div>
               {buildingGroup==="photos" ? <ProjectMediaViewer key="buildings-photos" images={buildingPhotos} category="Edificios" numeric/> : <ProjectMediaViewer key="buildings-technical" images={mediaByModule[4]!}/>}
-            </div> : <ProjectMediaViewer key={active} images={mediaByModule[active??-1]??("image" in item?[{src:item.image,label:item.label,caption:item.caption}]:[])}/>}
+            </div> : active===5 ? <ProjectMediaViewer key="housing-photos" images={buildingPhotos} category="Viviendas" numeric quickNavigation/> : <ProjectMediaViewer key={active} images={mediaByModule[active??-1]??("image" in item?[{src:item.image,label:item.label,caption:item.caption}]:[])}/>}
 
             </div>}
             {item.rows.length>0 && <div className="pe-data-slot"><table><caption>{active===1?"Datos de la etapa / vista":active===8?"Cuadro de superficies · Propuesta preliminar":"Indicadores y superficies"}</caption><tbody>{(active===1?masterView.rows:item.rows).map(([label,value])=><tr key={label} style={active===8&&label==="Total estimado"?{fontWeight:800,color:"#082b4c"}:undefined}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table>{active===3 && <section className="pe-tunnel-details"><h3>Ingeniería y Sistema Constructivo</h3><h4>Confiabilidad estructural, industrialización y control de ejecución</h4><p>El <strong>sistema tipo túnel</strong> integra muros y losas de concreto en una estructura monolítica, favoreciendo rigidez, repetitividad y control constructivo.</p><p>Las edificaciones de <strong>Costalinda I</strong> presentaron un <strong>comportamiento favorable durante los eventos sísmicos de 2026</strong>, antecedente que será complementado con evaluaciones geotécnicas y sismorresistentes para la nueva etapa.</p><p className="pe-note">Antecedente reportado por el promotor; no sustituye una evaluación estructural independiente.</p></section>}</div>}
@@ -252,6 +264,12 @@ export function RealitySection() {
         .pe-gallery .pe-media-viewer,.pe-building-media .pe-media-viewer{margin-top:4px}
         .pe-gallery .pe-media-slot figure,.pe-building-media .pe-media-slot figure{margin:0}
         .pe-gallery .pe-gallery-content{min-width:0}
+        .pe-housing>h3{font-size:clamp(22px,2.4vw,30px);margin:12px 0 6px}
+        .pe-housing>p{font-size:15px;line-height:1.4;margin:6px 0 10px}
+        .pe-housing .pe-content-grid{margin-top:12px}
+        .pe-housing .pe-data-slot{padding:16px}
+        .pe-housing .pe-data-slot caption{padding-top:0}
+        .pe-housing .pe-data-slot th,.pe-housing .pe-data-slot td{padding:10px 8px}
         @media(max-width:767px){.pe-section-picker select{flex:1}.pe-section-picker{gap:6px}.pe-category-strip{margin-right:0}.pe-gallery .pe-gallery-description{font-size:13px;line-height:1.3}}
 
         .pe-image-frame{position:relative;min-height:180px;background:#f2f6fa;border-radius:8px;overflow:hidden}.pe-image-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;color:#49647d;font-size:14px}.pe-image-status button{border:1px solid #1659a7;background:white;color:#082b4c;padding:8px;cursor:pointer}.pe-media-viewer figure{margin:12px 0}.pe-media-viewer img{object-fit:contain}.pe-media-count{font-size:13px;color:#49647d;text-align:center;margin:8px 0}.pe-media-viewer .pe-view-switch{margin-bottom:12px}

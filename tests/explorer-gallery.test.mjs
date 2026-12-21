@@ -29,3 +29,23 @@ test("11 institutional sections and original technical images are retained",()=>
   for(const image of ["planta-edificio.png","fachada-interna.png","edificios-perspectiva.png","hero-04-voluntades.webp"])
     assert.ok(source.includes(image),image);
 });
+
+import {galleryDestination} from "../data/gallery-navigation.ts";
+test("housing reuses the complete building photo collection without replacing its metrics",()=>{
+  assert.match(source,/active===5 \? <ProjectMediaViewer key="housing-photos" images=\{buildingPhotos\} category="Viviendas" numeric quickNavigation/);
+  for(const value of ["51,36 m²","52,44 m²","53.040 m² (1.020 × 52 m²)"])assert.ok(source.includes(value));
+});
+test("internal navigation covers all 43 images in order, crosses categories, and stops at gallery ends",()=>{
+  const sizes=[12,8,9,2,2,4,6];
+  let current={group:0,index:0},visited=1;
+  assert.equal(galleryDestination(sizes,0,0,-1),null);
+  for(let next;(next=galleryDestination(sizes,current.group,current.index,1));){
+    assert.deepEqual(galleryDestination(sizes,next.group,next.index,-1),current);
+    current=next;visited++;
+  }
+  assert.equal(visited,43);
+  assert.deepEqual(current,{group:6,index:5});
+  assert.equal(galleryDestination(sizes,6,5,1),null);
+  assert.deepEqual(galleryDestination(sizes,0,11,1),{group:1,index:0});
+  assert.deepEqual(galleryDestination(sizes,1,0,-1),{group:0,index:11});
+});
