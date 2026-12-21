@@ -49,3 +49,13 @@ test("internal navigation covers all 43 images in order, crosses categories, and
   assert.deepEqual(galleryDestination(sizes,0,11,1),{group:1,index:0});
   assert.deepEqual(galleryDestination(sizes,1,0,-1),{group:0,index:11});
 });
+
+test("project metric matches the sum of the projected urban-equipment areas, retaining parking detail",()=>{
+  const module=source.match(/label: "Equipamiento Urbano"[^\n]+/)[0];
+  const values=[...module.matchAll(/\["[^"]+","([\d.]+) m²"\]/g)].map(m=>Number(m[1].replaceAll(".","")));
+  assert.equal(values.reduce((a,b)=>a+b,0),10746);
+  assert.match(source,/const urbanEquipmentTotal = "10\.746 m²"/);
+  assert.match(source,/value: urbanEquipmentTotal, label: "Equipamiento urbano proyectado", icon: "tree"/);
+  assert.match(module,/\["Total estimado",urbanEquipmentTotal\]/);
+  assert.match(source,/"Estacionamientos estimados","510 · 1 por cada 2 viviendas"/);
+});

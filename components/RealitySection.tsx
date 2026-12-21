@@ -6,13 +6,15 @@ import { buildingPhotos } from "@/data/project-buildings";
 import { galleryDestination } from "@/data/gallery-navigation";
 import { DetailModal } from "@/components/DetailModal";
 
+const urbanEquipmentTotal = "10.746 m²";
+
 const stats = [
   { value: "1.020", label: "Viviendas", icon: "home" },
   { value: "34", label: "Edificios", icon: "building" },
   { value: "5", label: "Etapas", icon: "layers" },
   { value: "13,74 ha", label: "Superficie del terreno", icon: "map" },
   { value: "52 m²", label: "Vivienda tipo aprox.", icon: "ruler" },
-  { value: "510", label: "Estacionamientos estim.", icon: "car" },
+  { value: urbanEquipmentTotal, label: "Equipamiento urbano proyectado", icon: "tree" },
 ] as const;
 
 const modules = [
@@ -24,7 +26,7 @@ const modules = [
   { label: "Viviendas", icon: "home", lead: "Espacios para vivir y permanecer.", body: "Las tipologías de referencia documentadas son de 51,36 m² y 52,44 m². La vivienda tipo se comunica de manera aproximada como 52 m².", rows: [["Tipología referencial A","51,36 m²"],["Tipología referencial B","52,44 m²"],["Vivienda tipo","52 m² aprox."],["Área habitacional indicativa","53.040 m² (1.020 × 52 m²)"]], note: "La superficie indicativa no es área bruta construida ni un cómputo definitivo. Plantas y distribución por tipología pendientes de validación." },
   { label: "Terreno", icon: "map", lead: "La base territorial del proyecto.", body: "", rows: [], image: "/hero/hero-01-territorio.webp", caption: "Vista aérea de los terrenos provenientes de la histórica Hacienda Tarma Abajo, Litoral Oeste de La Guaira." },
   { label: "Galería", icon: "image", lead: "Del territorio a la visión de comunidad.", body: "Fotografías reales de vialidad, playas, entorno residencial, topografía e instalaciones, junto con vistas territoriales y visualizaciones conceptuales del proyecto.", rows: [], image: "/hero/hero-01-territorio.webp", caption: "Vista aérea del territorio." },
-  { label: "Equipamiento Urbano", icon: "tree", lead: "Espacios para una comunidad integral.", body: "Propuesta preliminar de superficies estimadas, basada en el anteproyecto urbanístico.", rows: [["Faro","600 m²"],["Plaza Faro","2.448 m²"],["Centro Cívico","2.500 m²"],["Plaza Centro Cívico","450 m²"],["Caminerías recreativas","650 m²"],["Canchas deportivas","2.448 m²"],["Áreas de recreación","1.650 m²"],["Total estimado","10.746 m²"]], note: "Superficies referenciales sujetas a revisión y validación técnica. No incluidas en el presupuesto habitacional actual. Su eventual ejecución dependerá de la disponibilidad efectiva del fondo remanente final." },
+  { label: "Equipamiento Urbano", icon: "tree", lead: "Espacios para una comunidad integral.", body: "Propuesta preliminar de superficies estimadas, basada en el anteproyecto urbanístico.", rows: [["Faro","600 m²"],["Plaza Faro","2.448 m²"],["Centro Cívico","2.500 m²"],["Plaza Centro Cívico","450 m²"],["Caminerías recreativas","650 m²"],["Canchas deportivas","2.448 m²"],["Áreas de recreación","1.650 m²"],["Total estimado",urbanEquipmentTotal]], note: "Superficies referenciales sujetas a revisión y validación técnica. No incluidas en el presupuesto habitacional actual. Su eventual ejecución dependerá de la disponibilidad efectiva del fondo remanente final." },
   { label: "Infraestructura y servicios", icon: "layers", lead: "Una plataforma de servicios para el desarrollo.", body: "El proyecto aprovecha infraestructura existente de Costalinda y plantea su ampliación progresiva conforme a las necesidades del anteproyecto.", rows: [["Abastecimiento de agua","Acueducto propio existente, reportado por el promotor"],["Potabilización","Planta existente · capacidad referencial 200.000 L/día"],["Almacenamiento de agua","700.000 L · capacidad referencial"],["Electricidad","Infraestructura de alta tensión existente, sujeta a verificación y ampliación"],["Vialidad","Accesos existentes y vialidad interna propuesta"],["Saneamiento y demás redes","Diseño, capacidad y conexiones definitivas por validar"]], note: "Datos de infraestructura referenciales reportados por el promotor. Operatividad, suficiencia para el conjunto, permisos y ampliaciones sujetos a evaluación técnica y validación de los prestadores correspondientes." },
 ] as const;
 
@@ -121,7 +123,7 @@ export function RealitySection() {
           <button type="button" className="pe-promoter-link" onClick={()=>select(-1)} aria-haspopup="dialog"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18M10 13v3h4v-3"/></svg><span><strong>PROMOTORES Y TRAYECTORIA</strong><small>Más de seis décadas. Dos generaciones.</small></span><span aria-hidden="true">↗</span></button>
         </div>
         <div className="pe-stats" aria-label="Indicadores del proyecto">
-          {stats.map(stat => <article className="pe-stat" key={stat.label}><ProjectIcon name={stat.icon}/><strong>{stat.value}</strong><span>{stat.label}</span></article>)}
+          {stats.map(stat => <article className={"pe-stat"+(stat.icon==="tree"?" pe-stat--equipment":"")} key={stat.label}><ProjectIcon name={stat.icon}/><strong>{stat.value}</strong><span>{stat.label}</span></article>)}
           <p className="pe-note">Alcance proyectado · cifras referenciales sujetas a validación técnica.</p>
         </div>
         <nav className="pe-explorer" aria-label="Dimensiones del proyecto">
@@ -232,8 +234,10 @@ export function RealitySection() {
         .pe-section .pe-title span:last-child{color:#1659a7}
         .pe-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
         .pe-stat{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:clamp(13px,1.6vw,22px);background:rgb(255 255 255 / 86%);border:1px solid #d5dbe1;color:#082b4c}
+        .pe-stat--equipment{container-type:inline-size}
         .pe-stat svg,.pe-modules svg{color:#1659a7;flex-shrink:0}
         .pe-stat strong{font-family:var(--font-display);font-size:clamp(32px,3.8vw,54px);font-weight:900;line-height:1;letter-spacing:-.045em;white-space:nowrap}
+        .pe-stat.pe-stat--equipment strong{font-size:min(54px,21cqw)}
         .pe-stat span{font-size:14px;font-weight:650;line-height:1.3;color:#49647d}
         .pe-note{font-size:13px;line-height:1.5;color:#49647d;margin:8px 0 0}
         .pe-stats>.pe-note{grid-column:1/-1}
