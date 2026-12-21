@@ -24,3 +24,13 @@
   .compact { padding:12px 14px; }
   .compact .title { font-size:28px; margin-bottom:8px; }
 }
+
+.titleRow { display:flex; align-items:center; justify-content:space-between; gap:8px 18px; flex-wrap:wrap; margin:0 0 10px; }
+.compact .titleRow .title { margin:0; flex:1 1 auto; }
+.titleRow :global(.pe-section-picker) { margin:0; }
+@media(max-width:767px) {
+ .titleRow { gap:6px 10px; margin-bottom:7px; }
+ .titleRow :global(.pe-section-picker label) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+ .titleRow :global(.pe-section-picker) { flex:0 1 auto; max-width:100%; }
+ .titleRow :global(.pe-section-picker select) { width:min(48vw,230px); max-width:100%; text-overflow:ellipsis; }
+}

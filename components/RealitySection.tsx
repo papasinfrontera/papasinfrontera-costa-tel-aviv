@@ -126,14 +126,14 @@ export function RealitySection() {
       <div className="reality-landscape" aria-hidden="true">
         <div className="reality-sun"/><div className="reality-ridge reality-ridge--back"/><div className="reality-ridge reality-ridge--front"/><div className="reality-water"/>
       </div>
-      <DetailModal id="project-explorer" compact section="04 · PROYECTO Y EXPERIENCIA" open={active!==null} title={item?.label ?? "El proyecto: una plataforma real"} onClose={()=>setActive(null)} footer={navButtons(false)}>
-        <div className={"pe-modal"+(active===7?" pe-gallery":"")}>
-          <nav className="pe-section-picker" aria-label="Módulos del proyecto">
+      <DetailModal id="project-explorer" compact section="04 · PROYECTO Y EXPERIENCIA" open={active!==null} title={item?.label ?? "El proyecto: una plataforma real"} onClose={()=>setActive(null)} footer={navButtons(false)} titleActions={<nav className="pe-section-picker" aria-label="Módulos del proyecto">
             <label htmlFor="pe-section-select">Secciones</label>
             <select id="pe-section-select" value={active??-1} onChange={e=>select(Number(e.target.value))}>
               {explorerOrder.map(index=><option key={index} value={index}>{index===-1?"Promotores y trayectoria":modules[index].label}</option>)}
             </select>
-          </nav>
+          </nav>}>
+        <div className={"pe-modal"+(active===7?" pe-gallery":active===4?" pe-buildings":"")}>
+
           {item ? <>
             {active===1 ? <><div className="pe-sprint02 pe-master-selector"><div className="pe-view-switch" aria-label="Seleccionar etapa">{masterViews.map((view,i)=><button type="button" key={view.label} aria-pressed={masterIndex===i} onPointerEnter={()=>warmProjectImage(view.src)} onFocus={()=>warmProjectImage(view.src)} onClick={()=>setMasterIndex(i)}>{view.label}</button>)}</div></div><div className="pe-master-editorial" aria-live="polite"><div className="pe-stage-label">{masterEditorial[masterIndex][0]}</div><h3>{masterEditorial[masterIndex][1]}</h3><h4>{masterEditorial[masterIndex][2]}</h4><p>{masterEditorial[masterIndex][3]}</p></div></> : active===7 ? <p className="pe-gallery-description">Fotografías reales del entorno y los edificios, vistas territoriales y renders conceptuales.</p> : <><h3>{item.lead}</h3>{active!==6&&<p>{item.body}</p>}</>}
             <div className={"pe-content-grid"+(item.rows.length===0||active===8||active===9?" pe-content-full":"")}>
@@ -242,6 +242,13 @@ export function RealitySection() {
         .pe-category-strip button[aria-pressed=true]{background:#082b4c;color:#fff;border-color:#082b4c}
         .pe-gallery .pe-gallery-description{font-size:14px;line-height:1.35;margin:0 0 8px;color:#49647d}
         .pe-gallery .pe-content-grid{margin-top:4px}
+        .pe-buildings>h3{font-size:clamp(20px,2vw,28px);margin:12px 0 6px}
+        .pe-buildings>p{font-size:15px;line-height:1.4;margin:6px 0 10px}
+        .pe-buildings .pe-content-grid{margin-top:10px}
+        .pe-buildings .pe-data-slot table th,.pe-buildings .pe-data-slot table td{padding:8px 6px}
+        .pe-buildings .pe-data-slot{padding:12px}
+        .pe-buildings .pe-media-viewer figcaption{line-height:1.2}
+        
         .pe-gallery .pe-media-viewer,.pe-building-media .pe-media-viewer{margin-top:4px}
         .pe-gallery .pe-media-slot figure,.pe-building-media .pe-media-slot figure{margin:0}
         .pe-gallery .pe-gallery-content{min-width:0}
